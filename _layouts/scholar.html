@@ -1,0 +1,860 @@
+{% assign db = site.data.scholar -%}
+{% assign locale = page.locale -%}
+{% assign ui = db[locale] -%}
+{% if locale == 'zh' -%}
+{% assign other = 'en' -%}
+{% else -%}
+{% assign other = 'zh' -%}
+{% endif -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="author" content="Zhigu Qian">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://zhiguqian.github.io{{ page.url }}">
+  <link rel="alternate" hreflang="en" href="https://zhiguqian.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://zhiguqian.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://zhiguqian.github.io/">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://zhiguqian.github.io{{ page.url }}">
+  <meta property="og:image" content="https://zhiguqian.github.io/images/profile.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230c4949' rx='9'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cellipse cx='22' cy='22' rx='14' ry='16'/%3E%3Cellipse cx='22' cy='22' rx='8' ry='16'/%3E%3Cpath d='M22 26l16 15'/%3E%3C/g%3E%3Ccircle cx='38' cy='41' r='3' fill='%23f59766'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --paper: #faf9f5;
+  --ink: #152f37;
+  --text: #2c4047;
+  --muted: #566970;
+  --sea: #075f60;
+  --deep: #0d4d4e;
+  --cinnabar: #ac4128;
+  --hair: #d9dfdb;
+  --rule: #aebdb8;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --mast: 74px;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-padding-top: calc(var(--mast) + 16px); -webkit-text-size-adjust: 100% }
+body {
+  margin: 0; color: var(--text); background: var(--paper);
+  font: 16px/1.65 var(--sans); overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(zh-CN) body { line-height: 1.85 }
+::selection { background: #c8e5df; color: #142e37 }
+h1,h2,h3,p,ul,ol { margin: 0; padding: 0 }
+ul,ol { list-style: none }
+strong { color: var(--ink); font-weight: 620 }
+h1,h2,h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; line-height: 1.16 }
+h1:lang(zh),h2:lang(zh),h3:lang(zh) { font-weight: 650; letter-spacing: .045em }
+a { color: var(--sea); text-decoration-color: #8aafa8; text-decoration-thickness: 1px; text-underline-offset: .18em }
+a:hover,summary:hover { color: var(--cinnabar); text-decoration-color: currentColor }
+a,button,summary { transition: color .18s, background-color .18s, border-color .18s }
+button { padding: 0; background: none; border: none; font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--cinnabar); outline-offset: 4px }
+.wrap { width: min(88%, 1110px); margin-inline: auto }
+.skip { position: fixed; top: -90px; left: 8px; z-index: 10; background: white; padding: 10px 16px }
+.skip:focus { top: 10px }
+.symbols { width: 0; height: 0; position: absolute }
+.icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.alias { display: block; height: 0 }
+.masthead {
+  position: sticky; top: 0; z-index: 5; background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+}
+.bar,.signature,nav,.languages,.profiles,.actions,.actions a,.profiles a,.links a {
+  display: flex; align-items: center
+}
+.bar { min-height: var(--mast); justify-content: space-between; gap: 18px }
+.bar a,.actions a,.profiles a,.links a,footer a { text-decoration: none }
+.signature { color: var(--deep); gap: 10px; white-space: nowrap }
+.signature span { font: 600 20px/1 var(--serif); letter-spacing: -.035em }
+.signature:lang(zh) span { letter-spacing: .1em; font-size: 21px }
+nav { gap: clamp(14px,1.65vw,27px); font-size: 14px; font-weight: 510 }
+nav:lang(zh) { gap: clamp(20px,2.65vw,40px); font-size: 15px; letter-spacing: .05em }
+nav a { color: var(--text); white-space: nowrap; position: relative; line-height: var(--mast) }
+nav a[aria-current] { color: var(--deep); text-shadow: 0 0 .4px currentColor }
+nav a[aria-current]::after { content: ""; height: 2px; background: var(--cinnabar); position: absolute; bottom: -1px; inset-inline: 0 }
+.languages { font-size: 14px; gap: 9px; white-space: nowrap; line-height: 1; font-weight: 550 }
+.languages i { color: var(--rule); font-weight: 400; font-style: normal }
+.languages span { color: var(--muted) }
+.languages a { padding-block: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px }
+#menu { color: var(--deep); width: 42px; height: 44px; align-items: center; justify-content: center; margin-right: -9px; display: none }
+#menu svg { width: 24px; height: 24px }
+
+/* Profile */
+.hero {
+  display: grid; grid-template-columns: minmax(0,1.86fr) minmax(0,1fr);
+  grid-template-rows: repeat(3,auto); column-gap: clamp(28px,5vw,90px);
+  align-items: center; padding: clamp(48px,5.1vw,75px) 0 clamp(40px,4vw,65px);
+  outline: none;
+}
+.hero > * { min-width: 0 }
+.discipline,.index,.topic,.date,.venue { font-variant-numeric: tabular-nums }
+.discipline { display: flex; align-items: center; gap: 11px; text-transform: uppercase; font-size: 11.5px; font-weight: 650; color: var(--sea); letter-spacing: .16em; line-height: 1.4 }
+.discipline:lang(zh) { font-size: 13.5px; letter-spacing: .18em }
+.discipline::before { content: ""; width: 26px; height: 2px; background: var(--cinnabar) }
+h1 { font-size: clamp(56px,5.65vw,78px); letter-spacing: -.055em; margin: 12px 0 11px; line-height: 1.12 }
+h1:lang(zh) { font-size: clamp(52px,5vw,66px); line-height: 1.35; margin-bottom: 8px }
+h1 span { display: inline-block; margin-left: .38em; color: var(--muted); font-size: .43em; font-weight: 400; line-height: 1.3; vertical-align: .13em; letter-spacing: .085em; white-space: nowrap }
+h1 span:lang(en) { font-style: italic; font-size: .55em; vertical-align: .05em; letter-spacing: -.025em }
+.position { font-weight: 550; color: var(--text); font-size: 16px; line-height: 1.55 }
+.position:lang(zh) { font-size: 18px }
+.position a { text-decoration: none }
+.position a:hover { text-decoration: underline }
+.divider { color: var(--cinnabar); margin-inline: 3px }
+.portrait {
+  position: relative; grid-column: 2; grid-row: 1/4; justify-self: center;
+  width: min(72%,255px); isolation: isolate;
+}
+.portrait img {
+  width: 100%; height: auto; aspect-ratio: 10/13; display: block; object-fit: cover; object-position: 50% 35%;
+  outline: 6px solid var(--paper); background: #e6ebe9;
+}
+.ripple { position: absolute; width: 190%; left: -45%; top: 50%; transform: translateY(-50%); z-index: -1; color: #76a5a2 }
+.ripple g { opacity: .66 }
+.bio { margin-top: 24px }
+.bio p + p { margin-top: 13px }
+.lead { color: var(--ink); font: 400 clamp(20px,1.65vw,23px)/1.43 var(--serif); letter-spacing: -.012em; text-wrap: pretty }
+.lead:lang(zh) { line-height: 1.66; letter-spacing: .012em; font-weight: 550 }
+.contact { margin-top: 25px }
+.actions,.profiles,.links { flex-wrap: wrap }
+.actions { gap: 10px }
+.actions a { font-size: 14px; font-weight: 560; gap: 12px }
+.cv { justify-content: center; height: 42px; padding: 0 16px; border-radius: 5px; border: 1px solid #7b9e99; color: var(--deep) }
+.cv:first-child { color: white; background: var(--deep); border-color: var(--deep) }
+.cv:hover { background: var(--sea); color: white; border-color: var(--sea) }
+.actions .mail { margin-left: 10px; gap: 8px; min-height: 34px }
+.profiles { gap: 6px 22px; margin-top: 15px }
+.profiles a,.links a { gap: .32em; min-height: 28px; font-size: 14px; font-weight: 550 }
+.profiles a { color: var(--muted) }
+.profiles a:hover,.mail:hover,.links a:hover { text-decoration: underline; color: var(--cinnabar) }
+.profiles .icon,.links .icon { width: .78em; height: .78em }
+
+/* Numbered sections */
+.chapter { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 21.5% minmax(0,1fr); gap: 4%; padding-block: 49px 54px; align-items: start }
+.heading { position: sticky; top: calc(var(--mast) + 30px) }
+.index { color: var(--cinnabar); display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 560; letter-spacing: .05em; margin-bottom: 9px }
+.index::after { content: ""; height: 1px; width: 34px; background: var(--cinnabar) }
+h2 { font-size: clamp(30px,2.65vw,38px); letter-spacing: -.035em; overflow-wrap: anywhere }
+h2:lang(zh) { font-size: clamp(24px,2.35vw,31px); line-height: 1.42; letter-spacing: .02em }
+h3 { font-size: 22px; letter-spacing: -.017em; line-height: 1.3 }
+h3:lang(zh) { font-size: 20px }
+.sub { margin: 37px 0 22px; color: var(--deep); font-size: 25px }
+.body { min-width: 0 }
+.rows li,.papers li { display: grid; grid-template-columns: minmax(125px,18%) minmax(0,1fr); gap: 20px }
+.rows li + li,.papers li + li { border-top: 1px solid var(--hair); margin-top: 17px; padding-top: 17px }
+.rows p,.citation p { margin-top: 4px }
+.date,.venue { color: var(--deep); font-size: 14px; font-weight: 600; line-height: 1.55; padding-top: 3px }
+.date:lang(zh) { padding-top: 4px }
+.meta,.note { font-size: 14.5px; color: var(--muted) }
+details { margin-top: 19px }
+summary { width: fit-content; color: var(--sea); font-weight: 570; font-size: 14.5px; padding-block: 6px; cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::before { content: "+"; display: inline-block; width: 20px; font-size: 18px; line-height: 1; font-weight: 450 }
+details[open] summary::before { content: "−" }
+details[open] summary { margin-bottom: 12px }
+details .rows,details p { font-size: 15px }
+.projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 44px; row-gap: 30px }
+.projects article { display: flex; flex-direction: column; border-bottom: 1px solid var(--hair); padding-bottom: 22px }
+.drawing { width: 84px; height: 50px; color: var(--sea); margin-bottom: 16px }
+.drawing > circle { fill: var(--cinnabar); stroke: var(--cinnabar) }
+.topic { font-size: 13px; color: var(--muted); font-weight: 550; line-height: 1.55 }
+.topic span { margin: 0 3px }
+.projects h3 { font-size: 28px; font-family: var(--serif); font-weight: 500; letter-spacing: -.027em; margin: 4px 0 9px }
+.projects p { flex: 1; font-size: 15.5px; line-height: 1.68 }
+.projects p:lang(zh) { line-height: 1.85 }
+.links { display: flex; gap: 3px 17px; margin-top: 10px }
+.links span { font-weight: 400 }
+.filters { display: flex; align-items: center; margin-bottom: 27px; gap: 20px; flex-wrap: wrap }
+.filters button { color: var(--muted); font-size: 14px; font-weight: 580; min-height: 35px; padding-inline: 2px; border-bottom: 2px solid transparent }
+.filters button:hover { color: var(--cinnabar) }
+.filters button[aria-pressed=true] { border-color: var(--cinnabar); color: var(--deep) }
+.papers li + li,.grants li + li { margin-top: 25px; padding-top: 25px }
+.papers li,.projects article { scroll-margin-top: 11px }
+.papers li:target h3 { color: var(--sea); text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #a9c5c1; text-decoration-thickness: 1px }
+.imprint span { display: block }
+.venue { font-size: 15px }
+.note,.status { font-size: 13px; margin-top: 4px }
+.status,.prize { color: var(--cinnabar); font-weight: 570 }
+.prize { font-size: 14px }
+.citation h3 { font-size: 21px; font-weight: 550; text-wrap: pretty; letter-spacing: -.014em }
+.citation h3:lang(zh) { font-weight: 650; letter-spacing: .01em }
+.citation p { margin-top: 7px }
+.synopsis { font-size: 15px }
+.citation .links { margin-top: 5px }
+.grants p { margin-top: 7px }
+footer { border-top: 1px solid var(--rule); padding-block: 28px 45px; display: flex; gap: 14px; align-items: baseline; justify-content: space-between; font-size: 14px; color: var(--muted) }
+footer a { white-space: nowrap }
+@media (max-width: 1110px) {
+  .wrap { width: 90% }
+  .hero { column-gap: 28px }
+  .portrait { width: 66% }
+  .position:lang(en) .divider { display: none }
+  .position:lang(en) a { display: block }
+  .profiles { gap: 3px 16px }
+  .actions .mail { margin-left: 0 }
+  .chapter { grid-template-columns: 22% minmax(0,1fr) }
+  .projects { column-gap: 32px }
+}
+@media (max-width: 1010px) {
+  :root { --mast: 64px }
+  .bar { flex-wrap: wrap; gap: 0 18px }
+  .languages { margin-left: auto }
+  nav { order: 3; flex-basis: 100%; flex-wrap: wrap; justify-content: space-between }
+  nav a { line-height: 44px }
+  .enhanced #menu { display: flex }
+  .enhanced nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--paper);
+    grid-template-columns: repeat(2,1fr); gap: 0; padding: 12px 5% 20px;
+    box-shadow: 0 12px 20px #153a4314; border-block: 1px solid var(--hair);
+    max-height: calc(100vh - var(--mast)); overflow: auto;
+  }
+  .enhanced nav.open { display: grid }
+  nav a[aria-current] { color: var(--cinnabar) }
+  nav a[aria-current]::after { display: none }
+  .chapter { display: block; padding-block: 38px }
+  .heading { position: static; display: flex; gap: 18px; margin-bottom: 28px; align-items: center }
+  .index { margin: 0; gap: 9px }
+  .index::after { width: 24px }
+  .hero { grid-template-columns: minmax(0,1.92fr) minmax(0,1fr) }
+  .portrait { grid-row: 1/3 }
+  .contact { grid-column: 1/-1 }
+  .actions .mail { margin-left: 10px }
+  .lead { font-size: 20px }
+  h1 { font-size: 51px }
+}
+@media (max-width: 740px) {
+  .hero { grid-template-columns: minmax(0,1fr) 27%; column-gap: 5%; padding-block: 42px 34px }
+  .portrait { grid-row: 1; width: 76%; max-width: 126px }
+  .portrait img { outline-width: 4px }
+  .ripple { width: 170%; left: -35% }
+  .bio { grid-column: 1/-1; margin-top: 29px }
+  .discipline { font-size: 10px; letter-spacing: .095em }
+  h1,h1:lang(zh) { font-size: clamp(38px,7vw,48px) }
+  .position,.position:lang(zh) { font-size: 15px }
+  .rows li,.papers li { gap: 12px }
+  .projects { grid-template-columns: 1fr; gap: 24px }
+  .drawing { width: 70px; height: 44px; position: absolute; right: 0; top: 6px }
+  .projects article { position: relative }
+  .projects h3,.topic { margin-right: 80px }
+  .projects h3 { font-size: 26px }
+}
+@media (max-width: 600px) {
+  :root { --mast: 61px }
+  .wrap { width: 89% }
+  body { font-size: 15.5px }
+  .bar { column-gap: 15px }
+  .signature { gap: 8px }
+  .signature svg { width: 32px; height: 32px }
+  .signature span,.signature:lang(zh) span { font-size: 18px }
+  .hero { padding-top: 32px; column-gap: 4% }
+  .discipline { gap: 7px; font-size: 9.4px; letter-spacing: .08em }
+  .discipline:lang(zh) { font-size: 12px }
+  .discipline::before { width: 17px }
+  h1 { font-size: clamp(32px,8.9vw,46px); margin-block: 10px }
+  h1 span,h1 span:lang(en) { margin-left: .25em; letter-spacing: 0; vertical-align: .1em }
+  h1 span:lang(en) { font-size: .48em }
+  .position,.position:lang(zh) { font-size: 14px; line-height: 1.55 }
+  .bio { margin-top: 25px }
+  .lead,.lead:lang(zh) { font-size: 19px }
+  .contact { margin-top: 20px }
+  .actions { gap: 9px 12px }
+  .cv { padding-inline: 13px }
+  .actions .mail { margin: 0; width: 100% }
+  .profiles { margin-top: 2px; gap: 3px 15px }
+  .profiles a { font-size: 13.5px; min-height: 32px }
+  .chapter { padding-block: 31px }
+  .heading { gap: 13px; margin-bottom: 21px }
+  h2 { font-size: 28px }
+  .index { font-size: 12px }
+  .index::after { width: 18px }
+  .sub { margin: 27px 0 17px; font-size: 22px }
+  .rows li,.papers li { display: block }
+  .date,.date:lang(zh) { display: block; padding: 0; margin-bottom: 6px; font-size: 13.5px }
+  .imprint { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin-bottom: 6px }
+  .imprint span { margin: 0; padding-top: 0 }
+  .filters { gap: 15px; margin-bottom: 18px }
+  .citation h3,.grants h3 { font-size: 19px; line-height: 1.34 }
+  .links a { min-height: 34px }
+  .papers li + li,.grants li + li { margin-top: 20px; padding-top: 20px }
+  .meta { font-size: 14px }
+  footer { font-size: 12px; padding-block: 22px 30px }
+}
+@media (max-width: 390px) {
+  h1 span,h1 span:lang(en) { display: block; margin: 4px 0 0; font-size: 19px }
+  .discipline { letter-spacing: .03em }
+  .discipline::before { display: none }
+  .filters { gap: 11px }
+  .drawing { width: 55px }
+  .projects h3,.topic { margin-right: 60px }
+  .projects h3 { font-size: 23px }
+  .signature span { font-size: 16px }
+  .bar { column-gap: 9px }
+  .cv { padding-inline: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
+@media print {
+  :root { --mast: 0px; --paper: white }
+  .wrap { width: 100% }
+  .masthead,.skip,.filters,.actions .cv,footer a,summary { display: none }
+  .hero,.chapter { padding-block: 1.4rem }
+  .heading { position: static }
+  article,li { break-inside: avoid }
+  h2,h3 { break-after: avoid }
+}
+/* A photographic study and a short, bilingual plate caption for each publication. */
+.papers li { grid-template-columns: 28% minmax(0,1fr); gap: 28px; align-items: start }
+.art { margin: 4px 0 0; display: block; color: var(--muted) }
+.plate { overflow: hidden; aspect-ratio: 648/390; background: #e6e7e6; position: relative }
+.plate img { display:block; width:100%; height:100%; object-fit:cover }
+.plate::after { content:""; inset:0; position:absolute; box-shadow:inset 0 0 0 1px rgb(31 46 60 / 7%); pointer-events:none }
+.art.ready { cursor: zoom-in }
+.art figcaption { display:flex; align-items:baseline; gap:9px; margin:9px 0 0; font-size:12.5px; font-weight:500; text-wrap:pretty; line-height:1.45; letter-spacing:.005em }
+.art figcaption:lang(zh) { font-size:13px; letter-spacing:.04em }
+.art .figure-no { flex:none; font:500 11px/1.2 "SFMono-Regular",Consolas,"Liberation Mono",monospace; letter-spacing:.045em; color:#335378; border-right:1px solid #afb9c1; padding-right:9px }
+.art:hover figcaption, .art:focus-visible figcaption { color:var(--sea) }
+.citation .imprint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 6px }
+.citation .imprint span { padding: 0; margin: 0 }
+.citation .venue { font-size: 14px }
+.papers li + li { padding-top: 30px; margin-top: 30px }
+.art-note { color: var(--muted); font-size: 13px; margin-top: 28px }
+dialog { width: min(92vw,704px); padding: 22px 24px 25px; border: 1px solid var(--hair); border-radius: 3px; color: var(--ink); background: var(--paper); box-shadow: 0 16px 80px #061e2933 }
+dialog::backdrop { background: #101b25ce }
+dialog .plate { width:100% }
+dialog p { margin: 15px 0 0; font: 500 21px/1.3 var(--serif); letter-spacing:-.01em }
+dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:var(--text); line-height:1.65 }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px; color: #335378; font-size: 14px; font-weight:540 }
+.dialog-header button { color: var(--ink); font-size: 27px; width: 36px; height: 36px; line-height: 1; border-radius: 3px }
+.dialog-header button:hover { background: var(--hair) }
+@media(max-width:740px) {
+  .papers li { grid-template-columns: 31% minmax(0,1fr); gap: 18px }
+  .art figcaption { flex-wrap:wrap; gap:4px 8px }
+  dialog { padding: 12px 15px 19px }
+  dialog p { font-size:19px }
+}
+@media(max-width:600px) {
+  .papers li { display: block }
+  .art { margin: 0 0 14px; width: 100% }
+  .art figcaption { margin-top:7px }
+  .papers li + li { padding-top: 26px; margin-top: 26px }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about-me">{{ ui.skip }}</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 46 46">
+      <g fill="none" stroke="currentColor" stroke-width="1.95">
+        <ellipse cx="21" cy="21" rx="17.5" ry="18"/>
+        <ellipse cx="21" cy="21" rx="11.5" ry="18"/>
+        <ellipse cx="21" cy="21" rx="5" ry="18"/>
+        <path d="m21 25 18 16" stroke-width="2.6"/>
+      </g>
+      <circle fill="#c24b2d" cx="39" cy="41" r="3.4"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 20 20">
+      <path d="M10 2v11m-4.5-4.5L10 13l4.5-4.5M3 13v4h14v-4"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="mail" viewBox="0 0 20 20"><rect x="1.5" y="3.5" width="17" height="13" rx="1.8"/><path d="m2 5 8 6 8-6"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#about-me" class="signature" aria-label="{{ ui.name }} · {{ ui.top }}">
+        <svg width="38" height="38" aria-hidden="true"><use href="#mark"/></svg>
+        <span>{{ ui.name }}</span>
+      </a>
+      <nav id="sections" aria-label="{{ ui.nav }}">
+        {% for item in db.navigation %}
+          <a href="#{{ item.id }}">{{ item.label[locale] }}</a>
+        {% endfor %}
+      </nav>
+      <div class="languages" translate="no">
+        {% if locale == 'zh' %}
+          <a class="switch" href="/" lang="en" hreflang="en" aria-label="View in English">EN</a><i>/</i><span aria-current="page">中文</span>
+        {% else %}
+          <span aria-current="page">EN</span><i>/</i><a class="switch" href="/zh/" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文版">中文</a>
+        {% endif %}
+      </div>
+      <button id="menu" hidden type="button" aria-controls="sections" aria-expanded="false" aria-label="{{ ui.menu }}">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 22 22"><path d="M2 7h18M2 15h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="profile">
+    <section id="about-me" class="hero" aria-labelledby="name" tabindex="-1">
+      <div class="identity">
+        <div class="discipline">{{ ui.focus }}</div>
+        <h1 id="name" translate="no">{{ ui.name }} <span lang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{{ db[other].name }}</span></h1>
+        <div class="position">
+          {% if locale == 'zh' %}
+            <a href="{{ ui.profile | escape }}">{{ ui.institution }}</a><span class="divider"> · </span>{{ ui.role }}
+          {% else %}
+            {{ ui.role }} <span class="divider">·</span> <a href="{{ ui.profile | escape }}">{{ ui.institution }}</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="portrait">
+        <svg aria-hidden="true" class="ripple" viewBox="0 0 480 480" fill="none">
+          <g stroke="currentColor" stroke-width=".83">
+            {% for n in (0..26) %}
+              <ellipse cx="240" cy="240" rx="{{ n | times: 4 | plus: 136 }}" ry="{{ n | times: 2 | plus: 136 }}" transform="rotate({{ n | times: 2 | minus: 87 }} 240 240)"/>
+            {% endfor %}
+          </g>
+          <circle cx="404" cy="93" r="6.1" fill="#c24b2d"/>
+        </svg>
+        <img src="/images/profile.png" alt="{{ ui.name }}" width="250" height="325" fetchpriority="high">
+      </div>
+
+      <div class="bio">
+        <p class="lead">{{ ui.intro }}</p>
+        <p>{{ ui.bio }}</p>
+        <p>{{ ui.current }}</p>
+      </div>
+      <div class="contact" role="group" aria-label="{{ ui.contact }}">
+        <div class="actions">
+          {% for lang in (1..2) %}
+            {% if forloop.first %}{% assign cv = locale %}{% else %}{% assign cv = other %}{% endif %}
+            {% assign filename = cv | upcase | prepend: 'Zhigu_Qian_CV_' | append: '.pdf' %}
+            <a class="cv" href="/newfiles/{{ filename }}" download="{{ filename }}" type="application/pdf" lang="{% if cv == 'zh' %}zh-CN{% else %}en{% endif %}">
+              {% if cv == 'zh' %}中文简历{% else %}English CV{% endif %}
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+            </a>
+          {% endfor %}
+          <a class="mail" href="mailto:{{ db.email }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>{{ db.email }}</a>
+        </div>
+        <div class="profiles">
+          <a href="{{ ui.profile | escape }}">{{ ui.profile_label }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          {% for profile in db.profiles %}
+            <a href="{{ profile.url | escape }}">{{ profile.label }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% for chapter in db.navigation offset:1 %}
+      {% assign key = chapter.id %}
+      {% for old_id in chapter.alias %}<span class="alias" id="{{ old_id }}"></span>{% endfor %}
+      <section class="chapter" id="{{ key }}" aria-labelledby="heading{{ key }}">
+        <div class="heading">
+          <span class="index" aria-hidden="true">0{{ forloop.index }}</span>
+          <h2 id="heading{{ key }}">{{ ui[key] }}</h2>
+        </div>
+        <div class="body">
+          {% case key %}
+          {% when '-news' %}
+            <ul class="rows news">
+              {% for entry in db.latest %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+            <details id="archive">
+              <summary>{{ ui.earlier }}</summary>
+              <ul class="rows">
+                {% for entry in db.archive %}
+                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+                {% endfor %}
+              </ul>
+            </details>
+
+          {% when 'experience' %}
+            <div class="projects">
+              {% for project in db.projects %}
+              <article id="project-{{ project.key }}">
+                <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                {% case project.key %}
+                {% when 'voice' %}
+                  <path d="M2 30H9M15 24V36M21 18V42M27 11V49M33 4V56M39 13V47M45 20V40M51 25V35M57 16V44M63 10V50M69 18V42M75 22V38M81 27V33M87 30H94"/>
+                  <circle cx="33" cy="16" r="3.9"/>
+                {% when 'memoryweaver' %}
+                  <path d="M18 42 8 41 15 3 67 12M25 48H18V9H72V14"/>
+                  <path d="M27 17H82V55H27ZM27 46 47 26 71 55M61 43 70 33 82 46"/>
+                  <circle cx="62" cy="28" r="4"/>
+                {% when 'beside' %}
+                  <rect x="10" y="4" width="28" height="45" rx="5"/>
+                  <rect x="57" y="11" width="28" height="45" rx="5"/>
+                  <path d="M10 30Q24 4 46 29T85 29M10 30Q24 52 46 29T85 29M21 43H27M68 50H74"/>
+                  <circle cx="46" cy="29" r="4"/>
+                {% when 'storyripple' %}
+                  <path d="M5 30H28C47 30 42 8 62 8H90M28 30H90M28 30C47 30 42 52 62 52H90"/>
+                  <g fill="var(--paper)"><circle cx="5" cy="30" r="3"/><circle cx="90" cy="8" r="4"/><circle cx="90" cy="30" r="4"/><circle cx="90" cy="52" r="4"/></g>
+                  <circle cx="29" cy="30" r="4.3"/>
+                {% endcase %}
+                </svg>
+                <div class="topic">{{ project.topic[locale] }} <span>·</span> {{ project.period }}</div>
+                <h3 translate="no">{{ project.name }}</h3>
+                <p>{{ project.description[locale] }}</p>
+                <div class="links">
+                  {% for link in project.links %}<a href="#{{ link.ref }}">{{ link.label[locale] }} <span aria-hidden="true">↓</span></a>{% endfor %}
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+            <h3 class="sub">{{ ui.field }}</h3>
+            <ul class="rows">
+              {% for entry in db.fieldwork %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+            <details id="early-work"><summary>{{ ui.past }}</summary><p>{{ ui.past_descr }}</p></details>
+
+          {% when '-publications' %}
+            <div class="filters" role="group" aria-label="{{ ui.filter }}" hidden>
+              <button type="button" data-year="" aria-pressed="true">{{ ui.all_years }}</button>
+              {% assign years = db.papers | map: 'year' | uniq %}
+              {% for year in years %}<button type="button" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>{% endfor %}
+            </div>
+            <ol class="papers">
+              {% for paper in db.papers %}
+              <li id="{{ paper.id }}" data-year="{{ paper.year }}">
+                {% case paper.id %}
+                {% when 'storyripple' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '情节改动的连锁影响' %}
+                    {% assign alt = '蓝线串联雨巷、楼梯和门口的照片，指向改写一条线索可能影响的其他情节。' %}
+                  {% else %}
+                    {% assign theme = 'Plot dependencies' %}
+                    {% assign alt = 'A blue thread connects photographs of an alley, a staircase and a doorway, tracing how a change to one clue can affect others.' %}
+                  {% endif %}
+                {% when 'beside' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '异步代际沟通' %}
+                    {% assign alt = '两幅错开的画面中，一边是窗前的植物，一边是叶片的投影，表现两代人在不同时间分享日常。' %}
+                  {% else %}
+                    {% assign theme = 'Staying in touch' %}
+                    {% assign alt = 'A plant by a window and its shadow in a second room suggest how family members share a moment at different times.' %}
+                  {% endif %}
+                {% when 'memoryweaver' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '记忆图像的修订' %}
+                    {% assign alt = '老屋照片上覆盖着半透明描图纸。蓝色笔迹沿着屋檐重新勾勒出讲述者记得的轮廓。' %}
+                  {% else %}
+                    {% assign theme = 'Revising an illustration' %}
+                    {% assign alt = 'A blue line on tracing paper redraws the eaves of a courtyard house as the storyteller remembers them.' %}
+                  {% endif %}
+                {% when 'doubao' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '对话式 AI 进入家庭' %}
+                    {% assign alt = '窗格的影子落在木桌上。盖碗旁的手机显示着一道声波。' %}
+                  {% else %}
+                    {% assign theme = 'AI in the home' %}
+                    {% assign alt = 'Window shadows fall across a tea table. A blue waveform appears on a phone beside a lidded teacup.' %}
+                  {% endif %}
+                {% when 'intention' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '从语音到操作意图' %}
+                    {% assign alt = '一段声波从说话者的唇边延伸至一个蓝色方框，表现语音助手从口语中识别操作意图的过程。' %}
+                  {% else %}
+                    {% assign theme = 'Interpreting intent' %}
+                    {% assign alt = 'A waveform travels from a speaker’s lips to an outlined square, suggesting how an assistant interprets a spoken request.' %}
+                  {% endif %}
+                {% when 'coas2w' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '口语与书面语对齐' %}
+                    {% assign alt = '一条蓝色透明带同时标出声波和文字条带中相互对应的片段。' %}
+                  {% else %}
+                    {% assign theme = 'Speech–text alignment' %}
+                    {% assign alt = 'A translucent blue band aligns a segment of speech with its written counterpart on a second strip of paper.' %}
+                  {% endif %}
+                {% when 'douyin' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '短视频中的非正式学习' %}
+                    {% assign alt = '手机上的水墨画教学画面，与纸上正在临摹的竹叶相互呼应。' %}
+                  {% else %}
+                    {% assign theme = 'Informal learning' %}
+                    {% assign alt = 'A bamboo painting in progress echoes the brushwork in a short video on a phone.' %}
+                  {% endif %}
+                {% when 'voice' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '语音交互与代际关系' %}
+                    {% assign alt = '两代人的指尖之间是一段声波，表现家庭关系与语音交互的联系。' %}
+                  {% else %}
+                    {% assign theme = 'Voice across generations' %}
+                    {% assign alt = 'A sound wave bridges the fingertips of two generations, connecting family relationships and voice interaction.' %}
+                  {% endif %}
+                {% when 'autonomy' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '半熟人社区的社会支持' %}
+                    {% assign alt = '蓝色细线把分散的人像连接在一起，表现线上社区里逐渐建立的联系。' %}
+                  {% else %}
+                    {% assign theme = 'Online social support' %}
+                    {% assign alt = 'Blue threads connect individual portraits, suggesting the ties formed in an online community.' %}
+                  {% endif %}
+                {% when 'case-study' %}
+                  {% if locale == 'zh' %}
+                    {% assign theme = '技术自主性的形成' %}
+                    {% assign alt = '指尖触碰屏幕，一圈蓝色细线标出自主完成操作的瞬间。' %}
+                  {% else %}
+                    {% assign theme = 'Digital autonomy' %}
+                    {% assign alt = 'A fine blue ring marks the moment a fingertip touches a screen, representing independent use.' %}
+                  {% endif %}
+                {% else %}
+                  {% assign theme = paper.venue %}
+                  {% assign alt = paper.title %}
+                {% endcase %}
+                <figure class="art">
+                  <div class="plate">
+                    <img src="/images/research.svg#{{ paper.id }}" width="648" height="390" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+                  </div>
+                  <figcaption><span class="figure-no">{% if forloop.index == 10 %}10{% else %}0{{ forloop.index }}{% endif %}</span><span>{{ theme }}</span></figcaption>
+                </figure>
+                <div class="citation">
+                <div class="imprint">
+                  <span class="venue">{{ paper.venue }}</span>
+                  {% if paper.accepted %}<span class="status">{{ ui.accepted }}</span>{% endif %}
+                  {% if paper.note %}<span class="note">{{ paper.note[locale] }}</span>{% endif %}
+                </div>
+                  <h3 translate="no" lang="{% if paper.id == 'doubao' %}zh-CN{% else %}en{% endif %}">{{ paper.title | escape }}</h3>
+                  {% if locale == 'zh' %}
+                    <p class="synopsis">{{ paper.summary }}</p>
+                  {% elsif paper.translation %}
+                    <p class="synopsis">{{ paper.translation }}</p>
+                  {% endif %}
+                  <p class="meta" translate="no">{{ paper.authors[locale] }}</p>
+                  {% if paper.details %}<p class="meta" lang="en">{{ paper.details }}</p>{% endif %}
+                  {% if paper.recognition %}<p class="prize">{{ paper.recognition[locale] }}</p>{% endif %}
+                  {% if paper.resources %}
+                    <div class="links">
+                      {% for resource in paper.resources %}
+                      <a href="{{ resource.url | escape }}" aria-label="{{ resource.label[locale] }} · {{ paper.title | escape }}">{{ resource.label[locale] }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ol>
+            <p class="art-note">{% if locale == 'zh' %}配图为 AI 生成的概念图，用于说明研究主题，不含研究参与者的照片或实验数据。{% else %}These AI-generated images illustrate research themes. They contain no participant photographs or experimental data.{% endif %}</p>
+
+          {% when 'funding' %}
+            <ul class="rows grants">
+              {% for grant in db.grants %}
+              <li>
+                <div class="imprint"><span class="date">{{ grant.period }}</span><span class="note">{{ grant.amount[locale] }}</span></div>
+                <div>
+                  <h3>{{ grant.program[locale] }}</h3>
+                  <p>{{ grant.topic[locale] }}</p>
+                  {% if grant.note %}<p class="meta">{{ grant.note[locale] }} {% if grant.url %}<a href="{{ grant.url }}">{{ grant.number }}</a>{% endif %}</p>{% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+            <details id="collaborations">
+              <summary>{{ ui.collaborations }}</summary>
+              <ul class="rows">
+                {% for entry in db.collabs %}
+                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+                {% endfor %}
+              </ul>
+            </details>
+
+          {% when 'education' %}
+            <ul class="rows">
+              {% for entry in db.career %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+            <h3 class="sub" id="-honors-and-awards">{{ ui.awards }}</h3>
+            <ul class="rows">
+              {% for entry in db.honors %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+
+          {% when 'talks', 'services' %}
+            {% if key == 'talks' %}{% assign entries = db.talks %}{% else %}{% assign entries = db.service %}{% endif %}
+            <ul class="rows">
+              {% for entry in entries %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+          {% endcase %}
+        </div>
+      </section>
+    {% endfor %}
+  </main>
+
+  <footer class="wrap">
+    <span>{{ ui.foot }}</span>
+    <a href="#about-me">{{ ui.top }} ↑</a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="art-caption" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View conceptual image{% endif %}">
+    <div class="dialog-header">
+      <span>{% if locale == 'zh' %}研究主题 · AI 生成概念图{% else %}Research theme · AI-generated image{% endif %}</span>
+      <button type="button" autofocus aria-label="{% if locale == 'zh' %}关闭{% else %}Close{% endif %}">×</button>
+    </div>
+    <div class="plate"><img alt="" width="648" height="390"></div>
+    <span class="plate-reading"></span>
+    <p id="art-caption" translate="no"></p>
+  </dialog>
+  <script>
+(() => {
+  'use strict';
+  const one = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const masthead = one('.masthead');
+  const menu = one('#menu');
+  const nav = one('#sections');
+  const links = all('#sections a');
+  const sections = all('main > section');
+  const toggle = one('.switch');
+  const alternate = toggle.getAttribute('href');
+  const filters = one('.filters');
+  const buttons = all('.filters button');
+  const papers = all('.papers li');
+  const entries = all('.papers li, .projects article, #-honors-and-awards, details');
+  const anchor = () => document.getElementById(location.hash.slice(1));
+  let year = '';
+  let active;
+  let queued = false;
+
+  function showMenu(show) {
+    nav.classList.toggle('open', show);
+    menu.setAttribute('aria-expanded', String(show));
+  }
+  function filter(value) {
+    year = value;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.year === year)));
+    papers.forEach(item => { item.hidden = !!year && item.dataset.year !== year; });
+    schedule();
+  }
+  function alignAnchor() {
+    const element = anchor();
+    if (!element) return;
+    if (element.matches('details')) element.open = true;
+    if (element.hidden && papers.includes(element)) filter('');
+    element.scrollIntoView({block: 'start'});
+    schedule();
+  }
+
+  // Preserve the nearest section, project or paper across language changes.
+  function followReading() {
+    queued = false;
+    const top = masthead.getBoundingClientRect().bottom;
+    const line = top + Math.min(124, window.innerHeight * .2);
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1];
+    }
+    if (active !== current) {
+      active = current;
+      links.forEach(link => {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    let target = current;
+    const selected = anchor();
+    for (const entry of entries) {
+      if (!current.contains(entry) || entry.hidden || entry.matches('details:not([open])')) continue;
+      const rect = entry.getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > top + 16) {
+        if (target === current || entry === selected || rect.top > target.getBoundingClientRect().top) target = entry;
+      }
+    }
+    const query = year && current.id === '-publications' ? '?year=' + year : '';
+    toggle.setAttribute('href', alternate + query + (target.id === 'about-me' ? '' : '#' + target.id));
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(followReading);
+  }
+
+  // Progressive enhancement. Both the illustration and its text alternative work without JS.
+  const viewer = one('#viewer');
+  if (typeof viewer.showModal === 'function') {
+    const photo = viewer.querySelector('img');
+    const title = viewer.querySelector('p');
+    all('.art').forEach(frame => {
+      const image = frame.querySelector('img');
+      const caption = frame.closest('li').querySelector('h3');
+      const zoom = () => {
+        photo.src = image.src;
+        photo.alt = '';
+        viewer.querySelector('.plate-reading').textContent = image.alt;
+        title.textContent = caption.textContent;
+        title.lang = caption.lang;
+        viewer.showModal();
+      };
+      frame.classList.add('ready');
+      frame.tabIndex = 0;
+      frame.setAttribute('role','button');
+      frame.setAttribute('aria-haspopup','dialog');
+      frame.setAttribute('aria-label', viewer.dataset.zoom + ' · ' + image.alt);
+      frame.addEventListener('click', zoom);
+      frame.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          zoom();
+        }
+      });
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer && (event.clientX < viewer.getBoundingClientRect().left ||
+          event.clientX > viewer.getBoundingClientRect().right || event.clientY < viewer.getBoundingClientRect().top ||
+          event.clientY > viewer.getBoundingClientRect().bottom)) viewer.close();
+    });
+  }
+
+  document.documentElement.classList.add('enhanced');
+  menu.hidden = false;
+  menu.addEventListener('click', () => showMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) showMenu(false);
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.ctrlKey && !event.metaKey) {
+      const item = document.getElementById(link.hash.slice(1));
+      if (item && item.hidden && papers.includes(item)) filter('');
+      if (item && item.matches('details')) item.open = true;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  masthead.addEventListener('focusout', event => {
+    if (event.relatedTarget && !masthead.contains(event.relatedTarget)) showMenu(false);
+  });
+  filters.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    filter(button.dataset.year);
+    const url = new URL(location.href);
+    if (year) url.searchParams.set('year', year);
+    else url.searchParams.delete('year');
+    if (url.hash && url.hash !== '#-publications') url.hash = '-publications';
+    history.replaceState(null, '', url);
+  }));
+  const initial = new URLSearchParams(location.search).get('year');
+  if (initial && buttons.some(b => b.dataset.year === initial)) filter(initial);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', alignAnchor);
+  document.addEventListener('toggle', schedule, true);
+  if (location.hash) alignAnchor();
+  followReading();
+})();
+  </script>
+</body>
+</html>
