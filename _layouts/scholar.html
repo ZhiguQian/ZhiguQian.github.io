@@ -1226,71 +1226,71 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 {% when 'doubao' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '对话式 AI 进入家庭' %}
-                    {% assign alt = '当豆包从回答问题的助手变成日常聊天的对象，老年人会在什么情况下找家人、朋友或 AI 交谈？' %}
+                    {% assign alt = '老人拍下食品配料表，向豆包求证。同一句提醒，家人说起来像管束，AI 的回答却可能显得中立。随时能问也可能让人过于信任答案。' %}
                     {% assign cover_alt = '窗格的影子落在茶桌上，青绿盖碗旁的手机显示着橙色声波。' %}
                   {% else %}
                     {% assign theme = 'AI in the home' %}
-                    {% assign alt = 'As Doubao becomes an everyday conversation partner, when might older adults choose to talk with family, friends or an AI assistant?' %}
+                    {% assign alt = 'An older woman asks Doubao about a food label. Advice from family can feel controlling, while the same message from an AI may seem neutral and invite too much trust.' %}
                     {% assign cover_alt = 'Afternoon light falls on a lidded teacup and a phone displaying an orange sound wave.' %}
                   {% endif %}
                 {% when 'intention' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '从语音到操作意图' %}
-                    {% assign alt = '以询问明天是否下雨为例，展示大语言模型如何把口语请求整理为查询天气预报的操作。' %}
+                    {% assign alt = '示意请求同时包含查明天的天气和设置早上七点的闹钟。模型把一句口语整理为两条指令，分别对应天气和时钟应用。图据论文摘要绘制。' %}
                     {% assign cover_alt = '说话者的嘴唇和橙色方框之间，一段声波由青绿渐变为湖蓝。' %}
                   {% else %}
                     {% assign theme = 'Interpreting intent' %}
-                    {% assign alt = 'An illustrative request about rain becomes a specific action in a weather app through a language model’s interpretation of the speaker’s intent.' %}
+                    {% assign alt = 'In this illustrative request, a speaker asks about rain tomorrow and sets a 7 a.m. alarm. A language model maps the request to actions in two apps. This diagram is based on the published abstract.' %}
                     {% assign cover_alt = 'A waveform runs from a speaker’s lips to a small orange square, suggesting the translation of speech into an action.' %}
                   {% endif %}
                 {% when 'coas2w' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '口语与书面语对齐' %}
-                    {% assign alt = '以一句带停顿的口述为例，说明如何参考四句上下文，将口语与书面语对齐。COAS2W 共包含 10,004 组配对语料。' %}
+                    {% assign alt = '口述中先说“哥五个”又改为“哥六个”，后文提到六兄弟共同继承房产，帮助确认人数。图中还列出了 10,004 组句对中四类语言现象的分布。' %}
                     {% assign cover_alt = '透明的橙色条带标记出上下两行声波和文字中对应的片段。' %}
                   {% else %}
                     {% assign theme = 'Speech–text alignment' %}
-                    {% assign alt = 'An illustrative example shows how a spoken utterance is paired with its written form using four sentences of context. COAS2W contains 10,004 such pairs.' %}
+                    {% assign alt = 'A speaker says five brothers, then six. A later reference to six brothers inheriting a house helps resolve the correction. The chart counts four overlapping error categories across 10,004 sentence pairs.' %}
                     {% assign cover_alt = 'An orange strip aligns part of a waveform with its written counterpart below.' %}
                   {% endif %}
                 {% when 'douyin' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '短视频中的非正式学习' %}
-                    {% assign alt = '以学习画竹为例，呈现老年人通过短视频、直播和评论学习技能，获得陪伴感和生活意义的过程。' %}
+                    {% assign alt = '三位抖音用户的经历各不相同。有人因越剧结交朋友，有人在韩语直播间答疑，也有人为了重看一段书法教学，不得不反复翻找收藏夹。' %}
                     {% assign cover_alt = '手机里的水墨画教程旁，一张宣纸上画着刚刚临摹的竹叶。' %}
                   {% else %}
                     {% assign theme = 'Informal learning' %}
-                    {% assign alt = 'An older adult practices painting bamboo. Short videos, live lessons and comments offer opportunities to develop skills, find companionship and gain a sense of purpose.' %}
+                    {% assign alt = 'Three learners on Douyin describe making friends through Yue opera, moderating a Korean class and searching through saved videos for a calligraphy lesson.' %}
                     {% assign cover_alt = 'A brush painting of bamboo echoes a tutorial playing on a phone beside the paper.' %}
                   {% endif %}
                 {% when 'voice' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '语音交互与代际关系' %}
-                    {% assign alt = '对照老年人独自使用语音助手和子女在场时的情境，说明方言识别和家人的介入怎样影响自主使用。' %}
+                    {% assign alt = '语音助手把“洗衣机”听成“喜剧”。另外两个家庭中，一位儿子逐步教父亲查天气，另一位儿子直接接手操作，留给母亲练习的机会更少。' %}
                     {% assign cover_alt = '一段声波连接两代人相向伸出的指尖。' %}
                   {% else %}
                     {% assign theme = 'Voice across generations' %}
-                    {% assign alt = 'Comparing solo and family use of voice assistants shows why dialect recognition matters and how family support can both help and hinder independent use.' %}
+                    {% assign alt = 'A voice assistant mishears “washing machine” as “comedy” in Chinese. In two other households, one son teaches his father to check the weather, while another takes over before his mother can try.' %}
                     {% assign cover_alt = 'A short sound wave bridges the fingertips of an older and a younger person.' %}
                   {% endif %}
                 {% when 'autonomy' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '半熟人社区的社会支持' %}
-                    {% assign alt = '拼小圈以地理位置和社交关系连接用户。老年人相互帮助解决技术问题，也在交往中获得情感支持。' %}
+                    {% assign alt = '拼小圈通过地理位置和社交关系连接半熟人。一位同伴示范如何更换视频相册模板，帮助对方自己动手。创作与分享也带来了情感支持。' %}
                     {% assign cover_alt = '圆形照片里是几位长者的背影，橙色细线把不同的人连接在一起。' %}
                   {% else %}
                     {% assign theme = 'Online social support' %}
-                    {% assign alt = 'On Pinxiaoquan, location and social ties connect older adults who help each other solve technical problems and offer emotional support.' %}
+                    {% assign alt = 'On Pinxiaoquan, geography and social ties connect people who know each other in passing. A peer shows how to change a video album template. Creating and sharing also offer emotional support.' %}
                     {% assign cover_alt = 'Fine orange lines link a group of older adults pictured from behind in circular portraits.' %}
                   {% endif %}
                 {% when 'case-study' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '技术自主性的形成' %}
-                    {% assign alt = '语音转写听不懂方言。一位老年人请孙女录下常用语，为录音编号，在抖音直播中自行选取和回放。' %}
+                    {% assign alt = '莉莉把孙女录制的普通话短句编上号，在直播间选取播放。她还用点赞、草稿、收藏和发给自己这四种方式，把不同用途的视频分开存放。' %}
                     {% assign cover_alt = '手指轻触湖蓝色的屏幕，触点处出现一道橙色圆环。' %}
                   {% else %}
                     {% assign theme = 'Digital autonomy' %}
-                    {% assign alt = 'When speech recognition struggled with her accent, one older adult asked her granddaughter to record useful phrases. She numbered the clips so she could select and replay them during livestreams.' %}
+                    {% assign alt = 'Lily numbers Mandarin clips recorded by her granddaughter and plays them during livestreams. She uses likes, drafts, favorites and messages to herself to organize four kinds of videos.' %}
                     {% assign cover_alt = 'A fingertip touches a blue screen, marked by a thin orange circle.' %}
                   {% endif %}
                 {% else %}
@@ -1302,9 +1302,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                   {% when 'storyripple' %}{% assign fig_path = '/images/storyripple.svg' %}{% assign fw = 2248 %}{% assign fh = 1054 %}
                   {% when 'beside' %}{% assign fig_path = '/images/beside.svg' %}{% assign fw = 1418 %}{% assign fh = 540 %}
                   {% when 'memoryweaver' %}{% assign fig_path = '/images/memoryweaver.svg' %}{% assign fw = 1570 %}{% assign fh = 640 %}
-                  {% else %}{% assign fig_path = '' %}{% assign fw = 1080 %}{% assign fh = 464 %}
+                  {% else %}{% assign fig_path = '' %}{% assign fw = 1600 %}{% assign fh = 736 %}
                 {% endcase %}
-                <figure class="art" data-figure="{% if fig_path == '' %}/images/teasers.svg?v=1#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% else %}{{ fig_path }}{% endif %}" data-w="{{ fw }}" data-h="{{ fh }}" data-reading="{{ alt | escape }}">
+                <figure class="art" data-figure="{% if fig_path == '' %}/images/{% case paper.id %}{% when 'intention', 'coas2w', 'douyin' %}interaction{% else %}fieldwork{% endcase %}.svg#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% else %}{{ fig_path }}{% endif %}" data-w="{{ fw }}" data-h="{{ fh }}" data-reading="{{ alt | escape }}">
                   <div class="plate">
                     <img src="/images/research.svg?v=colour1#{{ paper.id }}" {% case paper.id %}{% when 'douyin', 'voice', 'autonomy', 'case-study' %}width="795" height="478"{% else %}width="648" height="390"{% endcase %} loading="lazy" decoding="async" alt="{{ cover_alt | escape }}">
                   </div>
@@ -1422,15 +1422,15 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     <a href="#profile">{{ ui.top }} ↑</a>
   </footer>
   {% if current == '-publications' %}
-  <dialog id="viewer" aria-labelledby="art-caption" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View illustration{% endif %}">
+  <dialog id="viewer" aria-labelledby="art-caption" aria-describedby="art-reading" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View illustration{% endif %}">
     <div class="dialog-header">
       <button type="button" class="show-figure" aria-pressed="true"></button>
       <button type="button" class="show-cover" aria-pressed="false">{% if locale == 'zh' %}封面{% else %}Cover{% endif %}</button>
       <button type="button" class="magnify" aria-pressed="false">{% if locale == 'zh' %}放大细节{% else %}Zoom in{% endif %}</button>
       <button class="close" type="button" autofocus aria-label="{% if locale == 'zh' %}关闭{% else %}Close{% endif %}">×</button>
     </div>
-    <div class="plate" tabindex="0" role="group" aria-label="{% if locale == 'zh' %}论文配图{% else %}Research figure{% endif %}"><img alt="" width="1080" height="464"></div>
-    <span class="plate-reading"></span>
+    <div class="plate" tabindex="0" role="group" aria-label="{% if locale == 'zh' %}论文配图{% else %}Research figure{% endif %}"><img alt="" width="1600" height="736"></div>
+    <span class="plate-reading" id="art-reading" aria-live="polite"></span>
     <p id="art-caption" translate="no"></p>
   </dialog>
   {% endif %}
@@ -1592,6 +1592,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
       photo.style.setProperty('--ratio',w+' / '+h);
       photo.style.setProperty('--fitted',String(62*w/h)+'svh');
       photo.style.setProperty('--expanded','max(145%, '+w+'px)');
+      photo.alt=useCover?image.alt:currentArt.querySelector('.figure-no').textContent;
       photo.src=useCover?image.src:art.figure;
       figText.textContent=useCover?image.alt:art.reading;
       coverButton.setAttribute('aria-pressed',String(useCover));
