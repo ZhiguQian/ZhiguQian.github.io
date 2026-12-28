@@ -65,6 +65,9 @@ include:
   - _pages
   - files
 exclude:
+  # Serve current CVs at the original URLs via the two legacy pages.
+  - "newfiles/中文简历zhigu.pdf"
+  - "newfiles/英文简历_正式版-1.pdf"
   - docs
   - google_scholar_crawler
   - "*.sublime-project"
