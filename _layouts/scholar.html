@@ -24,7 +24,7 @@
   <meta name="description" content="{{ page.description | escape }}">
   <meta name="author" content="Zhigu Qian">
   <meta name="google" content="notranslate">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#f4faff">
   <link rel="canonical" href="https://zhiguqian.github.io{{ page.url }}">
   <link rel="alternate" hreflang="en" href="https://zhiguqian.github.io/{{ route }}">
   <link rel="alternate" hreflang="zh-CN" href="https://zhiguqian.github.io/zh/{{ route }}">
@@ -451,9 +451,6 @@ footer a { white-space: nowrap }
 .feature strong i { font:400 14px var(--sans); color:var(--sea) }
 .feature:hover strong { color:var(--cinnabar); text-decoration:underline; text-underline-offset:4px }
 .filters { gap:15px; position:relative }
-.filters select { color:var(--deep); border:1px solid var(--rule); background:var(--paper); border-radius:4px; font:550 14px/1.4 var(--sans); padding:8px; max-width:100%; margin-left:auto; min-height:38px; cursor:pointer }
-.filters select.picked { background:var(--deep); color:white }
-.filters output { font-size:13px; color:var(--muted); min-width:3em }
 .from-area { display:flex; padding:13px 30px; border-top:1px solid var(--hair); align-items:center; justify-content:space-between; gap:15px; font-size:14px; background:var(--shade) }
 .from-area a { text-decoration:none; color:var(--hue); font-weight:560 }
 .from-area a:hover { text-decoration:underline }
@@ -464,7 +461,6 @@ footer a { white-space: nowrap }
 }
 @media(max-width:760px) {
   .filters { gap:10px }
-  .filters select { margin:0 }
   .feature strong { font-size:16px }
   .from-area { padding-inline:15px }
 }
@@ -473,15 +469,11 @@ footer a { white-space: nowrap }
   .feature { grid-template-columns:31% 1fr; align-items:center; gap:15px }
   .feature strong:lang(zh) { font-size:15px }
   .filters { gap:9px 12px }
-  .filters select { flex-basis:73% }
-  .filters output { margin-left:auto }
   .spot-heading h2,.spot-heading h2:lang(zh) { font-size:22px }
   .spot-heading a { font-size:13px }
   .hero { padding-block:32px 24px }
 }
-.filters button:disabled { color:#697677; opacity:.64; cursor:default; text-decoration:line-through; text-decoration-thickness:1px }
-.filters button:disabled:hover { color:#697677 }
-/* A photographic study and a short, bilingual plate caption for each publication. */
+/* Publication figures and references. */
 .papers li { grid-template-columns: 28% minmax(0,1fr); gap: 28px; align-items: start }
 .art { margin: 4px 0 0; display: block; color: var(--muted) }
 .plate { overflow: hidden; aspect-ratio: 648/390; background: #e6e7e6; position: relative }
@@ -641,12 +633,7 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
   .greeting h2:lang(zh){font-size:26px}
 }
 #-publications .filters{gap:12px 15px}
-#-publications .filters select{min-width:160px}
 #-publications .paper-index{margin-bottom:22px}
-.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;justify-content:center}
-.pager button {font-size:14px;min-width:35px;min-height:35px;padding:4px 10px;border-radius:4px;color:var(--sea);border:1px solid var(--hair)}
-.pager button[aria-current]{background:var(--deep);color:white;border-color:var(--deep)}
-.pager button:hover{border-color:var(--deep)}
 .plate,.art {border-radius:6px}
 .art .plate {border:1px solid #dce5ec}
 .plate::after{display:none}
@@ -654,13 +641,6 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 .art:hover img{opacity:.92}
 .manuscripts li:first-child{scroll-margin-top:80px}
 #preprints .publication-label{margin-bottom:16px}
-#viewer{max-height:90svh;overflow:auto}
-#viewer .plate:has(img[data-original]){background:white;height:auto;aspect-ratio:auto}
-#viewer .plate img[data-original]{width:100%;height:auto;max-height:58vh;object-fit:contain}
-#viewer:has(img[data-original]){width:min(94vw,1180px)}
-#viewer .dialog-nav{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px}
-#viewer .dialog-nav button{font:550 14px/1.35 var(--sans);border:1px solid var(--hair);border-radius:5px;color:var(--deep);padding:6px 12px}
-#viewer .dialog-nav button[aria-pressed=true]{background:var(--deep);color:white}
 
 #experience.chapter {display:block;padding-top:30px}
 #experience .heading {position:static;display:flex;gap:15px;align-items:center;margin:0 0 20px}
@@ -765,6 +745,64 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 }
 
 main[tabindex]:focus,section[tabindex]:focus{outline:none}
+/* The three CHI figures are reproduced at their own aspect ratios. */
+#-publications.chapter {display:block;padding-top:30px}
+#-publications .heading {display:flex;align-items:center;gap:14px;position:static;margin:0 0 20px}
+#-publications .index {margin:0}
+#-publications .body {position:relative}
+#-publications .filters {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 23px}
+#-publications .filters button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;line-height:1.35;border:0;border-radius:6px;padding:7px 11px;font-size:14px;color:#385369;white-space:normal;background:transparent;cursor:pointer;--shade:#174e75;--wash:#e6f1fb;--spot:#4280ae}
+#-publications .filters button:lang(zh){font-size:15px}
+#-publications .filters button[data-topic="area-ageing"]{--shade:#1b6455;--wash:#e2f3ed;--spot:#38967f}
+#-publications .filters button[data-topic="area-inclusive"]{--shade:#2a5691;--wash:#e7effd;--spot:#5489d2}
+#-publications .filters button[data-topic="area-stories"]{--shade:#914017;--wash:#ffecdc;--spot:#da793a}
+#-publications .filters button:not([data-topic=""])::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--spot)}
+#-publications .filters button:hover,#-publications .filters button[aria-pressed="true"]{background:var(--wash);color:var(--shade)}
+#-publications .filters button[aria-pressed="true"]{font-weight:700;box-shadow:inset 0 -2px 0 var(--spot)}
+@media(min-width:1080px) {
+  #-publications .heading {min-height:44px;margin-bottom:28px}
+  #-publications .filters {position:absolute;right:0;top:-69px;gap:6px;margin:0}
+}
+@media(max-width:650px) {
+  #-publications .filters {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:5px 8px;margin-bottom:19px;align-items:stretch}
+  #-publications .filters button,#-publications .filters button:lang(zh) {padding:6px 5px;min-height:40px;font-size:13.5px;text-align:left;justify-content:flex-start}
+  #-publications .filters button[data-topic=""] {padding-left:19px}
+}
+#-publications .papers li {grid-template-columns:37% minmax(0,1fr);gap:clamp(22px,2.55vw,34px);align-items:start}
+#-publications .papers li:target {scroll-margin-top: calc(var(--mast) + 13px)}
+#-publications .papers .art {margin-top:0}
+.plate, .feature .plate {aspect-ratio:1080/464;background:#fff;overflow:hidden}
+.art .plate {border:1px solid #dce5ec;background:white}
+.plate img {object-fit:contain;width:100%;height:100%;display:block}
+.feature .plate {border-radius:5px;border:1px solid var(--hair)}
+.feature .plate:has([src*="storyripple.svg"]) {aspect-ratio:2248/1054}
+#storyripple .plate {aspect-ratio:2248/1054}
+#beside .plate {aspect-ratio:1418/540}
+#memoryweaver .plate {aspect-ratio:1570/640}
+.art .figure-no {font:600 12px/1.4 var(--sans);color:var(--sea);letter-spacing:0}
+.art figcaption {margin:8px 0 0;align-items:center}
+.art.ready figcaption::after {content:"";margin-left:auto;flex:none;width:17px;height:17px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' stroke='%23477287' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14L20 20M6 9H12M9 6V12'/%3E%3C/svg%3E")}
+.art.ready:focus-visible .plate,.art.ready:hover .plate{border-color:#568ba6}
+#viewer{width:min(96vw,1390px);max-width:none;max-height:94vh;max-height:94svh;overflow:auto;overscroll-behavior:contain;border-radius:12px;background:#fff;padding:0 20px 20px}
+#viewer .dialog-header {position:sticky;top:0;z-index:3;background:white;gap:12px;margin:0;padding:9px 0}
+#viewer .source-kind{color:var(--mint);font-weight:600}
+#viewer button {cursor:pointer}
+#viewer .magnify{margin-left:auto;min-width:65px;width:auto;min-height:34px;height:auto;border:1px solid var(--hair);border-radius:5px;padding:5px 11px;font:550 14px/1.4 var(--sans);color:var(--deep)}
+#viewer .magnify[aria-pressed="true"]{background:var(--deep);color:white}
+#viewer .plate {border-radius:0;aspect-ratio:auto;overflow:auto;max-height:64vh;max-height:64svh;background:#fff;cursor:zoom-in}
+#viewer img {height:auto;aspect-ratio:var(--ratio);object-fit:contain;max-height:62vh;max-height:62svh}
+#viewer.large .plate {cursor:zoom-out}
+#viewer.large img {width:var(--expanded);max-width:none;max-height:none}
+#viewer .plate-reading {margin-top:13px;padding-top:11px;border-top:1px solid var(--hair);line-height:1.55}
+#art-caption{font:500 14px/1.48 var(--sans);letter-spacing:0;color:var(--muted);margin:5px 0 0}
+@media(max-width:740px){
+  #-publications .papers li {display:block}
+  #-publications .art {width:min(100%,520px);margin:0 auto 15px}
+  #viewer {padding:0 11px 14px}
+  #viewer .dialog-header {gap:6px}
+  #viewer .magnify{font-size:13px;padding:5px 8px}
+  #viewer .source-kind {font-size:13px}
+}
   </style>
 </head>
 <body>
@@ -835,9 +873,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         <h2>{% if locale == 'zh' %}你好，我是钱芝谷<span>。</span>{% else %}Hi, I’m Zhigu<span>.</span>{% endif %}</h2>
         <div class="bio">
         {% if locale == 'zh' %}
-          <p>我在同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>做博士后，与<a href="https://nancao.org/">曹楠教授</a>合作。我本科在华东师范大学学习社会学，后来在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获得计算机科学博士学位。</p>
-          <p>我研究<strong>人机交互</strong>，关心人们怎样借助 AI 表达意图、判断结果，并在系统理解有误时纠正它。研究老年人如何<a href="{{ root }}research/#area-ageing">学习和使用数字技术</a>，让我注意到，很多时候，人很清楚自己想做什么，却不知道该怎么告诉系统。</p>
-          <p>这也引出了我的两类设计工作。我研究怎样让<a href="{{ root }}research/#area-inclusive">语音助手听懂日常说法</a>，也为讲述者和作家设计<a href="{{ root }}research/#area-stories">数字叙事工具</a>，让他们能修正记忆中的画面、推敲情节改动的影响。</p>
+          <p>我在同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>做博士后，与<a href="https://nancao.org/">曹楠教授</a>合作。我在华东师范大学读社会学本科，后来在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获得计算机科学博士学位。</p>
+          <p>我研究<strong>人机交互</strong>，关心人们怎样借助 AI 表达意图、判断结果，并在系统理解有误时纠正它。在研究老年人如何<a href="{{ root }}research/#area-ageing">学习和使用数字技术</a>时，我发现，很多人很清楚自己想做什么，却不知道该怎么告诉系统。</p>
+          <p>因此，我一方面研究怎样让<a href="{{ root }}research/#area-inclusive">语音助手听懂日常说法</a>，另一方面也为讲述者和作家设计<a href="{{ root }}research/#area-stories">数字叙事工具</a>，让他们能修正记忆中的画面、推敲情节改动的影响。</p>
           <p>最近，我在探索<a href="{{ root }}research/#area-agents">多智能体用户体验仿真</a>。我想知道，面对同一个设计，不同经验的用户会怎样理解它，在哪一步产生误解，以及这些差异能否在设计早期被发现。</p>
         {% else %}
           <p>I’m a postdoctoral researcher in the <a href="https://idvxlab.com/">iDVX Lab</a> at Tongji University, where I work with <a href="https://nancao.org/">Prof. Nan Cao</a>. I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University, advised by <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a>.</p>
@@ -897,7 +935,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
       <div class="spot-list">
         {% for work in db.features %}
         <a class="feature" href="{{ root }}{% if work.ref == 'project-voice' %}research/{% else %}publications/{% endif %}#{{ work.ref }}">
-          <div class="plate"><img src="/images/research.svg?v=colour1#{{ work.picture }}" width="648" height="390" alt="" decoding="async"></div>
+          <div class="plate"><img src="{% case work.picture %}{% when 'storyripple' %}/images/storyripple.svg#storyripple{% else %}/images/teasers.svg?v=1#{% if locale == 'zh' %}zh-{% endif %}{{ work.picture }}{% endcase %}" {% case work.picture %}{% when 'storyripple' %}width="2248" height="1054"{% else %}width="1080" height="464"{% endcase %} alt="" decoding="async"></div>
           <div>
             <span>{{ work.head[locale] }}</span>
             <strong>{{ work.description[locale] }} <i aria-hidden="true">↘</i></strong>
@@ -964,7 +1002,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                       <a class="story station" href="#area-stories">
                         <small>{% if locale == 'zh' %}设计反馈方式{% else %}Design for revision{% endif %}</small>
                         <b>{% if locale == 'zh' %}人机协作与数字叙事{% else %}Human–AI storytelling{% endif %} <em>↗</em></b>
-                        <span>{% if locale == 'zh' %}人怎样判断 AI 理解得对不对，哪里要改？{% else %}How can storytellers spot a mismatch and decide what to change?{% endif %}</span>
+                        <span>{% if locale == 'zh' %}怎样发现 AI 理解有误，并纠正它？{% else %}How can storytellers spot a mismatch and decide what to change?{% endif %}</span>
                         <i>MemoryWeaver · StoryRipple</i>
                         <svg viewBox="0 0 60 48" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10L44 3L50 35L13 42Z" fill="#ffc396"/><path d="M12 13H54V43H12Z" fill="white"/><path d="M12 37L24 25L39 43M33 37L42 28L54 40" fill="#f3ba86"/><circle cx="39" cy="21" r="3" fill="currentColor"/></svg>
                       </a>
@@ -999,8 +1037,8 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                     <button type="button" data-scenario="speech" aria-pressed="false">{% if locale == 'zh' %}用语音办事{% else %}Voice requests{% endif %}</button>
                   </div>
                   <div aria-live="polite">
-                    <p data-story="picture">{% if locale == 'zh' %}假设讲述者说“只把屋顶改成青瓦”。如果先显示修改范围，哪些人会直接确认，哪些人仍会圈出屋顶？我想比较模拟用户与真实用户在<a href="{{ root }}publications/#memoryweaver">记忆插图修订</a>时的第一步操作，以及他们何时发现 AI 改错了地方。{% else %}“Just change the roof tiles to blue.” If the tool previews the area it will edit, who accepts the preview and who still traces the roof by hand? Building on <a href="{{ root }}publications/#memoryweaver">MemoryWeaver</a>, I want to compare what simulated and real users do first and when they notice an unintended edit.{% endif %}</p>
-                    <p data-story="speech">{% if locale == 'zh' %}假设有人对<a href="{{ root }}publications/#voice">语音助手</a>说“帮我把这张照片发给女儿”。只显示“确认发送”和同时展示收件人、照片时，哪些人会先核对，哪些人会重新说一遍？我想检验仿真能否预测这种差异。{% else %}“Send this photo to my daughter.” A <a href="{{ root }}publications/#voice">voice assistant</a> might ask for confirmation or show the recipient and photo as well. Can a simulation anticipate who will check the details and who will repeat the request?{% endif %}</p>
+                    <p data-story="picture">{% if locale == 'zh' %}假设讲述者说“只把屋顶改成青瓦”。如果系统先显示修改范围，哪些人会直接确认，哪些人仍会手动圈出屋顶？我想比较模拟用户与真实用户在<a href="{{ root }}publications/#memoryweaver">记忆插图修订</a>时的第一步操作，以及他们何时发现 AI 改错了地方。{% else %}“Just change the roof tiles to blue.” If the tool previews the area it will edit, who accepts the preview and who still traces the roof by hand? Building on <a href="{{ root }}publications/#memoryweaver">MemoryWeaver</a>, I want to compare what simulated and real users do first and when they notice an unintended edit.{% endif %}</p>
+                    <p data-story="speech">{% if locale == 'zh' %}假设有人对<a href="{{ root }}publications/#voice">语音助手</a>说“帮我把这张照片发给女儿”。只显示“确认发送”和同时展示收件人和照片时，哪些人会先核对，哪些人会重新说一遍？我想检验仿真能否预测这种差异。{% else %}“Send this photo to my daughter.” A <a href="{{ root }}publications/#voice">voice assistant</a> might ask for confirmation or show the recipient and photo as well. Can a simulation anticipate who will check the details and who will repeat the request?{% endif %}</p>
                   </div>
                 </div>
               </div>
@@ -1129,16 +1167,13 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
             </details>
 
           {% when '-publications' %}
-            <div class="filters" role="group" aria-label="{{ ui.filter }}" hidden>
-              <button type="button" data-year="" aria-pressed="true">{{ ui.all_years }}</button>
-              {% assign years = db.papers | map: 'year' | uniq %}
-              {% for year in years %}<button type="button" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>{% endfor %}
-              <select id="paper-topic" aria-label="{{ ui.topics }}">
-                <option value="">{{ ui.all_topics }}</option>
-                {% for area in db.areas %}
-                  {% if area.browse %}<option value="{{ area.id }}">{{ area.title[locale] }}</option>{% endif %}
-                {% endfor %}
-              </select>
+            <div class="filters" role="group" aria-label="{% if locale == 'zh' %}按研究主题筛选论文{% else %}Filter papers by topic{% endif %}" hidden>
+              <button type="button" data-topic="" aria-pressed="true">{% if locale == 'zh' %}全部{% else %}All{% endif %}</button>
+              {% for area in db.areas %}
+              {% if area.browse %}
+              <button type="button" data-topic="{{ area.id }}" aria-pressed="false">{{ area.title[locale] }}</button>
+              {% endif %}
+              {% endfor %}
             </div>
             <div class="paper-index" aria-live="polite">
               <h3 id="published" class="publication-label">{{ ui.published }} <span id="paper-count">{{ db.papers | size }}</span></h3>
@@ -1151,82 +1186,82 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 {% when 'storyripple' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '情节改动的连锁影响' %}
-                    {% assign alt = '橙线串联小巷、楼梯和门口的照片，指向改写一条线索可能影响的其他情节。' %}
+                    {% assign alt = '作者把推理小说手稿导入 StoryRipple，修改一个情节，沿故事关系图追踪受影响的线索，再回到原文修订并复查。' %}
                   {% else %}
                     {% assign theme = 'Plot dependencies' %}
-                    {% assign alt = 'An orange thread connects photographs of an alley, a staircase and a doorway, tracing how a change to one clue can affect others.' %}
+                    {% assign alt = 'A writer imports a mystery manuscript, edits a plot point and traces the effects across linked clues in StoryRipple before revising and rechecking the draft.' %}
                   {% endif %}
                 {% when 'beside' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '异步代际沟通' %}
-                    {% assign alt = '两幅错开的画面中，一边是窗前的植物，一边是叶片的投影，表现两代人在不同时间分享日常。' %}
+                    {% assign alt = '两代人把生活片段说给手机听。BeSide 把这些片段融入共享壁纸，家人可以轻触回应，也可以稍后回看。' %}
                   {% else %}
                     {% assign theme = 'Staying in touch' %}
-                    {% assign alt = 'A plant by a window and its shadow in a second room suggest how family members share a moment at different times.' %}
+                    {% assign alt = 'Family members share moments by voice. BeSide weaves them into a shared wallpaper that each person can acknowledge or revisit in their own time.' %}
                   {% endif %}
                 {% when 'memoryweaver' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '记忆图像的修订' %}
-                    {% assign alt = '老屋照片上覆盖着半透明描图纸。橙色笔迹沿着屋檐重新勾勒出讲述者记得的轮廓。' %}
+                    {% assign alt = '老年人讲述零散往事，逐步核对线索、编排故事、修正插图，最后将确认过的画面汇成可以回看和分享的记忆相册。' %}
                   {% else %}
                     {% assign theme = 'Revising an illustration' %}
-                    {% assign alt = 'An orange line on tracing paper redraws the eaves of a courtyard house as the storyteller remembers them.' %}
+                    {% assign alt = 'A storyteller recalls fragments of the past, checks details, arranges a narrative and refines its illustrations. The scenes they approve become a visual memory album.' %}
                   {% endif %}
                 {% when 'doubao' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '对话式 AI 进入家庭' %}
-                    {% assign alt = '窗格的影子落在木桌上。盖碗旁的手机显示着一道声波。' %}
+                    {% assign alt = '当豆包从回答问题的助手变成日常聊天的对象，老年人会在什么情况下找家人、朋友或 AI 交谈？' %}
                   {% else %}
                     {% assign theme = 'AI in the home' %}
-                    {% assign alt = 'Window shadows fall across a tea table. An orange waveform appears on a phone beside a lidded teacup.' %}
+                    {% assign alt = 'As Doubao becomes an everyday conversation partner, when might older adults choose to talk with family, friends or an AI assistant?' %}
                   {% endif %}
                 {% when 'intention' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '从语音到操作意图' %}
-                    {% assign alt = '一段声波从说话者的唇边延伸至一个橙色方框，表现语音助手从口语中识别操作意图的过程。' %}
+                    {% assign alt = '以询问明天是否下雨为例，展示大语言模型如何把口语请求整理为查询天气预报的操作。' %}
                   {% else %}
                     {% assign theme = 'Interpreting intent' %}
-                    {% assign alt = 'A waveform travels from a speaker’s lips to an orange square, suggesting how an assistant interprets a spoken request.' %}
+                    {% assign alt = 'An illustrative request about rain becomes a specific action in a weather app through a language model’s interpretation of the speaker’s intent.' %}
                   {% endif %}
                 {% when 'coas2w' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '口语与书面语对齐' %}
-                    {% assign alt = '一条橙色透明带同时标出声波和文字条带中相互对应的片段。' %}
+                    {% assign alt = '以一句带停顿的口述为例，说明如何参考四句上下文，将口语与书面语对齐。COAS2W 共包含 10,004 组配对语料。' %}
                   {% else %}
                     {% assign theme = 'Speech–text alignment' %}
-                    {% assign alt = 'A translucent orange band aligns a segment of speech with its written counterpart on a second strip of paper.' %}
+                    {% assign alt = 'An illustrative example shows how a spoken utterance is paired with its written form using four sentences of context. COAS2W contains 10,004 such pairs.' %}
                   {% endif %}
                 {% when 'douyin' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '短视频中的非正式学习' %}
-                    {% assign alt = '手机上的水墨画教学画面，与纸上正在临摹的竹叶相互呼应。' %}
+                    {% assign alt = '以学习画竹为例，呈现老年人通过短视频、直播和评论学习技能，获得陪伴感和生活意义的过程。' %}
                   {% else %}
                     {% assign theme = 'Informal learning' %}
-                    {% assign alt = 'A bamboo painting in progress echoes the brushwork in a short video on a phone.' %}
+                    {% assign alt = 'An older adult practices painting bamboo. Short videos, live lessons and comments offer opportunities to develop skills, find companionship and gain a sense of purpose.' %}
                   {% endif %}
                 {% when 'voice' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '语音交互与代际关系' %}
-                    {% assign alt = '两代人的指尖之间是一段声波，表现家庭关系与语音交互的联系。' %}
+                    {% assign alt = '对照老年人独自使用语音助手和子女在场时的情境，说明方言识别和家人的介入怎样影响自主使用。' %}
                   {% else %}
                     {% assign theme = 'Voice across generations' %}
-                    {% assign alt = 'A sound wave bridges the fingertips of two generations, connecting family relationships and voice interaction.' %}
+                    {% assign alt = 'Comparing solo and family use of voice assistants shows why dialect recognition matters and how family support can both help and hinder independent use.' %}
                   {% endif %}
                 {% when 'autonomy' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '半熟人社区的社会支持' %}
-                    {% assign alt = '橙色细线把分散的人像连接在一起，表现线上社区里逐渐建立的联系。' %}
+                    {% assign alt = '拼小圈以地理位置和社交关系连接用户。老年人相互帮助解决技术问题，也在交往中获得情感支持。' %}
                   {% else %}
                     {% assign theme = 'Online social support' %}
-                    {% assign alt = 'Orange threads connect individual portraits, suggesting the ties formed in an online community.' %}
+                    {% assign alt = 'On Pinxiaoquan, location and social ties connect older adults who help each other solve technical problems and offer emotional support.' %}
                   {% endif %}
                 {% when 'case-study' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '技术自主性的形成' %}
-                    {% assign alt = '指尖触碰屏幕，一圈橙色细线标出自主完成操作的瞬间。' %}
+                    {% assign alt = '语音转写听不懂方言。一位老年人请孙女录下常用语，为录音编号，在抖音直播中自行选取和回放。' %}
                   {% else %}
                     {% assign theme = 'Digital autonomy' %}
-                    {% assign alt = 'A fine orange ring marks the moment a fingertip touches a screen, representing independent use.' %}
+                    {% assign alt = 'When speech recognition struggled with her accent, one older adult asked her granddaughter to record useful phrases. She numbered the clips so she could select and replay them during livestreams.' %}
                   {% endif %}
                 {% else %}
                   {% assign theme = paper.venue %}
@@ -1234,9 +1269,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 {% endcase %}
                 <figure class="art">
                   <div class="plate">
-                    <img src="/images/research.svg?v=colour1#{{ paper.id }}" width="648" height="390" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+                    <img src="{% case paper.id %}{% when 'storyripple' %}/images/storyripple.svg#storyripple{% when 'beside' %}/images/beside.svg#beside{% when 'memoryweaver' %}/images/memoryweaver.svg#memoryweaver{% else %}/images/teasers.svg?v=1#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% endcase %}" {% case paper.id %}{% when 'storyripple' %}width="2248" height="1054"{% when 'beside' %}width="1418" height="540"{% when 'memoryweaver' %}width="1570" height="640"{% else %}width="1080" height="464"{% endcase %} loading="lazy" decoding="async" alt="{{ alt | escape }}">
                   </div>
-                  <figcaption><span class="figure-no">{% if forloop.index == 10 %}10{% else %}0{{ forloop.index }}{% endif %}</span><span>{{ theme }}</span></figcaption>
+                  <figcaption><span class="figure-no">{% case paper.id %}{% when 'storyripple', 'memoryweaver', 'beside' %}{% if locale == 'zh' %}论文原图 · 图 1{% else %}Paper · Fig. 1{% endif %}{% else %}{% if locale == 'zh' %}研究示意图{% else %}Study overview{% endif %}{% endcase %}</span><span>{{ theme }}</span></figcaption>
                 </figure>
                 <div class="citation">
                 <div class="imprint">
@@ -1264,7 +1299,6 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </li>
               {% endfor %}
             </ol>
-            <div class="pager" id="pager" role="group" aria-label="{% if locale == 'zh' %}论文分页{% else %}Publication pages{% endif %}" hidden></div>
             <div id="preprints" class="preprint-section">
               <h3 class="publication-label">{{ ui.preprints }} <span id="preprint-count">{{ db.preprints | size }}</span></h3>
               <ol class="papers manuscripts">
@@ -1272,9 +1306,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 <li id="{{ draft.id }}" data-year="{{ draft.year }}" data-topic="area-{{ draft.area }}" data-stage="preprint">
                   <figure class="art">
                     <div class="plate">
-                      <img src="/images/research.svg?v=colour1#{{ draft.id }}" alt="{% if locale == 'zh' %}一只手用操纵杆控制镂刻精细的三色皮影人物。{% else %}A hand guides an intricately cut shadow puppet in teal, blue and orange.{% endif %}" loading="lazy" decoding="async" width="648" height="390">
+                      <img src="/images/teasers.svg?v=1#{% if locale == 'zh' %}zh-{% endif %}{{ draft.id }}" alt="{% if locale == 'zh' %}在四场工作坊中，20 位老年人操演数字皮影，重述熟悉的故事、借角色讲自己的经历，也创作了新的情节。{% else %}In four workshops, 20 older adults used digital shadow puppets to retell familiar stories, share personal experiences through a character and invent new plots.{% endif %}" loading="lazy" decoding="async" width="1080" height="464">
                     </div>
-                    <figcaption><span class="figure-no">P0{{ forloop.index }}</span><span>{{ draft.caption[locale] }}</span></figcaption>
+                    <figcaption><span class="figure-no">{% if locale == 'zh' %}研究示意图{% else %}Study overview{% endif %}</span><span>{{ draft.caption[locale] }}</span></figcaption>
                   </figure>
                   <div class="citation">
                     <div class="imprint">
@@ -1295,7 +1329,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </ol>
             </div>
 
-            <p class="art-note">{% if locale == 'zh' %}论文配图为 AI 生成的主题示意图，未使用研究参与者照片或实验数据。{% else %}These AI-generated illustrations depict research themes. They contain no participant photographs or experimental data.{% endif %}</p>
+            <p class="art-note">{% if locale == 'zh' %}三篇 CHI 2027 论文使用各自的图 1。其余配图根据论文内容重绘，人物插画由 AI 辅助生成，图中的对话和界面仅作示意。{% else %}Each CHI 2027 paper is shown with its original Figure 1. The other diagrams summarize the studies, with AI-assisted illustrations of people. Dialogues and interfaces in these diagrams are illustrative.{% endif %}</p>
           {% when 'funding' %}
             <ul class="rows grants">
               {% for grant in db.grants %}
@@ -1354,10 +1388,10 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   <dialog id="viewer" aria-labelledby="art-caption" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View illustration{% endif %}">
     <div class="dialog-header">
       <span class="source-kind"></span>
+      <button type="button" class="magnify" aria-pressed="false">{% if locale == 'zh' %}放大细节{% else %}Zoom in{% endif %}</button>
       <button class="close" type="button" autofocus aria-label="{% if locale == 'zh' %}关闭{% else %}Close{% endif %}">×</button>
     </div>
-    <div class="dialog-nav" hidden></div>
-    <div class="plate"><img alt="" width="648" height="390"></div>
+    <div class="plate" tabindex="0" role="group" aria-label="{% if locale == 'zh' %}论文配图{% else %}Research figure{% endif %}"><img alt="" width="1080" height="464"></div>
     <span class="plate-reading"></span>
     <p id="art-caption" translate="no"></p>
   </dialog>
@@ -1434,70 +1468,31 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     }));
   }
   const papers=all('.papers li');
-  const topics=get('paper-topic');
-  const years=all('.filters button');
-  const pager=get('pager');
-  const pageSize=4;
-  let year='', topic='', number=1, browseAll=false;
-  const matches=(el,yr,tag)=>(!yr || el.dataset.year===yr)&&(!tag || el.dataset.topic===tag);
-  const filterQuery=()=>{
-    const q=new URLSearchParams();
-    if(year)q.set('year',year);
-    if(topic)q.set('topic',topic);
-    if(browseAll)q.set('p','all');
-    else if(number>1)q.set('p',String(number));
-    return q;
-  };
-  function apply(yearValue,tag,index,anchor=null){
-    year=yearValue; topic=tag;
-    if(!papers.some(p=>matches(p,year,topic)))year='';
-    if(anchor&&papers.includes(anchor)&&!matches(anchor,year,topic)){year='';topic=''}
-    const publications=papers.filter(p=>!p.dataset.stage && matches(p,year,topic));
-    const drafts=papers.filter(p=>p.dataset.stage && matches(p,year,topic));
-    const pagesCount=Math.max(1,Math.ceil(publications.length/pageSize));
-    number=Math.min(pagesCount,Math.max(1,parseInt(index,10)||1));
-    browseAll=index==='all' && pagesCount>1;
-    if(publications.includes(anchor)&&!browseAll)number=Math.floor(publications.indexOf(anchor)/pageSize)+1;
+  const topicButtons=all('.filters button[data-topic]');
+  function showPapers(requested,anchor=null){
+    const valid=topicButtons.some(b=>b.dataset.topic===requested);
+    let chosen=valid?requested:'';
+    if(anchor&&papers.includes(anchor)&&chosen&&anchor.dataset.topic!==chosen)chosen='';
+    if(chosen&&anchor===get('preprints')&&!papers.some(p=>p.dataset.stage&&p.dataset.topic===chosen))chosen='';
+    let published=0,preprints=0;
     papers.forEach(p=>{
-      const i=publications.indexOf(p);
-      p.hidden= !drafts.includes(p) && !(i>=0 && (browseAll||Math.floor(i/pageSize)+1===number));
+      p.hidden=!!chosen&&p.dataset.topic!==chosen;
+      if(!p.hidden){if(p.dataset.stage)preprints++;else published++}
     });
-    years.forEach(b=>{
-      b.setAttribute('aria-pressed',String(b.dataset.year===year));
-      b.disabled=!papers.some(p=>matches(p,b.dataset.year,topic));
-    });
-    topics.value=topic;
-    topics.classList.toggle('picked',!!topic);
-    get('paper-count').textContent=String(publications.length);
-    get('draft-total').textContent=get('preprint-count').textContent=String(drafts.length);
-    get('published').hidden=!publications.length;
-    get('preprints').hidden=!drafts.length;
-    get('preprint-link').hidden=!drafts.length||!publications.length;
-    pager.replaceChildren();
-    pager.hidden=pagesCount<=1;
-    if(pagesCount>1){
-      const add=(label,p,pressed)=>{
-        const button=document.createElement('button');
-        button.type='button';
-        button.textContent=label;
-        if(pressed)button.setAttribute('aria-current','page');
-        button.addEventListener('click',()=>navigateFilters(year,topic,p));
-        pager.appendChild(button);
-      };
-      for(let n=1;n<=pagesCount;n++)add(String(n),n,n===number&&!browseAll);
-      add(zh?'全部展开':'Show all','all',browseAll);
-    }
-  }
-  function navigateFilters(y,t,p) {
-    apply(y,t,p);
-    changeURL(filterQuery());
-    window.scrollTo(0,0);
-    get('-publications').focus({preventScroll:true});
+    topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===chosen)));
+    get('paper-count').textContent=String(published);
+    get('draft-total').textContent=get('preprint-count').textContent=String(preprints);
+    get('published').hidden=!published;
+    get('preprints').hidden=!preprints;
+    get('preprint-link').hidden=!preprints||!published;
+    return chosen;
   }
   if(papers.length){
     one('.filters').hidden=false;
-    topics.addEventListener('change',()=>navigateFilters(year,topics.value,1));
-    years.forEach(b=>b.addEventListener('click',()=>navigateFilters(b.dataset.year,topic,1)));
+    topicButtons.forEach(b=>b.addEventListener('click',()=>{
+      const topic=showPapers(b.dataset.topic);
+      changeURL(new URLSearchParams(topic?{topic}:{}));
+    }));
   }
   function syncLanguage(){
     alt.setAttribute('href',other+location.search+location.hash);
@@ -1509,10 +1504,10 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     const q=new URLSearchParams(location.search);
     if(views.length)chooseArea();
     if(papers.length) {
-      const y=years.some(b=>b.dataset.year===q.get('year'))?q.get('year'):'';
-      const t=papers.some(p=>p.dataset.topic===q.get('topic'))?q.get('topic'):'';
-      apply(y,t,q.get('p'),item);
-      if(id==='preprints'&&item.hidden)apply('','',1);
+      const chosen=showPapers(q.get('topic')||'',item);
+      if(q.has('year')||q.has('p')||(q.get('topic')||'')!==chosen){
+        changeURL(new URLSearchParams(chosen?{topic:chosen}:{}),location.hash);
+      }
     }
     syncLanguage();
     if(!item)return;
@@ -1536,34 +1531,35 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     const title=viewer.querySelector('#art-caption');
     const figText=viewer.querySelector('.plate-reading');
     const kind=viewer.querySelector('.source-kind');
-    const zoomTools=viewer.querySelector('.dialog-nav');
+    const enlarge=viewer.querySelector('.magnify');
+    const picture=viewer.querySelector('.plate');
+    function setZoom(large){
+      viewer.classList.toggle('large',large);
+      enlarge.setAttribute('aria-pressed',String(large));
+      enlarge.textContent=large?(zh?'适应窗口':'Fit to window'):(zh?'放大细节':'Zoom in');
+      picture.scrollTo(0,0);
+    }
+    function toggle(){setZoom(!viewer.classList.contains('large'))}
+    enlarge.addEventListener('click',toggle);
+    photo.addEventListener('click',toggle);
     all('.art').forEach(frame=>{
       const image=frame.querySelector('img');
       const caption=frame.closest('li').querySelector('h3');
-      const original=frame.dataset.original;
       const zoom=()=>{
-        zoomTools.replaceChildren();
-        zoomTools.hidden=!original;
-        const switchArt=source=>{
-          const real=source==='figure';
-          if(real){photo.dataset.original='true';delete photo.dataset.key;}
-          else {delete photo.dataset.original;if(image.dataset.key)photo.dataset.key=image.dataset.key;else delete photo.dataset.key;}
-          photo.src=real?original:image.src;
-          photo.alt='';
-          kind.textContent=real?(zh?'论文原图 · 图 1':'From the paper · Figure 1'):(zh?'研究主题 · AI 生成概念图':'Research theme · AI-generated illustration');
-          figText.textContent=real?frame.dataset.figureAlt:image.alt;
-          zoomTools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===source)));
-        };
-        if(original){
-          for(const [key,label] of [['figure',zh?'论文原图':'Paper figure'],['concept',zh?'主题配图':'Concept image']]){
-            const b=document.createElement('button');b.type='button';b.dataset.show=key;b.textContent=label;
-            b.addEventListener('click',()=>switchArt(key));zoomTools.appendChild(b);
-          }
-        }
-        switchArt(original?'figure':'concept');
+        const w=Number(image.getAttribute('width')),h=Number(image.getAttribute('height'));
+        photo.width=w;
+        photo.height=h;
+        photo.style.setProperty('--ratio',w+' / '+h);
+        photo.style.setProperty('--expanded','max(142%, '+w+'px)');
+        photo.src=image.src;
+        photo.alt='';
+        kind.textContent=frame.querySelector('.figure-no').textContent;
+        figText.textContent=image.alt;
         title.textContent=caption.textContent;
         title.lang=caption.lang;
         viewer.showModal();
+        setZoom(false);
+        viewer.scrollTop=0;
       };
       frame.classList.add('ready');frame.tabIndex=0;
       frame.setAttribute('role','button');frame.setAttribute('aria-haspopup','dialog');
