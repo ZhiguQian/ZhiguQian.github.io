@@ -314,6 +314,152 @@ footer a { white-space: nowrap }
   article,li { break-inside: avoid }
   h2,h3 { break-after: avoid }
 }
+
+/* A navigable overview shared by the Chinese and English research sections. */
+#experience { display:block; padding-top:38px }
+#experience > .heading { position:static; display:flex; align-items:center; gap:14px; margin:0 0 22px }
+#experience .index { margin:0 }
+#experience > .body { position:relative }
+.research-nav { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:18px }
+.research-nav a { font-size:14px; font-weight:550; border:1px solid var(--hair); border-radius:26px; padding:8px 15px; color:var(--text); text-decoration:none; line-height:1.5 }
+.research-nav a:hover { border-color:var(--deep); color:var(--deep) }
+.research-nav a[aria-current] { color:white; border-color:var(--deep); background:var(--deep) }
+@media(min-width:1130px) {
+ .research-nav { position:absolute; right:0; bottom:100%; margin-bottom:22px }
+}
+.atlas { background:#fffffc; border:1px solid #ccd7d4; border-radius:9px; overflow:hidden }
+.atlas h3 { font-size:clamp(21px,2vw,26px); line-height:1.34; text-wrap:pretty }
+.atlas h3:lang(zh) { font-size:clamp(20px,1.75vw,24px); letter-spacing:.018em }
+.atlas-title { display:flex; gap:18px; justify-content:space-between; align-items:baseline; margin:26px 28px 20px }
+.atlas-title > span { font-size:13px; color:var(--muted); white-space:nowrap }
+.area-ageing { --hue:#096c60; --shade:#edf7f3 }
+.area-inclusive { --hue:#2b568a; --shade:#eef3fa }
+.area-stories { --hue:#a0482b; --shade:#fcf2eb }
+.area-agents { --hue:#64518f; --shade:#f4f1fa }
+.mountains { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:0 }
+.ridge { display:flex; flex-direction:column; min-width:0; color:var(--hue) }
+.ridge + .ridge { border-left:1px dashed #d7deda }
+.peak { display:block; position:relative; text-align:center; color:var(--hue); text-decoration:none; padding:35px 4px 13px; isolation:isolate }
+.peak svg { width:100%; height:100%; position:absolute; inset:0; color:var(--hue); z-index:-1 }
+.peak strong { display:block; color:var(--hue); font:italic 22px/1.05 var(--serif) }
+.peak b { display:block; margin-top:8px; font-size:17px; font-family:var(--serif); font-weight:620; line-height:1.3; text-wrap:balance; letter-spacing:-.02em }
+.peak:lang(zh) b { letter-spacing:.012em; font-size:18px }
+.peak b span { font:15px/1 var(--sans) }
+.peak:hover b { text-decoration:underline; text-underline-offset:5px }
+.ridge ul { padding:4px 18px 20px; flex:1 }
+.ridge li+li { border-top:1px dotted #d7deda }
+.ridge li a { display:flex; justify-content:space-between; color:var(--text); gap:6px; align-items:baseline; font-size:14px; line-height:1.45; padding:10px 0; text-decoration:none }
+.ridge li a:lang(en) { font-size:13.5px }
+.ridge li small { font-variant-numeric:tabular-nums; color:var(--hue); font-size:11.5px; font-weight:550; white-space:nowrap }
+.ridge li a:hover span { color:var(--hue); text-decoration:underline }
+.ground { display:grid; grid-template-columns:auto repeat(4,minmax(0,1fr)); align-items:center; gap:10px; padding:17px 20px; color:var(--deep); background:#e6efeb; border-top:1px solid #ccdad3; font-size:13.5px; text-align:center; line-height:1.45 }
+.ground span { border-left:1px solid #b1c7bf; padding-inline:8px }
+.ground strong { padding-right:8px }
+.research-view+.research-view { border-top:1px solid var(--hair) }
+.framework-head { padding:25px 30px 0 }
+.frame-title { color:var(--hue); font-weight:600; font-size:15px; display:flex; align-items:center; gap:12px; margin-bottom:9px }
+.frame-title > span:first-child { font:italic 22px/1 var(--serif) }
+.in-progress { font-size:12px; border:1px solid currentColor; display:inline-block; padding:1px 9px; border-radius:20px; white-space:nowrap }
+.framework-head p { font-size:15px; max-width:98ch; margin-top:10px; color:var(--text) }
+.pathway,.study-flow { padding:23px 30px 28px }
+.track,.track-labels,.step-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:35px }
+.track { margin-top:11px; align-items:stretch }
+.track-labels { font-size:13px; color:var(--hue); text-align:center }
+.node,.step-flow li,.agent-source,.agent-set { display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.45; font-size:14.5px; background:var(--shade); text-align:center; padding:12px 9px; border:1px solid color-mix(in srgb,var(--hue) 25%,white); position:relative; border-radius:5px }
+.node:first-child,.step-flow li:nth-child(odd) { color:var(--hue); font-weight:560; background:white }
+.node:not(:nth-child(3))::after,.step-flow li:not(:last-child)::after { content:""; width:25px; height:10px; position:absolute; right:-31px; top:calc(50% - 5px); background:var(--hue); clip-path:polygon(0 44%,76% 44%,76% 0,100% 50%,76% 100%,76% 56%,0 56%); opacity:.72 }
+.track a { text-align:center; text-decoration:none; color:var(--hue); font-size:14px; font-weight:560; line-height:1.55; align-self:center }
+.track a:hover,.research-links a:hover { text-decoration:underline }
+.track a small { display:block; font-size:12px }
+.step-flow { list-style:none; margin:0 }
+.step-flow li { min-height:83px; gap:5px; padding:10px }
+.step-flow b { font-size:16px; line-height:1.35; color:var(--hue) }
+.step-flow span { color:var(--text); font-weight:400; font-size:14px }
+.return { text-align:center; color:var(--hue); font-size:13.5px; position:relative; line-height:1.4; padding-top:15px }
+.return span { position:relative; background:#fffffc; padding:1px 12px }
+.return::before { content:""; position:absolute; inset:0 11% auto; height:24px; border:1px dashed var(--hue); border-top:0; opacity:.65 }
+.return::after { content:""; position:absolute; top:1px; left:calc(11% - 4px); border-bottom:7px solid var(--hue); border-inline:4px solid transparent }
+.research-links { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 20px; font-size:14px; padding-top:16px; margin-top:18px; border-top:1px solid var(--hair) }
+.research-links a { color:var(--hue); text-decoration:none }
+.research-links small { margin-left:6px; color:var(--muted) }
+.agents { display:grid; grid-template-columns:1fr 9% 1.65fr 9% 1fr; align-items:center; margin:0 auto 22px; max-width:850px }
+.agents svg { width:100%; height:70px; stroke:var(--hue); stroke-width:1.2px; fill:none; opacity:.75 }
+.agent-source { font-weight:560; min-height:52px; color:var(--hue) }
+.agent-set { min-height:84px; color:var(--hue); background:white; gap:3px }
+.agent-set span { font-size:13.5px; color:var(--muted) }
+.agent-set i,.agent-set i::after { position:absolute; width:7px; height:7px; background:var(--hue); top:calc(50% - 3.5px); left:-4px; border-radius:100% }
+.agent-set i::after { content:""; left:calc(100% + var(--node-gap,0px)); display:none }
+.agent-set i:first-child { top:9px }
+.agent-set i:nth-child(3) { top:auto; bottom:9px }
+.validation { display:flex; align-items:baseline; gap:16px; margin-top:19px; font-size:14px; padding:12px 17px; background:var(--shade); line-height:1.7 }
+.validation b { color:var(--hue); flex:none }
+#research-projects > summary { font-size:15.5px }
+#research-projects[open] > summary { margin-bottom:26px }
+#research-projects[open] { padding-bottom:5px }
+@media(max-width:1110px) {
+ .ridge ul { padding-inline:13px }
+ .ridge li a { flex-wrap:wrap; gap:2px 6px }
+ .peak b,.peak:lang(zh) b { font-size:16px }
+ .ground { font-size:13px }
+ .research-nav a { padding-inline:12px; font-size:13.5px }
+}
+@media(max-width:920px) {
+ .mountains { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .ridge:nth-child(3) { border-left:none }
+ .ridge:nth-child(n+3) { border-top:1px dashed #d7deda; padding-top:8px }
+ .ridge ul { padding-inline:18px }
+ .atlas-title { flex-wrap:wrap; gap:7px; margin-inline:20px }
+ .research-nav { gap:6px }
+ .ground { grid-template-columns:1fr 1fr; gap:10px; text-align:left }
+ .ground strong { grid-column:1/-1 }
+ .track,.track-labels,.step-flow { gap:22px }
+ .node:not(:nth-child(3))::after,.step-flow li:not(:last-child)::after { width:16px; right:-20px }
+ .framework-head,.pathway,.study-flow { padding-inline:20px }
+}
+@media(max-width:660px) {
+ .research-nav a { padding:6px 11px; font-size:13px }
+ .mountains { grid-template-columns:1fr }
+ .ridge+.ridge { border-top:1px solid var(--hair); border-left:0; padding-top:7px }
+ .ridge ul { padding:0 18px 15px }
+ .ridge li a { padding-block:9px }
+ .peak { padding-top:24px; padding-bottom:11px }
+ .peak strong { font-size:18px }
+ .peak b,.peak:lang(zh) b { font-size:18px }
+ .ground { padding-inline:14px; font-size:12.5px }
+ .atlas-title { margin:20px 16px 14px }
+ .atlas-title > span { white-space:normal }
+ .framework-head,.pathway,.study-flow { padding-inline:15px }
+ .track-labels,.track { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 17px }
+ .track-labels b:last-child { display:none }
+ .track a { grid-column:1/-1; font-size:13px; justify-self:end }
+ .track a small { display:inline; margin-left:6px }
+ .track + .track { border-top:1px dashed var(--hair); padding-top:13px }
+ .node { padding:8px 4px; font-size:13px; overflow-wrap:anywhere }
+ .node:not(:nth-child(3))::after { width:12px; right:-15px }
+ .agents,.step-flow { display:flex; flex-direction:column; align-items:stretch; gap:18px }
+ .agents svg { display:none }
+ .agent-source,.agent-set { min-height:0; padding:9px 7px }
+ .agent-set i { display:none }
+ .agent-source:first-child::after,.agent-set::after,.step-flow li:not(:last-child)::after { content:"↓"; clip-path:none; background:none; position:absolute; width:18px; height:18px; top:auto; bottom:-19px; right:calc(50% - 9px); line-height:18px; font-weight:400; color:var(--hue) }
+ .step-flow { margin-right:21px }
+ .step-flow li { min-height:0; padding:10px 6px }
+ .step-flow b { font-size:15px }
+ .step-flow span { font-size:13px }
+ .return { padding:0; margin:13px 0 0; font-size:13px; text-align:left; line-height:1.5 }
+ .return::before { display:none }
+ .return::after { display:none }
+ .return span { display:block; background:none; padding:0 }
+ .step-flow li:last-child::before { content:"↰"; color:var(--hue); position:absolute; right:-21px; top:calc(50% - 11px) }
+ .step-flow { border-right:1px dashed var(--hue); padding-right:22px; margin-right:1px }
+ .validation { display:block; margin-top:16px; padding:10px 12px }
+ .validation b { display:block; margin-bottom:3px }
+ .research-links { flex-direction:column; align-items:start }
+}
+@media print {
+ .research-nav { display:none }
+ .atlas .research-view[hidden] { display:block !important }
+ .research-view { break-inside:avoid }
+}
 /* A photographic study and a short, bilingual plate caption for each publication. */
 .papers li { grid-template-columns: 28% minmax(0,1fr); gap: 28px; align-items: start }
 .art { margin: 4px 0 0; display: block; color: var(--muted) }
@@ -472,6 +618,123 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
             </details>
 
           {% when 'experience' %}
+            <div class="research-nav" role="group" aria-label="{% if locale == 'zh' %}选择研究方向{% else %}Explore research areas{% endif %}">
+              <a href="#experience" aria-current="location">{% if locale == 'zh' %}全景图{% else %}Overview{% endif %}</a>
+              {% for area in db.areas %}<a href="#{{ area.id }}">{{ area.tab[locale] }}</a>{% endfor %}
+            </div>
+            <div class="atlas">
+              <div class="research-view" id="area-overview">
+                <div class="atlas-title">
+                  <h3>{% if locale == 'zh' %}从理解真实生活，到设计与评估智能交互{% else %}From everyday experience to the design of AI systems{% endif %}</h3>
+                  <span>{% if locale == 'zh' %}选择方向查看研究框架{% else %}Select an area to explore its framework{% endif %}</span>
+                </div>
+                <div class="mountains">
+                  {% for area in db.areas %}
+                  <div class="ridge {{ area.id }}">
+                    <a class="peak" href="#{{ area.id }}">
+                      <svg viewBox="0 0 260 104" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <defs>
+                          <linearGradient id="wash-{{ area.id }}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="currentColor" stop-opacity=".26"/>
+                            <stop offset="100%" stop-color="currentColor" stop-opacity=".02"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 87 C40 87 78 12 130 12 S224 87 260 87 V104H0Z" fill="url(#wash-{{ area.id }})"/>
+                        <g stroke="currentColor" fill="none" stroke-width=".85">
+                          <path d="M0 87 C40 87 78 12 130 12 S224 87 260 87" opacity=".7"/>
+                          <path d="M0 87 C42 87 84 20 130 20 S218 87 260 87" opacity=".32"/>
+                          <path d="M0 87 C44 87 90 28 130 28 S214 87 260 87" opacity=".19"/>
+                        </g>
+                        <circle cx="130" cy="12" r="3.6" fill="currentColor"/>
+                      </svg>
+                      <strong>0{{ forloop.index }}</strong>
+                      <b>{{ area.title[locale] }}<span aria-hidden="true"> ↗</span></b>
+                    </a>
+                    <ul>
+                      {% for record in area.works %}
+                      <li><a href="#{{ record.ref }}"><span>{{ record.topic[locale] }}</span><small>{{ record.source[locale] }}</small></a></li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="ground">
+                  <strong>{% if locale == 'zh' %}研究方法{% else %}Methods{% endif %}</strong>
+                  {% for m in db.approaches %}<span>{{ m[locale] }}</span>{% endfor %}
+                </div>
+              </div>
+
+              {% for area in db.areas %}
+              <div class="research-view {{ area.id }}" id="{{ area.id }}">
+                <div class="framework-head">
+                  <div class="frame-title"><span>0{{ forloop.index }}</span> {{ area.title[locale] }}
+                    {% if area.id == 'area-agents' %}<span class="in-progress">{% if locale == 'zh' %}在研{% else %}In progress{% endif %}</span>{% endif %}
+                  </div>
+                  <h3>{{ area.question[locale] }}</h3>
+                  <p>{{ area.blurb[locale] }}</p>
+                </div>
+
+                {% if area.cols %}
+                <div class="pathway">
+                  <div class="track-labels">
+                    {% for label in area.cols[locale] %}<b>{{ label }}</b>{% endfor %}
+                    <b>{% if locale == 'zh' %}对应论文{% else %}Related paper{% endif %}</b>
+                  </div>
+                  {% for record in area.works %}
+                  <div class="track">
+                    {% for step in record.path[locale] %}
+                      <span class="node">{{ step }}</span>
+                    {% endfor %}
+                    <a href="#{{ record.ref }}">{{ record.topic[locale] }} <small>{{ record.source[locale] }} ↓</small></a>
+                  </div>
+                  {% endfor %}
+                </div>
+                {% else %}
+                <div class="study-flow">
+                  {% if area.id == 'area-agents' %}
+                  <div class="agents">
+                    <div class="agent-source">{% if locale == 'zh' %}同一个设计方案{% else %}One design{% endif %}</div>
+                    <svg viewBox="0 0 90 70" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 35H26C43 35 38 6 56 6H90M26 35H90M26 35C43 35 38 64 56 64H90"/>
+                    </svg>
+                    <div class="agent-set">
+                      <i></i><i></i><i></i>
+                      <b>{% if locale == 'zh' %}多个模拟用户{% else %}Simulated users{% endif %}</b>
+                      <span>{% if locale == 'zh' %}经验、目标与能力各异{% else %}Different backgrounds, goals and abilities{% endif %}</span>
+                    </div>
+                    <svg viewBox="0 0 90 70" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 6H26C43 6 38 35 56 35H90M0 35H56M0 64H26C43 64 38 35 56 35"/>
+                    </svg>
+                    <div class="agent-source">{% if locale == 'zh' %}比较各自的体验过程{% else %}Compare experiences{% endif %}</div>
+                  </div>
+                  {% endif %}
+                  <ol class="step-flow">
+                    {% for item in area.steps %}
+                    <li>
+                      <b>{{ item.tag[locale] }}</b>
+                      <span>{{ item.text[locale] }}</span>
+                    </li>
+                    {% endfor %}
+                  </ol>
+            <p class="art-note">{% if locale == 'zh' %}配图为 AI 生成的概念图，用于说明研究主题，不含研究参与者的照片或实验数据。{% else %}These AI-generated images illustrate research themes. They contain no participant photographs or experimental data.{% endif %}</p>
+                  <div class="return"><span>{% if area.id == 'area-agents' %}{% if locale == 'zh' %}根据反馈更新心智模型，进入下一次交互{% else %}Update the mental model before the next interaction{% endif %}{% else %}{% if locale == 'zh' %}如果助手误解了请求，用户可以怎样重新表达？{% else %}How can a person correct a misunderstanding?{% endif %}{% endif %}</span></div>
+                  {% if area.id == 'area-agents' %}
+                  <div class="validation">
+                    <b>{% if locale == 'zh' %}拟验证{% else %}Planned validation{% endif %}</b>
+                    <p>{% if locale == 'zh' %}在相同任务下对照真实用户与模拟用户的操作、误解和修正过程，检验仿真能否帮助设计师识别问题、比较方案。{% else %}Compare the actions, misunderstandings and corrections of simulated and real users on the same tasks. Can the simulation help designers identify problems and compare alternatives?{% endif %}</p>
+                  </div>
+                  {% else %}
+                  <div class="research-links">
+                    {% for record in area.works %}<a href="#{{ record.ref }}">{{ record.topic[locale] }} <small>{{ record.source[locale] }} ↓</small></a>{% endfor %}
+                  </div>
+                  {% endif %}
+                </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            <details id="research-projects">
+              <summary>{% if locale == 'zh' %}代表项目、田野研究与开放数据{% else %}Projects, fieldwork and open data{% endif %}</summary>
             <div class="projects">
               {% for project in db.projects %}
               <article id="project-{{ project.key }}">
@@ -511,6 +774,8 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
               {% endfor %}
             </ul>
             <details id="early-work"><summary>{{ ui.past }}</summary><p>{{ ui.past_descr }}</p></details>
+
+            </details>
 
           {% when '-publications' %}
             <div class="filters" role="group" aria-label="{{ ui.filter }}" hidden>
@@ -719,6 +984,22 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
   const papers = all('.papers li');
   const entries = all('.papers li, .projects article, #-honors-and-awards, details');
   const anchor = () => document.getElementById(location.hash.slice(1));
+  const survey = document.getElementById('experience');
+  const views = all('.research-view');
+  const choices = all('.research-nav a');
+  let areaInView = 'area-overview';
+
+  function selectArea(id) {
+    areaInView = views.some(view => view.id === id) ? id : 'area-overview';
+    views.forEach(view => { view.hidden = view.id !== areaInView; });
+    choices.forEach(link => {
+      const ref = areaInView === 'area-overview' ? '#experience' : '#' + areaInView;
+      if (link.hash === ref) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  selectArea(location.hash.slice(1));
+
   let year = '';
   let active;
   let queued = false;
@@ -736,6 +1017,16 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
   function alignAnchor() {
     const element = anchor();
     if (!element) return;
+    if (element === survey || views.includes(element)) {
+      selectArea(element.id);
+      survey.scrollIntoView({block:'start'});
+      schedule();
+      return;
+    }
+    if (element.closest) {
+      const extra = element.closest('#research-projects');
+      if (extra) extra.open = true;
+    }
     if (element.matches('details')) element.open = true;
     if (element.hidden && papers.includes(element)) filter('');
     element.scrollIntoView({block: 'start'});
@@ -769,6 +1060,9 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
       if (rect.top <= line && rect.bottom > top + 16) {
         if (target === current || entry === selected || rect.top > target.getBoundingClientRect().top) target = entry;
       }
+    }
+    if (current === survey && target === current && areaInView !== 'area-overview') {
+      target = document.getElementById(areaInView) || current;
     }
     const query = year && current.id === '-publications' ? '?year=' + year : '';
     toggle.setAttribute('href', alternate + query + (target.id === 'about-me' ? '' : '#' + target.id));
@@ -826,6 +1120,14 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
       const item = document.getElementById(link.hash.slice(1));
       if (item && item.hidden && papers.includes(item)) filter('');
       if (item && item.matches('details')) item.open = true;
+      if (item && (views.includes(item) || item === survey)) {
+        selectArea(item.id);
+        if (link.hash === location.hash) {
+          event.preventDefault();
+          survey.scrollIntoView({block:'start'});
+        }
+        schedule();
+      }
     }
   });
   document.addEventListener('keydown', event => {
