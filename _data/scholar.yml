@@ -1,4 +1,4 @@
-# Bilingual research profile and academic record. The two pages share the same email, publications and grants.
+# Research profile for / and /zh/. Area references point to the stable IDs in papers, projects or sections.
 en:
   name: Zhigu Qian
   role: Postdoctoral Researcher
@@ -25,13 +25,13 @@ en:
   foot: Shanghai, China · Updated December 2026
   about-me: About
   -news: Recent news
-  experience: Selected projects
+  experience: Research
   -publications: Publications
   funding: Grants & fellowships
   education: Appointments & education
   talks: Selected talks
   services: Service & teaching
-  current: I work with <a href="https://nancao.org/">Prof. Nan Cao</a> at Tongji’s <a href="https://idvxlab.com/">iDVX Lab</a>. I’m currently exploring how AI can interpret design intent, reason about alternatives and help designers evaluate their ideas by simulating user experiences.
+  current: I work with <a href="https://nancao.org/">Prof. Nan Cao</a> at Tongji’s <a href="https://idvxlab.com/">iDVX Lab</a>. My current research explores design reasoning and <a href="#area-agents">multi-agent simulation of user experience</a>. I ask why the same design leads people to form different expectations and act in different ways.
 zh:
   name: 钱芝谷
   role: 博士后
@@ -39,8 +39,8 @@ zh:
   profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=cn
   profile_label: 同济个人主页
   focus: 人机交互与智能设计
-  intro: 我的研究聚焦包容性设计、人机协作与数字叙事，探索人工智能如何帮助人们参与社会生活、讲述个人经历和表达创意。
-  bio: 我有社会学和计算机科学的双重背景。我研究老年人如何在线学习、使用公共服务、与家人保持联系，也设计人机协作工具，帮助人们把<a href="#memoryweaver">口述往事整理成图文故事</a>，帮助作家在修订小说时追踪<a href="#storyripple">情节改动的连锁影响</a>。
+  intro: 我研究包容性设计、人机协作与数字叙事，关注人工智能如何支持人们参与社会生活、讲述个人经历和表达创意。
+  bio: 我有社会学和计算机科学的双重背景，研究老年人如何在线学习、使用公共服务、与家人保持联系。我也开发人机协作工具，让讲述者能把<a href="#memoryweaver">口述往事整理成图文故事</a>，让作家能追踪<a href="#storyripple">一处修改对小说情节的影响</a>。
   contact: 联系方式与学术主页
   skip: 跳到正文
   menu: 目录
@@ -58,13 +58,13 @@ zh:
   foot: 中国上海 · 2026 年 12 月更新
   about-me: 个人简介
   -news: 近期动态
-  experience: 代表项目
+  experience: 研究方向
   -publications: 学术论文
   funding: 科研项目与资助
   education: 工作与教育经历
   talks: 学术报告
   services: 学术服务与教学
-  current: 目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，探索如何让 AI 理解设计意图、参与设计推理，并通过用户体验仿真帮助设计师评估和改进方案。
+  current: 目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，研究设计推理与<a href="#area-agents">多智能体用户体验仿真</a>。我希望理解不同用户面对同一设计时，为什么会有不同的预期、判断和行动。
 navigation:
 - id: about-me
   label:
@@ -595,3 +595,298 @@ service:
     en: <strong>Teaching assistant · Fudan University</strong><p class="meta">Software Engineering (undergraduate) and Human–Computer Interaction (graduate seminar). I taught modules on user research, accessible design, and design for older adults.</p>
     zh: <strong>复旦大学 · 助教</strong><p class="meta">参与本科课程《软件工程》和研究生研讨课《人机交互》的教学，讲授用户研究、无障碍设计与适老化交互等内容。</p>
 email: qianzhigu@foxmail.com
+areas:
+- id: area-ageing
+  title:
+    zh: 老龄与数字生活
+    en: Aging and digital life
+  tab:
+    zh: 数字生活
+    en: Digital life
+  question:
+    zh: 老年人怎样在学习使用技术的过程中获得自主性、陪伴与归属感？
+    en: How do older adults gain independence and a sense of belonging as they learn to use technology?
+  blurb:
+    zh: 从一位老年人独立完成手机操作，到一群人在短视频平台上一起学习，我关注人们在什么情境下愿意求助，又如何逐渐形成自己的使用方式。
+    en: From one person learning to use a smartphone independently to older adults learning together on Douyin, I study when people seek help and how they develop their own ways of using technology.
+  cols:
+    zh:
+    - 生活场景
+    - 日常实践
+    - 研究问题
+    en:
+    - Setting
+    - Everyday practice
+    - Research focus
+  works:
+  - ref: case-study
+    topic:
+      zh: 独立使用技术
+      en: Digital autonomy
+    source:
+      zh: CHI ’24
+      en: CHI ’24
+    path:
+      zh:
+      - 个人
+      - 克服操作障碍
+      - 自主完成任务
+      en:
+      - Individual
+      - Overcoming barriers
+      - Independence
+  - ref: autonomy
+    topic:
+      zh: 半熟人线上社区
+      en: Online communities
+    source:
+      zh: CSCW ’24
+      en: CSCW ’24
+    path:
+      zh:
+      - 半熟人社区
+      - 交流经验、相互帮助
+      - 社会与情感支持
+      en:
+      - Online community
+      - Exchanging advice
+      - Social support
+  - ref: douyin
+    topic:
+      zh: 抖音上的非正式学习
+      en: Learning on Douyin
+    source:
+      zh: CSCW ’25
+      en: CSCW ’25
+    path:
+      zh:
+      - 短视频平台
+      - 跟着视频学新技能
+      - 陪伴与生活意义
+      en:
+      - Short video
+      - Learning a skill
+      - Meaning and companionship
+  - ref: doubao
+    topic:
+      zh: 家庭中的对话式 AI
+      en: Conversational AI at home
+    source:
+      zh: 《探索与争鸣》’26
+      en: EFV ’26
+    path:
+      zh:
+      - 家庭生活
+      - 与对话式 AI 交流
+      - 日常交往的变化
+      en:
+      - Home
+      - Talking to AI
+      - Changing social ties
+- id: area-inclusive
+  title:
+    zh: 包容性智能交互
+    en: Inclusive AI interaction
+  tab:
+    zh: 包容性设计
+    en: Inclusive design
+  question:
+    zh: 如果说不出功能的名称，人能否用自己的话让智能助手理解并完成任务？
+    en: Can people use an AI assistant without knowing what a feature is called?
+  blurb:
+    zh: 我从家庭中的语音使用习惯出发，研究怎样结合上下文理解老年人的口语表达，并把意图转化为可以核对和修正的操作。当前工作聚焦公共服务中的智能助手。
+    en: I study how family practices and conversational context shape the way older adults make requests. My current work on public services asks how assistants can make the actions they plan easy to check and correct.
+  steps:
+  - tag:
+      zh: 日常表达
+      en: Everyday speech
+    text:
+      zh: 用熟悉的说法描述目标
+      en: Describe a goal in familiar words
+  - tag:
+      zh: 意图理解
+      en: Interpretation
+    text:
+      zh: 结合语境理解请求
+      en: Use context to interpret the request
+  - tag:
+      zh: 任务执行
+      en: Action
+    text:
+      zh: 协助完成跨页面操作
+      en: Assist with steps across screens
+  - tag:
+      zh: 核对与修正
+      en: Review
+    text:
+      zh: 确认助手理解的目标
+      en: Check and correct the intended action
+  works:
+  - ref: voice
+    topic:
+      zh: 代际关系与语音交互
+      en: Voice use in families
+    source:
+      zh: IMWUT ’25
+      en: IMWUT ’25
+  - ref: coas2w
+    topic:
+      zh: 口语与书面语语料库
+      en: COAS2W
+    source:
+      zh: EMNLP ’25
+      en: EMNLP ’25
+  - ref: intention
+    topic:
+      zh: 语音助手的意图理解
+      en: Interpreting requests
+    source:
+      zh: BIT ’26
+      en: BIT ’26
+  - ref: funding
+    topic:
+      zh: 公共服务智能助手
+      en: AI for public services
+    source:
+      zh: 在研
+      en: Ongoing
+- id: area-stories
+  title:
+    zh: 人机协作与数字叙事
+    en: Human–AI storytelling
+  tab:
+    zh: 数字叙事
+    en: Storytelling
+  question:
+    zh: 当 AI 参与讲述和改写，哪些决定需要留给讲述者？
+    en: When AI helps tell or revise a story, which decisions should stay with the storyteller?
+  blurb:
+    zh: 一幅画是否符合记忆，一段生活片段是否适合分享，一个情节改动是否合理，都需要当事人判断。我设计能让人看到、比较并修改 AI 建议的创作工具。
+    en: Is an illustration true to a memory? What should family members share? Does a plot still hold together after an edit? I design tools that let people inspect and revise what AI contributes to a story.
+  cols:
+    zh:
+    - 创作素材
+    - 系统支持
+    - 由人决定
+    en:
+    - Starting material
+    - System support
+    - Human judgment
+  works:
+  - ref: memoryweaver
+    topic:
+      zh: MemoryWeaver
+      en: MemoryWeaver
+    source:
+      zh: CHI ’27
+      en: CHI ’27
+    path:
+      zh:
+      - 口述往事
+      - 生成图文故事
+      - 核对细节与顺序
+      en:
+      - Spoken memories
+      - Illustrating a story
+      - Details and sequence
+  - ref: beside
+    topic:
+      zh: BeSide
+      en: BeSide
+    source:
+      zh: CHI ’27
+      en: CHI ’27
+    path:
+      zh:
+      - 家庭生活片段
+      - 转化为手机壁纸
+      - 选择分享内容
+      en:
+      - Family moments
+      - Composing wallpapers
+      - What to share
+  - ref: storyripple
+    topic:
+      zh: StoryRipple
+      en: StoryRipple
+    source:
+      zh: CHI ’27
+      en: CHI ’27
+    path:
+      zh:
+      - 推理小说的改动
+      - 追踪情节连锁影响
+      - 比较修订方案
+      en:
+      - A change to a mystery
+      - Tracing consequences
+      - Which edits to keep
+- id: area-agents
+  title:
+    zh: 多智能体用户体验仿真
+    en: Multi-agent UX simulation
+  tab:
+    zh: 多智能体仿真
+    en: Multi-agent simulation
+  question:
+    zh: 面对同一个设计，为什么不同的人会形成不同的预期，又做出不同的选择？
+    en: Why do people form different expectations and make different choices when they encounter the same design?
+  blurb:
+    zh: 我正在探索如何用多个智能体模拟具有不同目标、经验和能力的用户，追踪他们从感知界面线索到采取行动的过程。关键问题是，仿真能否解释体验差异在哪里出现，以及这些差异能否在真实用户研究中得到验证。
+    en: I am exploring how agents with different goals, abilities and prior experiences might respond to the same interface. I want to identify where their experiences diverge and test whether those differences also appear in studies with real users.
+  steps:
+  - tag:
+      zh: 感知线索
+      en: Notice
+    text:
+      zh: 看到了什么？
+      en: What stands out?
+  - tag:
+      zh: 形成预期
+      en: Anticipate
+    text:
+      zh: 认为会发生什么？
+      en: What might happen?
+  - tag:
+      zh: 选择行动
+      en: Act
+    text:
+      zh: 下一步做什么？
+      en: What action follows?
+  - tag:
+      zh: 理解反馈
+      en: Interpret
+    text:
+      zh: 结果符合预期吗？
+      en: Did it match expectations?
+  works:
+  - ref: area-agents
+    topic:
+      zh: 设计意图与界面线索
+      en: Design cues
+    source:
+      zh: 研究问题
+      en: Inquiry
+  - ref: area-agents
+    topic:
+      zh: 不同用户的体验路径
+      en: Diverging experiences
+    source:
+      zh: 仿真建模
+      en: Modeling
+  - ref: area-agents
+    topic:
+      zh: 与真实用户研究对照
+      en: Comparison with users
+    source:
+      zh: 拟验证
+      en: Planned
+approaches:
+- zh: 田野调查与访谈
+  en: Fieldwork and interviews
+- zh: 语料构建与语言建模
+  en: Corpora and language models
+- zh: 交互原型设计
+  en: Interaction prototyping
+- zh: 用户实验与仿真评估
+  en: User studies and simulation
