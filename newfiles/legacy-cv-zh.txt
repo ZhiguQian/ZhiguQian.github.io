@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: "/newfiles/中文简历zhigu.pdf"
+sitemap: false
+# Keep the original URL in sync with the current ASCII-encoded PDF.
+---
+{% include_relative Zhigu_Qian_CV_ZH.pdf %}
