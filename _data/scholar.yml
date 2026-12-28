@@ -1,13 +1,13 @@
-# Text and publication records shared by / and /zh/. Keep each pair of translations together.
+# Bilingual research profile and academic record. The two pages share the same email, publications and grants.
 en:
   name: Zhigu Qian
   role: Postdoctoral Researcher
   institution: College of Design and Innovation, Tongji University
   profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=en
   profile_label: Tongji profile
-  focus: Human–Computer Interaction
-  intro: I study how older adults can stay in control when they use AI. When a voice assistant mishears a request or an AI illustration leaves out a detail of a childhood home, how can people notice and correct the mistake?
-  bio: Drawing on sociology and computer science, I study how older adults learn online, keep in touch with family and tell their stories. I design and evaluate voice interfaces and storytelling tools with them. At <a href="https://idvxlab.com/">iDVX Lab</a>, I work with <a href="https://nancao.org/">Prof. Nan Cao</a> on AI assistants for public services.
+  focus: Human–Computer Interaction & AI in Design
+  intro: I study how AI can support social participation and creative expression. My work brings together inclusive design, human–AI collaboration and digital storytelling.
+  bio: Drawing on my training in sociology and computer science, I study how older adults learn online, use public services and stay connected with family. I also design tools that help people <a href="#memoryweaver">turn spoken memories into illustrated stories</a> and help novelists <a href="#storyripple">see how one revision affects the rest of a story</a>.
   contact: Contact and academic profiles
   skip: Skip to content
   menu: Menu
@@ -31,15 +31,16 @@ en:
   education: Appointments & education
   talks: Selected talks
   services: Service & teaching
+  current: I work with <a href="https://nancao.org/">Prof. Nan Cao</a> at Tongji’s <a href="https://idvxlab.com/">iDVX Lab</a>. I’m currently exploring how AI can interpret design intent, reason about alternatives and help designers evaluate their ideas by simulating user experiences.
 zh:
   name: 钱芝谷
   role: 博士后
   institution: 同济大学设计创意学院
   profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=cn
   profile_label: 同济个人主页
-  focus: 人机交互研究
-  intro: 我研究适老化人机交互。语音助手误解了请求，AI 画错了记忆中的老屋，怎样设计才能让老年人及时发现偏差，自己动手纠正？
-  bio: 我先后学习社会学和计算机科学，关心老年人如何在数字生活中掌握主动权。我从在线学习、代际沟通和口述往事等日常场景出发，设计语音交互与叙事工具，邀请老年人试用和评估。目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，研究公共服务智能助手的适老化设计。
+  focus: 人机交互与智能设计
+  intro: 我的研究聚焦包容性设计、人机协作与数字叙事，探索人工智能如何帮助人们参与社会生活、讲述个人经历和表达创意。
+  bio: 我有社会学和计算机科学的双重背景。我研究老年人如何在线学习、使用公共服务、与家人保持联系，也设计人机协作工具，帮助人们把<a href="#memoryweaver">口述往事整理成图文故事</a>，帮助作家在修订小说时追踪<a href="#storyripple">情节改动的连锁影响</a>。
   contact: 联系方式与学术主页
   skip: 跳到正文
   menu: 目录
@@ -63,6 +64,7 @@ zh:
   education: 工作与教育经历
   talks: 学术报告
   services: 学术服务与教学
+  current: 目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，探索如何让 AI 理解设计意图、参与设计推理，并通过用户体验仿真帮助设计师评估和改进方案。
 navigation:
 - id: about-me
   label:
@@ -592,3 +594,4 @@ service:
   text:
     en: <strong>Teaching assistant · Fudan University</strong><p class="meta">Software Engineering (undergraduate) and Human–Computer Interaction (graduate seminar). I taught modules on user research, accessible design, and design for older adults.</p>
     zh: <strong>复旦大学 · 助教</strong><p class="meta">参与本科课程《软件工程》和研究生研讨课《人机交互》的教学，讲授用户研究、无障碍设计与适老化交互等内容。</p>
+email: qianzhigu@foxmail.com
