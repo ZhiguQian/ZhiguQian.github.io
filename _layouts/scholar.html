@@ -823,6 +823,36 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
 #talks #services{border-top:1px solid var(--rule);margin-top:31px;padding-top:24px}
 #talks .rows strong,#collaborations strong{font-weight:600}
 #talks h1:lang(en){font-size:clamp(28px,2.45vw,35px);text-wrap:balance}
+.greeting .profile-highlights{margin:19px 0 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.56}
+.profile-highlights:lang(zh){font-size:16px;line-height:1.73}
+.profile-highlights>div{display:grid;grid-template-columns:7.1em minmax(0,1fr);column-gap:16px;align-items:baseline;padding-top:12px}
+.profile-highlights>div:lang(zh){grid-template-columns:5.35em minmax(0,1fr)}
+.profile-highlights dt,.profile-highlights dd{margin:0}
+.profile-highlights dt a{font-weight:630;letter-spacing:-.01em;color:var(--deep);text-decoration:none;white-space:nowrap}
+.profile-highlights dt span{font-weight:400;font-size:.83em;vertical-align:.08em}
+.profile-highlights>div:nth-child(2) dt a{color:var(--mint)}
+.profile-highlights>div:nth-child(3) dt a{color:#a34d2c}
+.profile-highlights dd a{color:var(--deep);text-decoration-color:#a8c6d7;text-underline-offset:.16em}
+.profile-highlights a:hover,.profile-highlights a:focus-visible{text-decoration:underline;text-underline-offset:.17em;text-decoration-color:currentColor}
+@media(min-width:741px){
+  .introduction{padding-top:clamp(30px,3vw,46px);column-gap:6.3%}
+  .greeting h2{margin:9px 0 15px}
+  .greeting .bio{font-size:16.5px;line-height:1.58}
+  .greeting .bio:lang(zh){line-height:1.78}
+  .greeting .bio p+p{margin-top:11px}
+  .introduction .start-links{margin-top:16px}
+  .introduction .contact{margin-top:23px;padding-top:16px}
+}
+@media(max-width:980px){
+  .profile-highlights>div,.profile-highlights>div:lang(zh){column-gap:12px}
+  .greeting .profile-highlights{font-size:15px}
+}
+@media(max-width:740px){
+  .greeting .profile-highlights{font-size:15.5px;line-height:1.62;margin-top:17px}
+  .profile-highlights>div,.profile-highlights>div:lang(zh){display:block;padding-top:13px}
+  .profile-highlights dt{margin-bottom:4px}
+  .profile-highlights dt a{display:inline-block}
+}
   </style>
 </head>
 <body>
@@ -887,17 +917,27 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         <h2>{% if locale == 'zh' %}你好，我是钱芝谷<span>。</span>{% else %}Hi, I’m Zhigu<span>.</span>{% endif %}</h2>
         <div class="bio">
         {% if locale == 'zh' %}
-          <p>我在同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>做博士后，与<a href="https://nancao.org/">曹楠教授</a>合作。我在华东师范大学读社会学本科，后来在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获得计算机科学博士学位。</p>
-          <p>我研究<strong>人机交互</strong>，关心人们怎样借助 AI 表达意图、判断结果，并在系统理解有误时纠正它。在研究老年人如何<a href="{{ root }}research/#area-ageing">学习和使用数字技术</a>时，我发现，很多人很清楚自己想做什么，却不知道该怎么告诉系统。</p>
-          <p>因此，我一方面研究怎样让<a href="{{ root }}research/#area-inclusive">语音助手听懂日常说法</a>，另一方面也为讲述者和作家设计<a href="{{ root }}research/#area-stories">数字叙事工具</a>，让他们能修正记忆中的画面、推敲情节改动的影响。</p>
-          <p>最近，我在探索<a href="{{ root }}research/#area-agents">多智能体用户体验仿真</a>。我想知道，面对同一个设计，不同经验的用户会怎样理解它，在哪一步产生误解，以及这些差异能否在设计早期被发现。</p>
+          <p>我是同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>的博士后，合作导师是<a href="https://nancao.org/">曹楠教授</a>。我本科在华东师范大学学习社会学，后在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获计算机科学博士学位。</p>
+          <p>我研究<strong>人机交互与包容性设计</strong>。从<a href="{{ root }}research/#area-ageing">老年人的数字生活</a>出发，我研究如何让<a href="{{ root }}research/#area-inclusive">语音助手</a>听懂日常表达，也设计<a href="{{ root }}research/#area-stories">数字叙事工具</a>，让老年人校正 AI 为往事生成的插图，让作家追踪情节改动的影响。目前，我在探索<a href="{{ root }}research/#area-agents">多智能体用户体验仿真</a>，研究不同用户为何会对同一设计产生不同理解。</p>
         {% else %}
-          <p>I’m a postdoctoral researcher in the <a href="https://idvxlab.com/">iDVX Lab</a> at Tongji University, where I work with <a href="https://nancao.org/">Prof. Nan Cao</a>. I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University, advised by <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a>.</p>
-          <p>My research in <strong>human–computer interaction</strong> asks how people convey what they want to AI systems and correct them when they get it wrong. Studying <a href="{{ root }}research/#area-ageing">how older adults learn to use technology</a>, I kept seeing people who knew exactly what they wanted to do but had trouble telling a system how to do it.</p>
-          <p>That observation shapes my work on <a href="{{ root }}research/#area-inclusive">voice assistants</a> that understand everyday speech and <a href="{{ root }}research/#area-stories">storytelling tools</a> that let people correct an illustration of a memory or trace how one edit changes a novel.</p>
-          <p>I’m now exploring <a href="{{ root }}research/#area-agents">multi-agent simulation of user experience</a>. Can we anticipate how people with different experiences will interpret the same design and spot likely misunderstandings early on?</p>
+          <p>I’m a postdoctoral researcher in the <a href="https://idvxlab.com/">iDVX Lab</a> at Tongji University, where I work with <a href="https://nancao.org/">Prof. Nan Cao</a>. I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University under <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a>.</p>
+          <p>My research in <strong>human–computer interaction and inclusive design</strong> draws on fieldwork with <a href="{{ root }}research/#area-ageing">older adults</a>. I design <a href="{{ root }}research/#area-inclusive">voice interfaces</a> for everyday speech and <a href="{{ root }}research/#area-stories">storytelling tools</a> that help older adults correct AI-generated illustrations of their memories and novelists trace the effects of a plot change. I’m now exploring how <a href="{{ root }}research/#area-agents">multi-agent simulations</a> can reveal why people interpret the same design differently.</p>
         {% endif %}
         </div>
+        <dl class="profile-highlights">
+          <div>
+            <dt><a href="{{ root }}publications/">{% if locale == 'zh' %}学术论文{% else %}Publications{% endif %} <span aria-hidden="true">↗</span></a></dt>
+            <dd>{% if locale == 'zh' %}在已发表或获录用的 <strong>{{ db.papers | size }} 篇论文</strong>中，我以第一作者或通讯作者身份完成了 <strong>7 篇 CCF A 类论文</strong>，包括 <a href="{{ root }}publications/#storyripple">CHI 2027 录用的 3 篇</a>。另有 SSCI 和 CSSCI 论文各 1 篇。{% else %}I have <strong>{{ db.papers | size }} published or accepted papers</strong>. I’m first or corresponding author on <strong>seven at CCF A venues</strong>, including <a href="{{ root }}publications/#storyripple">three accepted at CHI 2027</a>. One article appeared in an SSCI-indexed journal and another in a CSSCI-indexed journal.{% endif %}</dd>
+          </div>
+          <div>
+            <dt><a href="{{ root }}funding/">{% if locale == 'zh' %}科研资助{% else %}Funding{% endif %} <span aria-hidden="true">↗</span></a></dt>
+            <dd>{% if locale == 'zh' %}我主持<strong>中国博士后科学基金面上项目</strong>，研究公共服务智能助手的适老化设计。我还入选了国家资助博士后研究人员计划（C 档，设计学）和上海市“超级博士后”激励计划。{% else %}I’m the principal investigator on a <strong>China Postdoctoral Science Foundation General Grant</strong> to design AI assistants for older adults using public services. I hold a national postdoctoral fellowship (Tier C, Design) and a Shanghai Super Postdoctoral Fellowship.{% endif %}</dd>
+          </div>
+          <div>
+            <dt><a href="{{ root }}background/#-honors-and-awards">{% if locale == 'zh' %}主要荣誉{% else %}Honors{% endif %} <span aria-hidden="true">↗</span></a></dt>
+            <dd>{% if locale == 'zh' %}我关于<a href="{{ root }}publications/#autonomy">老年人数字自主性与社会情感支持</a>的研究获 <strong>ACM CSCW 2024 DEI Recognition</strong>。我主导研发的 <a href="{{ root }}research/#project-voice">VoiceConnect</a> 语音交互系统获中国国际大学生创新大赛上海赛区银奖。{% else %}My <a href="{{ root }}publications/#autonomy">study of older adults’ digital autonomy and social support</a> received <strong>ACM CSCW 2024 DEI Recognition</strong>. I led the team behind <a href="{{ root }}research/#project-voice">VoiceConnect</a>, which won silver in the Shanghai division of the China International College Students’ Innovation Competition.{% endif %}</dd>
+          </div>
+        </dl>
         <div class="start-links">
           <a href="{{ root }}research/">{% if locale == 'zh' %}研究全景图{% else %}Explore my research{% endif %} <span aria-hidden="true">→</span></a>
           <a href="{{ root }}publications/">{% if locale == 'zh' %}论文与预印本{% else %}Papers and preprints{% endif %} <span aria-hidden="true">→</span></a>
