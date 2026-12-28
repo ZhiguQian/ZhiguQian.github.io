@@ -813,6 +813,11 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   #viewer .dialog-header {flex-wrap:wrap}
   #viewer .show-cover,#viewer .show-figure{font-size:12px;padding:3px 4px}
 }
+#collaborations{border-top:1px solid var(--rule);margin-top:31px;padding:22px 0 0}
+#collaborations .sub{margin:0 0 17px;font-size:22px}
+#collaborations .sub:lang(zh){font-size:20px}
+#collaborations li+li{padding-top:12px;margin-top:12px}
+#collaborations strong{font-weight:550}
   </style>
 </head>
 <body>
@@ -958,15 +963,10 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               {% for entry in db.latest %}
               <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
               {% endfor %}
-            </ul>
-            <details id="archive">
-              <summary>{{ ui.earlier }}</summary>
-              <ul class="rows">
                 {% for entry in db.archive %}
-                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
+                <li {% if forloop.first %}id="archive"{% endif %}><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
                 {% endfor %}
-              </ul>
-            </details>
+            </ul>
 
           {% when 'experience' %}
             <div class="research-nav" role="group" aria-label="{% if locale == 'zh' %}选择研究方向{% else %}Explore research areas{% endif %}">
@@ -1341,11 +1341,11 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               <ol class="papers manuscripts">
                 {% for draft in db.preprints %}
                 <li id="{{ draft.id }}" data-year="{{ draft.year }}" data-topic="area-{{ draft.area }}" data-stage="preprint">
-                  <figure class="art" data-figure="/images/teasers.svg?v=1#{% if locale == 'zh' %}zh-{% endif %}{{ draft.id }}" data-w="1080" data-h="464" data-reading="{% if locale == 'zh' %}在四场工作坊中，20 位老年人操演数字皮影，重述熟悉的故事、借角色讲自己的经历，也创作了新的情节。{% else %}In four workshops, 20 older adults used digital shadow puppets to retell familiar stories, share personal experiences through a character and invent new plots.{% endif %}">
+                  <figure class="art" data-figure="/images/storyweaver.svg" data-w="2656" data-h="1062" data-reading="{% if locale == 'zh' %}论文图形摘要展示了数字皮影工作坊和 StoryWeaver 界面，以及老年人如何借助熟悉的故事、皮影角色和象征手法讲述往事、表达当下与想象新情节。{% else %}The graphical abstract connects the digital shadow puppetry workshops and StoryWeaver interface with three forms of storytelling about memories, everyday life and imagined worlds.{% endif %}">
                     <div class="plate">
                       <img src="/images/research.svg?v=colour1#{{ draft.id }}" alt="{% if locale == 'zh' %}一只手用操纵杆控制镂刻精细的青绿、湖蓝和暖橙色皮影人物。{% else %}A hand guides an intricately cut shadow puppet in teal, blue and orange.{% endif %}" width="1608" height="967" loading="lazy" decoding="async">
                     </div>
-                    <figcaption><span>{{ draft.caption[locale] }}</span><span class="figure-no">{% if locale == 'zh' %}研究图解{% else %}Study diagram{% endif %}</span></figcaption>
+                    <figcaption><span>{{ draft.caption[locale] }}</span><span class="figure-no">{% if locale == 'zh' %}论文图形摘要{% else %}Graphical abstract{% endif %}</span></figcaption>
                   </figure>
                   <div class="citation">
                     <div class="imprint">
@@ -1366,7 +1366,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </ol>
             </div>
 
-            <p class="art-note">{% if locale == 'zh' %}点击封面可查看三篇 CHI 2027 论文的原文图 1，或其他论文的研究图解。封面与图解中的人物由 AI 辅助生成，均为示意。{% else %}Select a cover to see Figure 1 from each CHI 2027 paper or a diagram summarizing the study. The covers and the people depicted in the study diagrams are AI-assisted illustrations.{% endif %}</p>
+            <p class="art-note">{% if locale == 'zh' %}点击封面可查看三篇 CHI 2027 论文的图 1、皮影预印本的图形摘要，或其余论文的研究图解。封面和重绘图解中的场景由 AI 辅助绘制，仅作示意。{% else %}Select a cover to see the original Figure 1 for each CHI 2027 paper, the shadow puppetry paper’s graphical abstract, or an illustrated summary of another study. The covers and the scenes in the redrawn diagrams are AI-assisted illustrations.{% endif %}</p>
           {% when 'funding' %}
             <ul class="rows grants">
               {% for grant in db.grants %}
@@ -1380,14 +1380,14 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </li>
               {% endfor %}
             </ul>
-            <details id="collaborations">
-              <summary>{{ ui.collaborations }}</summary>
+            <div id="collaborations">
+              <h3 class="sub">{{ ui.collaborations }}</h3>
               <ul class="rows">
                 {% for entry in db.collabs %}
-                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
+                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | split: '<p' | first }}</div></li>
                 {% endfor %}
               </ul>
-            </details>
+            </div>
 
           {% when 'education' %}
             <ul class="rows">
