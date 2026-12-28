@@ -92,8 +92,8 @@ strong { color: var(--ink); font-weight: 620 }
 h1,h2,h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; line-height: 1.16 }
 h1:lang(zh),h2:lang(zh),h3:lang(zh) { font-weight: 650; letter-spacing: .045em }
 a { color: var(--sea); text-decoration-color: #8aafa8; text-decoration-thickness: 1px; text-underline-offset: .18em }
-a:hover,summary:hover { color: var(--cinnabar); text-decoration-color: currentColor }
-a,button,summary { transition: color .18s, background-color .18s, border-color .18s }
+a:hover { color: var(--cinnabar); text-decoration-color: currentColor }
+a,button { transition: color .18s, background-color .18s, border-color .18s }
 button { padding: 0; background: none; border: none; font: inherit; color: inherit; cursor: pointer }
 :focus-visible { outline: 3px solid var(--cinnabar); outline-offset: 4px }
 .wrap { width: min(88%, 1110px); margin-inline: auto }
@@ -192,13 +192,6 @@ h3:lang(zh) { font-size: 20px }
 .date,.venue { color: var(--deep); font-size: 14px; font-weight: 600; line-height: 1.55; padding-top: 3px }
 .date:lang(zh) { padding-top: 4px }
 .meta,.note { font-size: 14.5px; color: var(--muted) }
-details { margin-top: 19px }
-summary { width: fit-content; color: var(--sea); font-weight: 570; font-size: 14.5px; padding-block: 6px; cursor: pointer; list-style: none }
-summary::-webkit-details-marker { display: none }
-summary::before { content: "+"; display: inline-block; width: 20px; font-size: 18px; line-height: 1; font-weight: 450 }
-details[open] summary::before { content: "−" }
-details[open] summary { margin-bottom: 12px }
-details .rows,details p { font-size: 15px }
 .projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 44px; row-gap: 30px }
 .projects article { display: flex; flex-direction: column; border-bottom: 1px solid var(--hair); padding-bottom: 22px }
 .drawing { width: 84px; height: 50px; color: var(--sea); margin-bottom: 16px }
@@ -343,7 +336,7 @@ footer a { white-space: nowrap }
 @media print {
   :root { --mast: 0px; --paper: white }
   .wrap { width: 100% }
-  .masthead,.skip,.filters,.actions .cv,footer a,summary { display: none }
+  .masthead,.skip,.filters,.actions .cv,footer a { display: none }
   .hero,.chapter { padding-block: 1.4rem }
   .heading { position: static }
   article,li { break-inside: avoid }
@@ -418,9 +411,6 @@ footer a { white-space: nowrap }
 .agent-set i:nth-child(3) { top:auto; bottom:9px }
 .validation { display:flex; align-items:baseline; gap:16px; margin-top:19px; font-size:14px; padding:12px 17px; background:var(--shade); line-height:1.7 }
 .validation b { color:var(--hue); flex:none }
-#research-projects > summary { font-size:15.5px }
-#research-projects[open] > summary { margin-bottom:26px }
-#research-projects[open] { padding-bottom:5px }
 @media(max-width:1110px) {
  .ridge ul { padding-inline:13px }
  .ridge li a { flex-wrap:wrap; gap:2px 6px }
@@ -640,8 +630,6 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 .greeting .bio {margin:0;font-size:clamp(16px,1.23vw,17.5px);line-height:1.66}
 .greeting .bio:lang(zh){line-height:1.88;letter-spacing:.01em;font-size:17px}
 .greeting .bio p + p {margin-top:13px}
-.greeting .bio a {color:var(--deep);font-weight:540;text-decoration-color:#99c6dd}
-.greeting .bio a:hover{color:var(--cinnabar);text-decoration-color:currentColor}
 .contact {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;margin-top:32px;padding-top:21px;border-top:1px solid var(--hair)}
 .profiles {margin:0;gap:5px 21px}
 .profiles a {color:var(--deep)}
@@ -732,7 +720,13 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 .example-keys button[aria-pressed=true]:before{background:#138371;border-color:#138371}
 .example p {font-size:15.5px;line-height:1.7;text-wrap:pretty}
 .example p:lang(zh){font-size:16px;line-height:1.83}
-#research-projects {margin-top:16px}
+#research-projects {margin-top:clamp(26px,3vw,38px)}
+#research-projects,#research-projects>.sub,#early-work {scroll-margin-top:16px}
+#research-projects>.sub {font-size:clamp(22px,2.2vw,26px);line-height:1.35;margin:0 0 19px}
+#research-projects>.sub:lang(zh) {font-size:clamp(20px,2vw,24px)}
+#research-projects #fieldwork {margin-top:clamp(25px,3vw,34px)}
+#early-work {margin-top:18px;padding-top:18px;border-top:1px solid var(--hair)}
+#early-work h3 {font:600 16px/1.5 var(--sans);letter-spacing:0;color:var(--deep);margin-bottom:6px}
 .framework-head h3{margin-bottom:12px}
 .research-view:not(#area-overview) {border:0}
 @media(max-width:760px){
@@ -823,37 +817,19 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
 #talks #services{border-top:1px solid var(--rule);margin-top:31px;padding-top:24px}
 #talks .rows strong,#collaborations strong{font-weight:600}
 #talks h1:lang(en){font-size:clamp(28px,2.45vw,35px);text-wrap:balance}
-.greeting .bio p,.profile-highlights dd{text-wrap:pretty}
-.greeting .profile-highlights{margin:19px 0 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.56}
-.profile-highlights:lang(zh){font-size:16px;line-height:1.73}
-.profile-highlights>div{display:grid;grid-template-columns:7.1em minmax(0,1fr);column-gap:16px;align-items:baseline;padding-top:12px}
-.profile-highlights>div:lang(zh){grid-template-columns:5.35em minmax(0,1fr)}
-.profile-highlights dt,.profile-highlights dd{margin:0}
-.profile-highlights dt a{font-weight:630;letter-spacing:-.01em;color:var(--deep);text-decoration:none;white-space:nowrap}
-.profile-highlights dt span{font-weight:400;font-size:.83em;vertical-align:.08em}
-.profile-highlights>div:nth-child(2) dt a{color:var(--mint)}
-.profile-highlights>div:nth-child(3) dt a{color:#a34d2c}
-.profile-highlights dd a{color:var(--deep);text-decoration-color:#a8c6d7;text-underline-offset:.16em}
-.profile-highlights a:hover,.profile-highlights a:focus-visible{text-decoration:underline;text-underline-offset:.17em;text-decoration-color:currentColor}
+.greeting .bio p{text-wrap:pretty}
+.greeting .bio a{font-weight:inherit;color:inherit;text-decoration-color:#9bbbc9;text-underline-offset:.18em}
+.greeting .bio strong{font-weight:650;color:var(--ink)}
+.greeting .bio a strong{color:var(--deep)}
+.greeting .bio a:hover,.greeting .bio a:focus-visible,.greeting .bio a:hover strong,.greeting .bio a:focus-visible strong{color:var(--mint);text-decoration-color:currentColor}
 @media(min-width:741px){
   .introduction{padding-top:clamp(30px,3vw,46px);column-gap:6.3%}
   .greeting h2{margin:9px 0 15px}
   .greeting .bio{font-size:16.5px;line-height:1.58}
   .greeting .bio:lang(zh){line-height:1.78;letter-spacing:0}
-  .profile-highlights dd:lang(zh){font-size:15.5px}
-  .greeting .bio p+p{margin-top:11px}
+  .greeting .bio p+p{margin-top:12px}
   .introduction .start-links{margin-top:16px}
   .introduction .contact{margin-top:23px;padding-top:16px}
-}
-@media(max-width:980px){
-  .profile-highlights>div,.profile-highlights>div:lang(zh){column-gap:12px}
-  .greeting .profile-highlights{font-size:15px}
-}
-@media(max-width:740px){
-  .greeting .profile-highlights{font-size:15.5px;line-height:1.62;margin-top:17px}
-  .profile-highlights>div,.profile-highlights>div:lang(zh){display:block;padding-top:13px}
-  .profile-highlights dt{margin-bottom:4px}
-  .profile-highlights dt a{display:inline-block}
 }
   </style>
 </head>
@@ -919,27 +895,17 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         <h2>{% if locale == 'zh' %}你好，我是钱芝谷<span>。</span>{% else %}Hi, I’m Zhigu<span>.</span>{% endif %}</h2>
         <div class="bio">
         {% if locale == 'zh' %}
-          <p>我是同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>的博士后，合作导师是<a href="https://nancao.org/">曹楠教授</a>。我本科在华东师范大学学习社会学，后在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获计算机科学博士学位。</p>
-          <p>我研究<strong>人机交互与包容性设计</strong>。从<a href="{{ root }}research/#area-ageing">老年人的数字生活</a>出发，我探索如何让<a href="{{ root }}research/#area-inclusive">语音助手</a>听懂日常表达，也设计<a href="{{ root }}research/#area-stories">数字叙事工具</a>，让老年人校正回忆插图，让作家追踪情节改动的影响。我也在探索<a href="{{ root }}research/#area-agents">多智能体用户体验仿真</a>，研究同一设计为何会引发不同理解。</p>
+          <p>我是同济大学设计创意学院<a href="https://idvxlab.com/">智能设计创新实验室</a>的博士后，合作导师是<a href="https://nancao.org/">曹楠教授</a>。我本科在华东师范大学学习社会学，后在复旦大学师从<a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a>，获得计算机科学博士学位。博士后期间，我先后入选<strong>上海市“超级博士后”激励计划</strong>和<strong>国家资助博士后研究人员计划</strong>（C 档，设计学）。</p>
+          <p>我的研究聚焦<strong>人机交互与包容性设计</strong>，尤其关注智能技术如何影响<a href="{{ root }}research/#area-ageing">老年人的日常生活、社会参与和个人表达</a>。迄今，我已<a href="{{ root }}publications/"><strong>发表或获录用论文 {{ db.papers | size }} 篇</strong></a>，其中有 <strong>7 篇 CCF A 类论文</strong>由我担任第一作者或通讯作者，另有 SSCI 和 CSSCI 论文各 1 篇。我对<a href="{{ root }}publications/#autonomy">中国老年人数字自主性与社会情感支持</a>的研究获 <a href="{{ root }}background/#-honors-and-awards"><strong>ACM CSCW 2024 DEI Recognition</strong></a>。</p>
+          <p>为了让老年人能用日常语言操作手机，我主导研发了<a href="{{ root }}research/#area-inclusive">适老化语音交互</a>系统 <a href="{{ root }}research/#project-voice">VoiceConnect</a>，获中国国际大学生创新大赛<strong>上海赛区银奖</strong>。目前，我主持<a href="{{ root }}funding/"><strong>中国博士后科学基金面上项目</strong></a>，研究如何依据老年人的心智模型设计公共服务智能助手。</p>
+          <p>围绕<a href="{{ root }}research/#area-stories">人机协作与数字叙事</a>，我与合作者设计了三款工具，帮助老年人把口述回忆编成图文故事，让异地家人分享日常，也让推理小说作家能追踪情节改动的影响。<a href="{{ root }}publications/#storyripple"><strong>相关的 3 篇论文均获 CHI 2027 录用</strong></a>。基于这些用户研究，我正探索<a href="{{ root }}research/#area-agents"><strong>多智能体用户体验仿真</strong></a>，希望在设计早期就能预判不同用户会如何理解同一界面。</p>
         {% else %}
-          <p>I’m a postdoctoral researcher in the <a href="https://idvxlab.com/">iDVX Lab</a> at Tongji University, where I work with <a href="https://nancao.org/">Prof. Nan Cao</a>. I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University under <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a>.</p>
-          <p>My research in <strong>human–computer interaction and inclusive design</strong> draws on fieldwork with <a href="{{ root }}research/#area-ageing">older adults</a>. I study how <a href="{{ root }}research/#area-inclusive">voice assistants</a> interpret everyday speech. My <a href="{{ root }}research/#area-stories">storytelling tools</a> help older adults correct illustrations of their memories and novelists trace the effects of a plot change. I’m now exploring how <a href="{{ root }}research/#area-agents">multi-agent simulations</a> can reveal why people interpret the same design differently.</p>
+          <p>I’m a postdoctoral researcher in the <a href="https://idvxlab.com/">iDVX Lab</a> at Tongji University, where I work with <a href="https://nancao.org/">Prof. Nan Cao</a>. I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University under <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a>. I hold a <strong>Shanghai Super Postdoctoral Fellowship</strong> and a <strong>national postdoctoral fellowship</strong> (Tier C, Design).</p>
+          <p>My research in <strong>human–computer interaction and inclusive design</strong> examines how AI shapes the way <a href="{{ root }}research/#area-ageing">older adults</a> manage daily tasks, participate in their communities and express themselves. I have <a href="{{ root }}publications/"><strong>{{ db.papers | size }} published or accepted papers</strong></a> and am first or corresponding author on <strong>seven papers in CCF A venues</strong>. One article appeared in an SSCI-indexed journal and another in a CSSCI-indexed journal. My <a href="{{ root }}publications/#autonomy">study of how older adults in China gain digital autonomy and find social and emotional support online</a> received <a href="{{ root }}background/#-honors-and-awards"><strong>ACM CSCW 2024 DEI Recognition</strong></a>.</p>
+          <p>I led the development of <a href="{{ root }}research/#project-voice">VoiceConnect</a>, a <a href="{{ root }}research/#area-inclusive">voice interface</a> that lets older adults control their phones using everyday speech. It won <strong>silver in the Shanghai division</strong> of the China International College Students’ Innovation Competition. I now lead a <a href="{{ root }}funding/"><strong>China Postdoctoral Science Foundation</strong></a> project on how older adults’ mental models can inform the design of AI assistants for public services.</p>
+          <p>My work on <a href="{{ root }}research/#area-stories">human–AI collaboration and digital storytelling</a> includes <a href="{{ root }}publications/#storyripple"><strong>three papers accepted at CHI 2027</strong></a>. My collaborators and I designed tools that help older adults turn spoken memories into illustrated stories, families share everyday moments across distances, and novelists trace the effects of a plot change. Drawing on these user studies, I’m exploring whether <a href="{{ root }}research/#area-agents"><strong>multi-agent simulations</strong></a> can help designers anticipate how people will interpret the same interface differently.</p>
         {% endif %}
         </div>
-        <dl class="profile-highlights">
-          <div>
-            <dt><a href="{{ root }}publications/">{% if locale == 'zh' %}学术论文{% else %}Publications{% endif %} <span aria-hidden="true">↗</span></a></dt>
-            <dd>{% if locale == 'zh' %}已发表或获录用论文 <strong>{{ db.papers | size }} 篇</strong>。我是其中 <strong>7 篇 CCF A 类论文</strong>的第一作者或通讯作者，<a href="{{ root }}publications/#storyripple">3 篇获 CHI 2027 录用</a>。另有 SSCI 和 CSSCI 论文各 1 篇。{% else %}I have <strong>{{ db.papers | size }} published or accepted papers</strong>. I’m first or corresponding author on <strong>seven at CCF A venues</strong>, including <a href="{{ root }}publications/#storyripple">three accepted at CHI 2027</a>. One article appeared in an SSCI-indexed journal and one in a CSSCI-indexed journal.{% endif %}</dd>
-          </div>
-          <div>
-            <dt><a href="{{ root }}funding/">{% if locale == 'zh' %}科研资助{% else %}Funding{% endif %} <span aria-hidden="true">↗</span></a></dt>
-            <dd>{% if locale == 'zh' %}我入选了国家资助博士后研究人员计划（C 档，设计学）和上海市“超级博士后”激励计划，主持<strong>中国博士后科学基金面上项目</strong>，研究公共服务智能助手的适老化设计。{% else %}I lead a <strong>China Postdoctoral Science Foundation</strong> project on how older adults use AI to access public services. I hold a national postdoctoral fellowship (Tier C, Design) and a Shanghai Super Postdoctoral Fellowship.{% endif %}</dd>
-          </div>
-          <div>
-            <dt><a href="{{ root }}background/#-honors-and-awards">{% if locale == 'zh' %}主要荣誉{% else %}Honors{% endif %} <span aria-hidden="true">↗</span></a></dt>
-            <dd>{% if locale == 'zh' %}我对<a href="{{ root }}publications/#autonomy">老年人数字自主性与社会情感支持</a>的研究获 <strong>ACM CSCW 2024 DEI Recognition</strong>。我主导研发的 <a href="{{ root }}research/#project-voice">VoiceConnect</a> 语音交互系统获中国国际大学生创新大赛上海赛区银奖。{% else %}My <a href="{{ root }}publications/#autonomy">research on digital autonomy and social support in later life</a> received <strong>ACM CSCW 2024 DEI Recognition</strong>. I led the team behind <a href="{{ root }}research/#project-voice">VoiceConnect</a>, which won silver at the China International College Students’ Innovation Competition (Shanghai division).{% endif %}</dd>
-          </div>
-        </dl>
         <div class="start-links">
           <a href="{{ root }}research/">{% if locale == 'zh' %}研究全景图{% else %}Explore my research{% endif %} <span aria-hidden="true">→</span></a>
           <a href="{{ root }}publications/">{% if locale == 'zh' %}论文与预印本{% else %}Papers and preprints{% endif %} <span aria-hidden="true">→</span></a>
@@ -1153,9 +1119,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </div>
               {% endfor %}
             </div>
-            <details id="research-projects">
-              <summary>{% if locale == 'zh' %}代表项目、田野研究与开放数据{% else %}Projects, fieldwork and open data{% endif %}</summary>
-            <div class="projects">
+            <div id="research-projects">
+            <h2 class="sub" id="selected-projects">{% if locale == 'zh' %}代表项目{% else %}Selected projects{% endif %}</h2>
+            <div class="projects" role="group" aria-labelledby="selected-projects">
               {% for project in db.projects %}
               <article id="project-{{ project.key }}">
                 <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1187,15 +1153,17 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </article>
               {% endfor %}
             </div>
-            <h3 class="sub">{{ ui.field }}</h3>
-            <ul class="rows">
+            <h2 class="sub" id="fieldwork">{{ ui.field }}</h2>
+            <ul class="rows" aria-labelledby="fieldwork">
               {% for entry in db.fieldwork %}
               <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
               {% endfor %}
             </ul>
-            <details id="early-work"><summary>{{ ui.past }}</summary><p>{{ ui.past_descr }}</p></details>
-
-            </details>
+            <div id="early-work">
+              <h3>{{ ui.past }}</h3>
+              <p>{{ ui.past_descr }}</p>
+            </div>
+            </div>
 
           {% when '-publications' %}
             <div class="filters" role="group" aria-label="{% if locale == 'zh' %}按研究主题筛选论文{% else %}Filter papers by topic{% endif %}" hidden>
@@ -1455,7 +1423,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   const byId = () => get(location.hash.slice(1));
   const pages = {
     'news/':['-news','archive','highlights'],
-    'research/':['experience','-experience','research-projects','early-work','area-overview','area-ageing','area-stories','area-inclusive','area-agents','project-voice','project-beside','project-memoryweaver','project-storyripple','example'],
+    'research/':['experience','-experience','research-projects','selected-projects','fieldwork','early-work','area-overview','area-ageing','area-stories','area-inclusive','area-agents','project-voice','project-beside','project-memoryweaver','project-storyripple','example'],
     'publications/':['-publications','preprints','published','shadow-puppetry','storyripple','beside','memoryweaver','doubao','intention','coas2w','douyin','voice','autonomy','case-study'],
     'funding/':['funding','collaborations'],
     'background/':['-education','education','-educations','-honors-and-awards'],
@@ -1559,11 +1527,6 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     }
     syncLanguage();
     if(!item)return;
-    let ancestor=item;
-    while(ancestor){
-      if(ancestor.tagName==='DETAILS')ancestor.open=true;
-      ancestor=ancestor.parentElement;
-    }
     const target=views.includes(item)||id==='experience'||id==='-experience'?get('experience'):item;
     if(target)target.scrollIntoView({block:'start'});
   }
