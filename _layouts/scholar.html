@@ -1547,7 +1547,8 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         photo.style.setProperty('--fitted',String(62*w/h)+'svh');
         photo.style.setProperty('--expanded','max(145%, '+w+'px)');
         photo.alt=figureType;
-        photo.src=image.currentSrc||image.src;
+        // Preserve the per-paper SVG view even when the browser shares an image cache.
+        photo.setAttribute('src',image.getAttribute('src'));
         figText.textContent=image.alt;
         setZoom(false);
         viewer.showModal();
