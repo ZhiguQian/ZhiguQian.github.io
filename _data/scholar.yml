@@ -270,23 +270,45 @@ projects:
       zh: CHI 2027 论文
 fieldwork:
 - date:
-    en: 2024–2025
-    zh: 2024–2025
-  text:
-    en: My studies of <a href="#autonomy">online communities</a> and <a href="#douyin">informal learning on Douyin</a> explore how older adults gain confidence with technology and find companionship as they learn.
-    zh: 我研究老年人在<a href="#autonomy">半熟人线上社区</a>中如何逐步学会自主使用技术，也关注他们<a href="#douyin">在抖音上学习</a>时获得的陪伴感和生活意义。
-- date:
     en: '2025'
     zh: '2025'
   text:
-    en: I helped design and annotate <a href="#coas2w">COAS2W</a>, a corpus pairing 10,004 samples of older adults’ spoken Chinese with their written equivalents. <a href="https://github.com/Springrx/COAS2W">Data and code</a>
-    zh: 我参与了 <a href="#coas2w">COAS2W</a> 的语料库设计、标注规范制定与数据标注。语料库收录了 10,004 条老年人口语及对应的书面表达。<a href="https://github.com/Springrx/COAS2W">数据与代码</a>
+    en: I helped design <a href="#coas2w">COAS2W</a>, develop the annotation guidelines and annotate the corpus. It pairs 10,004 spoken utterances by older Chinese adults with written versions, preserving the context needed to interpret them.
+    zh: 我参与了 <a href="#coas2w">COAS2W</a> 的语料库设计、标注规范制定与数据标注。语料库收录了 10,004 条老年人口语及对应的书面表达，并保留上下文，便于研究哪些信息需要结合前后文才能理解。
+  resources:
+  - label:
+      en: Data and code
+      zh: 数据与代码
+    url: https://github.com/Springrx/COAS2W
+  - label:
+      en: Presentation
+      zh: 会议视频
+    url: https://aclanthology.org/2025.emnlp-main.903.mp4
+- date:
+    en: '2023'
+    zh: '2023'
+  text:
+    en: My collaborators and I interviewed 12 older adults and 6 of their adult children. We observed how older adults used <a href="#voice">voice assistants</a> alone and with family, asking when help from adult children encouraged independent use and when it left parents less room to try things for themselves.
+    zh: 我们访谈了 12 位老年人和 6 位成年子女，观察老年人在独处和家人陪伴时如何<a href="#voice">使用语音助手</a>。子女的帮助有时能让父母学会独立操作，有时却会让他们失去自己尝试的机会。
+- date:
+    en: '2023'
+    zh: '2023'
+  text:
+    en: Through participant observation and interviews with 17 older adults <a href="#douyin">learning on Douyin</a>, we traced how people organized their learning and found companionship. One case study shows how a learner devised her own way to <a href="#case-study">sort her videos</a>.
+    zh: 我们通过参与式观察和访谈，了解 17 位老年人如何<a href="#douyin">在抖音上学习</a>。从一位老人自己想办法<a href="#case-study">给视频分类</a>，到学习伙伴之间的日常交流，我关注他们如何安排自己的学习，又如何在学习中获得陪伴。
+- date:
+    en: 2020–2022
+    zh: 2020–2022
+  text:
+    en: We recorded 5,432 posts by 61 older adults on <a href="#autonomy">Pinxiaoquan</a>, a social network within a shopping app, and interviewed 24 of them. The study examined how people who knew one another only casually learned to use technology on their own while finding support from their peers.
+    zh: 我们在拼多多的“<a href="#autonomy">拼小圈</a>”社区记录了 61 位老年用户发布的 5,432 条动态，并访谈了其中 24 位。在这个半熟人社区里，老年人通过互相请教学会独立操作，也在日常往来中获得情感支持。
 papers:
 - id: storyripple
   year: '2027'
   venue: ACM CHI 2027
   title: What Else Changes If I Change This? StoryRipple for Consequence-Aware Revision of Mystery Fiction
-  summary: 作者修改推理小说的一处情节后，如何判断哪些线索、动机和人物行为也要随之调整？
+  summary: 凶手换了，哪些线索和不在场证明也得改？在 18 位作者参与的对照实验中，相比呈现相同信息的文本界面，StoryRipple 帮助作者更准确地查找人物和事件之间的关联，作者自评的任务负荷也更低。
+  summary_en: Changing the culprit can unravel an alibi several chapters earlier. In a study with 18 writers, StoryRipple helped them trace connections between characters and events more accurately and with less reported effort than a text interface showing the same information.
   accepted: true
   authors:
     en: <strong>Zhigu Qian</strong> · First author · CCF A
@@ -296,7 +318,8 @@ papers:
   year: '2027'
   venue: ACM CHI 2027
   title: 'BeSide: Supporting Remote Asynchronous Intergenerational Communication through Generative Ambient Representations'
-  summary: 怎样让不在同一座城市、作息也不同的两代人，在不打扰彼此的情况下分享日常？
+  summary: BeSide 把家人分享的语音片段变成不断更新的手机壁纸。在一项为期三周、涉及 15 组异地亲子的研究中，父母和成年子女都表示更愿意分享日常，及时回复的压力也有所减轻。
+  summary_en: BeSide turns voice updates into shared phone wallpaper. In a three-week study with 15 pairs of parents and adult children living apart, both generations reported greater willingness to share and less pressure to reply.
   accepted: true
   authors:
     en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
@@ -306,7 +329,8 @@ papers:
   year: '2027'
   venue: ACM CHI 2027
   title: 'MemoryWeaver: Progressive Externalization of Older Adults’ Oral Recollections into Revisable Visual Memory Stories'
-  summary: 老年人如何把口述往事整理成图文故事，并在创作过程中逐步核对、修正画面中的细节？
+  summary: 老年人可以先核对口述片段、调整故事顺序，再局部修改插图。与直接生成画面相比，参与者认为这样做出的图文故事更贴近自己的记忆，修改时也更有掌控感。
+  summary_en: Older adults reviewed memory fragments, rearranged the story and corrected details in individual illustrations. They rated the results as truer to their memories and felt more in control of revisions than with a system that skipped these steps.
   accepted: true
   authors:
     en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
@@ -316,7 +340,8 @@ papers:
   year: '2026'
   venue: 探索与争鸣 2026
   title: 豆包进家：中国老年人社会生活的人机转向
-  summary: 从“豆包”进入家庭这一现象出发，讨论对话式人工智能如何改变中国老年人的日常交往。
+  summary: 老人把食品包装拍给豆包，再拿着回答与家人商量。对话式 AI 介入了家庭讨论，也可能改变家人之间谁的建议更有分量。
+  summary_en: When older adults ask an AI assistant to interpret a food label and bring its answer into a family conversation, whose advice carries weight can change.
   note:
     en: No. 7 · CSSCI
     zh: 第 7 期 · CSSCI
@@ -329,12 +354,17 @@ papers:
       en: Journal roundtable
       zh: 期刊原文
     url: https://www.tsyzm.cn/CN/Y2026/V1/I7/4
+  - label:
+      en: Full essay in Chinese
+      zh: 单篇全文
+    url: https://www.huxiu.com/article/4874504.html?type=text
   area: ageing
 - id: intention
   year: '2026'
   venue: BIT 2026
   title: Enhancing Intention Understanding in Voice Assistants for Older Adults Using Large Language Models
-  summary: 当老年人没有直接说出操作指令时，大语言模型能否帮助语音助手理解他们想做的事？
+  summary: 地方说法、口语表达、多个请求混在一起、信息缺失和语义模糊，都可能让语音助手误解用户。我们从真实的交互失败案例中提炼出 44 项任务，测试大语言模型能否将这些请求转成具体的应用操作。
+  summary_en: We identified five ways a voice assistant can misinterpret a request, from regional expressions to several goals in one utterance. Using 44 tasks based on real interaction failures, we tested whether prompts could help a language model turn these requests into app actions.
   authors:
     en: Jiaojiao Fu, Chun Kang, <strong>Zhigu Qian</strong>, and Yangfan Zhou
     zh: Jiaojiao Fu, Chun Kang, <strong>Zhigu Qian</strong>, and Yangfan Zhou
@@ -352,7 +382,8 @@ papers:
   year: '2025'
   venue: EMNLP 2025
   title: 'COAS2W: A Chinese Older-Adults Spoken-to-Written Transformation Corpus with Context Awareness'
-  summary: 将老年人的口语与相应的书面表达配对，用于研究如何结合上下文把口语整理为书面语。
+  summary: 我们将 10,004 条老年人口语与书面表达逐条配对，并标注上下文和表达中的难点，用于研究如何补全口语中省略的信息。
+  summary_en: We paired 10,004 spoken utterances by older adults with written versions and annotated them in context to study how to recover information left implicit in speech.
   authors:
     en: Chun Kang, <strong>Zhigu Qian</strong>, Zhen Fu, Jiaojiao Fu, and Yangfan Zhou
     zh: Chun Kang, <strong>Zhigu Qian</strong>, Zhen Fu, Jiaojiao Fu, and Yangfan Zhou
@@ -372,12 +403,17 @@ papers:
       en: Data and code
       zh: 数据与代码
     url: https://github.com/Springrx/COAS2W
+  - label:
+      en: Presentation
+      zh: 会议视频
+    url: https://aclanthology.org/2025.emnlp-main.903.mp4
   area: inclusive
 - id: douyin
   year: '2025'
   venue: CSCW 2025
   title: 'Seeking a Sense of Meaning and Companionship in Life: Informal Learning on Douyin Among Chinese Older Adults'
-  summary: 老年人为什么会持续在抖音上学东西？这项研究关注学习过程中的陪伴感与生活意义。
+  summary: 通过观察和访谈 17 位老年人，我们发现，一起学习的伙伴和每天有所期待的生活，是他们坚持在抖音上学习的重要动力。
+  summary_en: Observations and interviews with 17 older adults showed how companionship and a renewed sense of purpose kept people learning on Douyin.
   authors:
     en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
     zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
@@ -398,7 +434,8 @@ papers:
   year: '2025'
   venue: IMWUT 2025
   title: Exploring Cultural and Intergenerational Dynamics in Voice Assistant Design for Chinese Older Adults
-  summary: 从家庭代际关系和文化习惯出发，探讨中国老年人对语音助手的期待及其对设计的启示。
+  summary: 子女的帮助既能让父母学会使用语音助手，也可能减少他们独自尝试的机会。对 12 位老年人和 6 位成年子女的访谈揭示了家庭支持与自主使用之间的张力。
+  summary_en: Interviews with 12 older adults and 6 of their adult children showed how family support could help parents use voice assistants, while stepping in too quickly could leave them fewer chances to learn independently.
   authors:
     en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
     zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
@@ -419,7 +456,8 @@ papers:
   year: '2024'
   venue: CSCW 2024
   title: 'Gaining Technological Autonomy and Social-emotional Support: A Case Study of How and Why Chinese Older Adults Engage with a Semi-acquaintance Online Community'
-  summary: 老年人如何在介于熟人与陌生人之间的线上社区中，学会自主使用技术，获得情感支持？
+  summary: 在拼小圈，老年人向不太熟悉的同伴请教，也把自己的办法教给别人。日常的互帮互学让他们逐渐能够独立操作，并在交流中获得认同和情感支持。
+  summary_en: On Pinxiaoquan, older adults exchanged practical tips with people they knew only casually. These exchanges helped them use technology independently and gave them a sense of connection and self-worth.
   authors:
     en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
     zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
@@ -443,7 +481,8 @@ papers:
   year: '2024'
   venue: ACM CHI 2024
   title: 'Overcoming Barriers, Achieving Goals: A Case Study of an Older User’s Technology Autonomy'
-  summary: 一位老年人如何克服技术使用中的障碍，一步步学会独立完成自己想做的事？
+  summary: 为了找回喜欢的唱段，一位老年人把点赞、草稿和收藏变成了自己的分类系统，不用输入关键词就能找到想看的视频。
+  summary_en: One older woman turned likes, drafts and favorites into a personal filing system so she could find videos again without typing a search term.
   authors:
     en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
     zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
@@ -459,6 +498,10 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1145/3613905.3637150
+  - label:
+      en: Presentation
+      zh: 会议视频
+    url: https://www.youtube.com/watch?v=Yy_mBoRzqGg
   area: ageing
 grants:
 - period: 2026–2028
@@ -543,6 +586,13 @@ career:
   text:
     en: <strong>PhD in Computer Science · Fudan University</strong><p class="meta">School of Computer Science · Advisor <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a></p>
     zh: <strong>复旦大学 · 计算机科学博士</strong><p class="meta">计算机科学技术学院 · 导师 <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a></p>
+  thesis:
+    title:
+      en: Dissertation · Research on Aging-Friendly Voice Interaction Technologies for Mobile Applications
+      zh: 博士论文《移动应用的语音交互适老化技术研究》
+    description:
+      en: I studied how voice assistants can interpret older adults’ everyday speech, ask follow-up questions for missing details and show users what the assistant is doing on their phones at each step.
+      zh: 我研究语音助手如何理解老年人的日常表达、通过追问补齐遗漏的信息，并在代为操作手机时，让用户看清每一步做了什么。
 - date:
     en: 2013–2017
     zh: 2013–2017
@@ -591,8 +641,14 @@ talks:
     en: Sep 2025
     zh: 2025 年 9 月
   text:
-    en: <strong>Designing Age-Friendly Voice Interfaces</strong><p class="meta">Intelligent Design Forum · World Design Cities Conference, Shanghai</p>
-    zh: <strong>智能语音交互的适老化设计</strong><p class="meta">世界设计之都大会（WDCC）智能设计论坛 · 上海</p>
+    en: <strong>Designing Age-Friendly Voice Interfaces</strong><p class="meta">Intelligent Design Forum · World Design Cities Conference, Shanghai · <a href="https://www.sii.edu.cn/2025/0929/c54a494/page.htm">Forum coverage</a></p>
+    zh: <strong>智能语音交互的适老化设计</strong><p class="meta">世界设计之都大会（WDCC）智能设计论坛 · 上海 · <a href="https://www.sii.edu.cn/2025/0929/c54a494/page.htm">论坛报道</a></p>
+- date:
+    en: Apr 2025
+    zh: 2025 年 4 月
+  text:
+    en: '<strong>AI-Powered Aging-Friendly Voice Interaction Research: Challenges, Practices, and Futures</strong><p class="meta">Shanghai University of Finance and Economics · <a href="https://econcs.sufe.edu.cn/aa/a9/c12812a240297/page.htm">Abstract</a></p>'
+    zh: <strong>AI 驱动的适老化语音交互研究：挑战、实践与展望</strong><p class="meta">上海财经大学 · 计算经济交叉科学教育部重点实验室 · <a href="https://econcs.sufe.edu.cn/aa/a9/c12812a240297/page.htm">报告摘要</a></p>
 service:
 - date:
     en: Reviewing
@@ -616,8 +672,8 @@ service:
     en: 2021–2024
     zh: 2021–2024
   text:
-    en: <strong>Teaching assistant · Fudan University</strong><p class="meta">Software Engineering (undergraduate) and Human–Computer Interaction (graduate seminar). I taught modules on user research, accessible design, and design for older adults.</p>
-    zh: <strong>复旦大学 · 助教</strong><p class="meta">参与本科课程《软件工程》和研究生研讨课《人机交互》的教学，讲授用户研究、无障碍设计与适老化交互等内容。</p>
+    en: <strong>Teaching assistant · Fudan University</strong><p class="meta">In the undergraduate Software Engineering course (spring terms, 2022–2024), I taught user research, accessibility and design for older adults. In the graduate Human–Computer Interaction seminar (fall 2021), I taught user-centered interaction design and implementation.</p>
+    zh: <strong>复旦大学 · 助教</strong><p class="meta">2022 至 2024 年的春季学期，我在本科必修课《软件工程》中讲授用户研究、无障碍设计与适老化交互。2021 年秋季，我在研究生研讨课《人机交互》中讲授以用户为中心的交互设计与实现。</p>
 email: qianzhigu@foxmail.com
 areas:
 - id: area-ageing
