@@ -559,6 +559,9 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
 .equal { margin:4px 0 0 }
 .meta sup { font-size: .85em; color:var(--deep); line-height:0 }
 @media(max-width:480px){ .paper-index {gap:7px 14px} .publication-label{ font-size:18px } }
+
+/* Include the publication status when arriving directly from a research diagram. */
+.manuscripts li:first-child { scroll-margin-top: 61px }
   </style>
 </head>
 <body>
@@ -1213,10 +1216,16 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       current = sections[sections.length - 1];
     }
-    const selectedArea = anchor();
-    if (views.includes(selectedArea) && areaInView === selectedArea.id) {
-      const box = survey.getBoundingClientRect();
-      if (box.top <= Math.max(line,window.innerHeight * .66) && box.bottom > line) current = survey;
+    // Keep the requested destination while a sticky header takes focus or the layout reflows.
+    const selected = anchor();
+    const inPanel = views.includes(selected) && areaInView === selected.id;
+    const focus = inPanel ? survey : selected;
+    const focusBox = focus && !focus.hidden && focus.getBoundingClientRect();
+    const keepDestination = focusBox && focusBox.top >= top - 16 &&
+      focusBox.top <= Math.max(line,window.innerHeight * .82) && focusBox.bottom > top + 16;
+    if (keepDestination) {
+      const owner = sections.find(section => section === focus || section.contains(focus));
+      if (owner) current = owner;
     }
     if (active !== current) {
       active = current;
@@ -1226,7 +1235,6 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
       });
     }
     let target = current;
-    const selected = anchor();
     for (const entry of entries) {
       if (!current.contains(entry) || entry.hidden || entry.matches('details:not([open])')) continue;
       const rect = entry.getBoundingClientRect();
@@ -1236,6 +1244,9 @@ dialog .plate-reading { display:block; margin:11px 0 0; font-size:15px; color:va
     }
     if (current === survey && target === current && areaInView !== 'area-overview') {
       target = document.getElementById(areaInView) || current;
+    }
+    if (keepDestination && (selected === current || inPanel || entries.includes(selected) || selected === preprintHeading)) {
+      target = selected;
     }
     const query = current.id === '-publications' ? publicationQuery() : '';
     toggle.setAttribute('href', alternate + query + (target.id === 'about-me' ? '' : '#' + target.id));
