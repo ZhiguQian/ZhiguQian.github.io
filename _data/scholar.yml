@@ -1,0 +1,594 @@
+# Text and publication records shared by / and /zh/. Keep each pair of translations together.
+en:
+  name: Zhigu Qian
+  role: Postdoctoral Researcher
+  institution: College of Design and Innovation, Tongji University
+  profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=en
+  profile_label: Tongji profile
+  focus: Human–Computer Interaction
+  intro: I study how older adults can stay in control when they use AI. When a voice assistant mishears a request or an AI illustration leaves out a detail of a childhood home, how can people notice and correct the mistake?
+  bio: Drawing on sociology and computer science, I study how older adults learn online, keep in touch with family and tell their stories. I design and evaluate voice interfaces and storytelling tools with them. At <a href="https://idvxlab.com/">iDVX Lab</a>, I work with <a href="https://nancao.org/">Prof. Nan Cao</a> on AI assistants for public services.
+  contact: Contact and academic profiles
+  skip: Skip to content
+  menu: Menu
+  nav: Sections
+  earlier: Earlier news
+  field: Fieldwork and open data
+  past: Earlier projects, 2019–2021
+  past_descr: I studied how social commerce platforms draw on personal networks and how privacy concerns and family relationships shape what people of different generations share on WeChat Moments.
+  collaborations: Collaborative projects
+  awards: Selected honors
+  accepted: Accepted
+  filter: Filter by year
+  all_years: All years
+  top: Back to top
+  foot: Shanghai, China · Updated December 2026
+  about-me: About
+  -news: Recent news
+  experience: Selected projects
+  -publications: Publications
+  funding: Grants & fellowships
+  education: Appointments & education
+  talks: Selected talks
+  services: Service & teaching
+zh:
+  name: 钱芝谷
+  role: 博士后
+  institution: 同济大学设计创意学院
+  profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=cn
+  profile_label: 同济个人主页
+  focus: 人机交互研究
+  intro: 我研究适老化人机交互。语音助手误解了请求，AI 画错了记忆中的老屋，怎样设计才能让老年人及时发现偏差，自己动手纠正？
+  bio: 我先后学习社会学和计算机科学，关心老年人如何在数字生活中掌握主动权。我从在线学习、代际沟通和口述往事等日常场景出发，设计语音交互与叙事工具，邀请老年人试用和评估。目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，研究公共服务智能助手的适老化设计。
+  contact: 联系方式与学术主页
+  skip: 跳到正文
+  menu: 目录
+  nav: 栏目导航
+  earlier: 往期动态
+  field: 田野研究与开放数据
+  past: 早期研究，2019–2021 年
+  past_descr: 我曾研究社交电商如何借助熟人关系开展交易，以及隐私顾虑和家庭关系如何影响不同代际在微信朋友圈的分享。
+  collaborations: 参与课题
+  awards: 主要荣誉
+  accepted: 已录用
+  filter: 按年份筛选论文
+  all_years: 全部年份
+  top: 回到顶部
+  foot: 中国上海 · 2026 年 12 月更新
+  about-me: 个人简介
+  -news: 近期动态
+  experience: 代表项目
+  -publications: 学术论文
+  funding: 科研项目与资助
+  education: 工作与教育经历
+  talks: 学术报告
+  services: 学术服务与教学
+navigation:
+- id: about-me
+  label:
+    en: About
+    zh: 简介
+  alias: []
+- id: -news
+  label:
+    en: News
+    zh: 动态
+  alias: []
+- id: experience
+  label:
+    en: Research
+    zh: 研究
+  alias:
+  - -experience
+- id: -publications
+  label:
+    en: Publications
+    zh: 论文
+  alias: []
+- id: funding
+  label:
+    en: Funding
+    zh: 基金
+  alias: []
+- id: education
+  label:
+    en: Background
+    zh: 经历
+  alias:
+  - -educations
+  - -education
+- id: talks
+  label:
+    en: Talks
+    zh: 报告
+  alias: []
+- id: services
+  label:
+    en: Service
+    zh: 服务
+  alias:
+  - -services
+profiles:
+- label: Google Scholar
+  url: https://scholar.google.com/citations?user=BhYM_xgAAAAJ
+- label: ORCID
+  url: https://orcid.org/0000-0002-7833-9691
+- label: ACM DL
+  url: https://dl.acm.org/profile/99661201728
+- label: DBLP
+  url: https://dblp.org/pid/374/8809.html
+latest:
+- date:
+    en: Dec 2026
+    zh: 2026 年 12 月
+  text:
+    en: Three papers accepted at <strong>ACM CHI 2027</strong>. <a href="#storyripple">StoryRipple</a> helps writers revise mysteries, <a href="#beside">BeSide</a> connects families across distance, and <a href="#memoryweaver">MemoryWeaver</a> helps older adults illustrate their memories.
+    zh: 三篇论文获 <strong>ACM CHI 2027</strong> 录用，分别关注推理小说修订（<a href="#storyripple">StoryRipple</a>）、异地家庭的代际沟通（<a href="#beside">BeSide</a>）与老年人口述记忆的图文创作（<a href="#memoryweaver">MemoryWeaver</a>）。
+- date:
+    en: Dec 2026
+    zh: 2026 年 12 月
+  text:
+    en: I received a <a href="#funding">China Postdoctoral Science Foundation General Grant</a> to study how older adults expect AI assistants to work when accessing public services.
+    zh: 获<a href="#funding">中国博士后科学基金第 80 批面上资助</a>，研究如何依据老年人的心智模型设计公共服务智能助手。
+- date:
+    en: Jul 2026
+    zh: 2026 年 7 月
+  text:
+    en: My essay on how older adults in China use conversational AI at home appeared in <a href="#doubao"><em>Exploration and Free Views</em></a>.
+    zh: 《探索与争鸣》第 7 期刊发了我的文章<a href="#doubao">《豆包进家：中国老年人社会生活的人机转向》</a>。
+- date:
+    en: '2026'
+    zh: 2026 年
+  text:
+    en: I was selected for the <a href="#funding">national postdoctoral fellowship program</a> in Design (Tier C).
+    zh: 入选<a href="#funding">国家资助博士后研究人员计划</a>（C 档，设计学）。
+archive:
+- date:
+    en: Mar 2026
+    zh: 2026 年 3 月
+  text:
+    en: I gave a <a href="#talks">keynote at Fudan University</a> on human–AI collaboration in technologies for older adults.
+    zh: 在<a href="#talks">复旦大学人工智能与社会结构圆桌会议</a>上作主旨发言，探讨适老化智能技术中的人机协作关系。
+- date:
+    en: Feb 2026
+    zh: 2026 年 2 月
+  text:
+    en: Our study of <a href="#intention">how voice assistants interpret older adults’ requests</a> appeared in <em>Behaviour &amp; Information Technology</em>.
+    zh: 关于<a href="#intention">语音助手理解老年人意图</a>的研究发表于 <em>Behaviour &amp; Information Technology</em>。
+- date:
+    en: Sep 2025
+    zh: 2025 年 9 月
+  text:
+    en: <a href="#coas2w">COAS2W</a> was accepted at the EMNLP main conference.
+    zh: 中文老年人口语与书面语平行语料库 <a href="#coas2w">COAS2W</a> 获 EMNLP 主会录用。
+- date:
+    en: Jun–Jul 2025
+    zh: 2025 年 6–7 月
+  text:
+    en: I completed my PhD at Fudan University and joined Tongji University as a postdoctoral researcher.
+    zh: 在复旦大学获得计算机科学博士学位，随后进入同济大学设计创意学院从事博士后研究。
+- date:
+    en: Dec 2024
+    zh: 2024 年 12 月
+  text:
+    en: Our studies of voice assistants and learning on Douyin were accepted at IMWUT and CSCW.
+    zh: 适老化语音助手和老年人抖音非正式学习的研究分别获 IMWUT 和 CSCW 录用。
+- date:
+    en: Nov 2024
+    zh: 2024 年 11 月
+  text:
+    en: Our study of an online community for older adults received <a href="#autonomy">ACM CSCW DEI Recognition</a>.
+    zh: 关于老年人参与半熟人线上社区的研究获 <a href="#autonomy">ACM CSCW DEI Recognition</a>。
+- date:
+    en: May–Sep 2024
+    zh: 2024 年 5–9 月
+  text:
+    en: VoiceConnect won a silver award in Shanghai. VoiceJoy won second prize at Fudan University’s AI Innovation and Entrepreneurship Competition.
+    zh: VoiceConnect 获中国国际大学生创新大赛上海赛区银奖，VoiceJoy 获复旦大学人工智能创新创业大赛二等奖。
+- date:
+    en: Dec 2023–Mar 2024
+    zh: 2023.12–2024.03
+  text:
+    en: Our first studies of technological autonomy were accepted at CHI and CSCW.
+    zh: 关于老年人技术自主性的两项研究先后获 CHI 和 CSCW 录用。
+projects:
+- key: voice
+  name: VoiceConnect
+  topic:
+    en: Voice interaction
+    zh: 语音交互
+  period: 2024–2026
+  description:
+    en: How do you ask a phone to do something when you don’t know what the feature is called? I led the development of a voice interface that lets older adults describe a goal in their own words and carry it out across multiple screens.
+    zh: 说不出功能的名字，能不能把事情办好？我主导研发了这套语音交互系统。老年人只需用自己的话说清想做什么，就能在语音助手的协助下完成跨页面的操作。
+  links:
+  - ref: voice
+    label:
+      en: Interface design
+      zh: 语音助手设计
+  - ref: intention
+    label:
+      en: Understanding requests
+      zh: 意图理解
+- key: memoryweaver
+  name: MemoryWeaver
+  topic:
+    en: Personal storytelling
+    zh: 口述记忆与数字叙事
+  period: '2026'
+  description:
+    en: A picture can look convincing and still get a family memory wrong. MemoryWeaver lets older storytellers compare an illustration with their own words, correct individual details and decide how the story unfolds.
+    zh: 一幅画看起来再逼真，也可能画错了讲述者记忆中的细节。老年人可以对照口述内容，逐处修改 AI 生成的图文，自己决定留下哪些细节、按什么顺序讲。
+  links:
+  - ref: memoryweaver
+    label:
+      en: CHI 2027 paper
+      zh: CHI 2027 论文
+- key: beside
+  name: BeSide
+  topic:
+    en: Family communication
+    zh: 代际沟通
+  period: '2026'
+  description:
+    en: Parents and adult children who live apart may struggle to find time for a call. BeSide weaves everyday moments they choose to share into phone wallpapers, so each can catch up in their own time.
+    zh: 异地生活的父母和子女，往往很难凑出一段都方便通话的时间。BeSide 把家人主动分享的日常片段融入手机壁纸，让彼此在各自方便的时候了解对方的近况。
+  links:
+  - ref: beside
+    label:
+      en: CHI 2027 paper
+      zh: CHI 2027 论文
+- key: storyripple
+  name: StoryRipple
+  topic:
+    en: Human–AI collaboration
+    zh: 人机协作与写作
+  period: '2026'
+  description:
+    en: If a mystery writer changes the culprit, which clues still make sense? StoryRipple helps writers trace how one edit affects the rest of a story and preview different ways to resolve inconsistencies.
+    zh: 推理小说换了凶手，哪些线索还成立，谁的不在场证明需要重写？StoryRipple 帮助作者追踪一处改动对其他情节的影响，并预览不同修改方案的后果。
+  links:
+  - ref: storyripple
+    label:
+      en: CHI 2027 paper
+      zh: CHI 2027 论文
+fieldwork:
+- date:
+    en: 2024–2025
+    zh: 2024–2025
+  text:
+    en: My studies of <a href="#autonomy">online communities</a> and <a href="#douyin">informal learning on Douyin</a> explore how older adults gain confidence with technology and find companionship as they learn.
+    zh: 我研究老年人在<a href="#autonomy">半熟人线上社区</a>中如何逐步学会自主使用技术，也关注他们<a href="#douyin">在抖音上学习</a>时获得的陪伴感和生活意义。
+- date:
+    en: '2025'
+    zh: '2025'
+  text:
+    en: I helped design and annotate <a href="#coas2w">COAS2W</a>, a corpus pairing 10,004 samples of older adults’ spoken Chinese with their written equivalents. <a href="https://github.com/Springrx/COAS2W">Data and code</a>
+    zh: 我参与了 <a href="#coas2w">COAS2W</a> 的语料库设计、标注规范制定与数据标注。语料库收录了 10,004 条老年人口语及对应的书面表达。<a href="https://github.com/Springrx/COAS2W">数据与代码</a>
+papers:
+- id: storyripple
+  year: '2027'
+  venue: ACM CHI 2027
+  title: What Else Changes If I Change This? StoryRipple for Consequence-Aware Revision of Mystery Fiction
+  summary: 作者修改推理小说的一处情节后，如何判断哪些线索、动机和人物行为也要随之调整？
+  accepted: true
+  authors:
+    en: <strong>Zhigu Qian</strong> · First author · CCF A
+    zh: <strong>钱芝谷</strong> · 第一作者 · CCF A
+- id: beside
+  year: '2027'
+  venue: ACM CHI 2027
+  title: 'BeSide: Supporting Remote Asynchronous Intergenerational Communication through Generative Ambient Representations'
+  summary: 怎样让不在同一座城市、作息也不同的两代人，在不打扰彼此的情况下分享日常？
+  accepted: true
+  authors:
+    en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
+    zh: <strong>钱芝谷</strong> · 共同通讯作者 · CCF A
+- id: memoryweaver
+  year: '2027'
+  venue: ACM CHI 2027
+  title: 'MemoryWeaver: Progressive Externalization of Older Adults’ Oral Recollections into Revisable Visual Memory Stories'
+  summary: 老年人如何把口述往事整理成图文故事，并在创作过程中逐步核对、修正画面中的细节？
+  accepted: true
+  authors:
+    en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
+    zh: <strong>钱芝谷</strong> · 共同通讯作者 · CCF A
+- id: doubao
+  year: '2026'
+  venue: 探索与争鸣 2026
+  title: 豆包进家：中国老年人社会生活的人机转向
+  summary: 从“豆包”进入家庭这一现象出发，讨论对话式人工智能如何改变中国老年人的日常交往。
+  note:
+    en: No. 7 · CSSCI
+    zh: 第 7 期 · CSSCI
+  authors:
+    en: <strong>Zhigu Qian</strong> · Roundtable essay in Chinese · <em>Exploration and Free Views</em>
+    zh: <strong>钱芝谷</strong> · 独作 · 圆桌笔谈
+  translation: 'Doubao Comes Home: How Human–AI Interaction Is Reshaping the Social Lives of Older Adults in China'
+  resources:
+  - label:
+      en: Journal roundtable
+      zh: 期刊原文
+    url: https://www.tsyzm.cn/CN/Y2026/V1/I7/4
+- id: intention
+  year: '2026'
+  venue: BIT 2026
+  title: Enhancing Intention Understanding in Voice Assistants for Older Adults Using Large Language Models
+  summary: 当老年人没有直接说出操作指令时，大语言模型能否帮助语音助手理解他们想做的事？
+  authors:
+    en: Jiaojiao Fu, Chun Kang, <strong>Zhigu Qian</strong>, and Yangfan Zhou
+    zh: Jiaojiao Fu, Chun Kang, <strong>Zhigu Qian</strong>, and Yangfan Zhou
+  note:
+    en: SSCI · JCR Q2
+    zh: SSCI · JCR Q2
+  details: <em>Behaviour &amp; Information Technology</em> 45(13), 3285–3306
+  resources:
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.1080/0144929X.2026.2615038
+- id: coas2w
+  year: '2025'
+  venue: EMNLP 2025
+  title: 'COAS2W: A Chinese Older-Adults Spoken-to-Written Transformation Corpus with Context Awareness'
+  summary: 将老年人的口语与相应的书面表达配对，用于研究如何结合上下文把口语整理为书面语。
+  authors:
+    en: Chun Kang, <strong>Zhigu Qian</strong>, Zhen Fu, Jiaojiao Fu, and Yangfan Zhou
+    zh: Chun Kang, <strong>Zhigu Qian</strong>, Zhen Fu, Jiaojiao Fu, and Yangfan Zhou
+  note:
+    en: Main · CCF B
+    zh: 主会 · CCF B
+  resources:
+  - label:
+      en: PDF
+      zh: PDF
+    url: https://aclanthology.org/2025.emnlp-main.903.pdf
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.18653/v1/2025.emnlp-main.903
+  - label:
+      en: Data and code
+      zh: 数据与代码
+    url: https://github.com/Springrx/COAS2W
+- id: douyin
+  year: '2025'
+  venue: CSCW 2025
+  title: 'Seeking a Sense of Meaning and Companionship in Life: Informal Learning on Douyin Among Chinese Older Adults'
+  summary: 老年人为什么会持续在抖音上学东西？这项研究关注学习过程中的陪伴感与生活意义。
+  authors:
+    en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+    zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+  note:
+    en: CCF A
+    zh: CCF A
+  resources:
+  - label:
+      en: PDF
+      zh: PDF
+    url: /newfiles/cscw25_fainlly_完成-2.pdf
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.1145/3711062
+- id: voice
+  year: '2025'
+  venue: IMWUT 2025
+  title: Exploring Cultural and Intergenerational Dynamics in Voice Assistant Design for Chinese Older Adults
+  summary: 从家庭代际关系和文化习惯出发，探讨中国老年人对语音助手的期待及其对设计的启示。
+  authors:
+    en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+    zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+  note:
+    en: UbiComp · CCF A
+    zh: UbiComp · CCF A
+  resources:
+  - label:
+      en: PDF
+      zh: PDF
+    url: /newfiles/imwut_117-5.pdf
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.1145/3712275
+- id: autonomy
+  year: '2024'
+  venue: CSCW 2024
+  title: 'Gaining Technological Autonomy and Social-emotional Support: A Case Study of How and Why Chinese Older Adults Engage with a Semi-acquaintance Online Community'
+  summary: 老年人如何在介于熟人与陌生人之间的线上社区中，学会自主使用技术，获得情感支持？
+  authors:
+    en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+    zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+  note:
+    en: CCF A
+    zh: CCF A
+  recognition:
+    en: ACM CSCW Diversity, Equity, and Inclusion Recognition
+    zh: ACM CSCW 多元、公平与包容认可（DEI Recognition）
+  resources:
+  - label:
+      en: PDF
+      zh: PDF
+    url: /newfiles/CSCW2024_Seniors11.pdf
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.1145/3686980
+- id: case-study
+  year: '2024'
+  venue: ACM CHI 2024
+  title: 'Overcoming Barriers, Achieving Goals: A Case Study of an Older User’s Technology Autonomy'
+  summary: 一位老年人如何克服技术使用中的障碍，一步步学会独立完成自己想做的事？
+  authors:
+    en: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+    zh: <strong>Zhigu Qian</strong>, Jiaojiao Fu, and Yangfan Zhou
+  note:
+    en: Case study · CCF A
+    zh: 案例研究 · CCF A
+  resources:
+  - label:
+      en: PDF
+      zh: PDF
+    url: /newfiles/CHI_case_study-1.pdf
+  - label:
+      en: DOI
+      zh: DOI
+    url: https://doi.org/10.1145/3613905.3637150
+grants:
+- period: 2026–2028
+  amount:
+    en: RMB 50,000
+    zh: 5 万元
+  program:
+    en: China Postdoctoral Science Foundation General Grant
+    zh: 中国博士后科学基金第 80 批面上资助
+  topic:
+    en: Using Older Adults’ Mental Models to Design AI Assistants for Public Services
+    zh: 基于心智模型的公共服务智能助手适老化交互设计研究
+  note:
+    en: Principal Investigator · 80th round · Grant
+    zh: 项目负责人 · 资助编号
+  number: 2026M802696
+  url: https://www.chinapostdoctor.org.cn/prod-api/profile/info/fujian/20261211/89a864a4-e7a1-46c4-ae7e-2ef94b5d4781.pdf#page=60
+- period: '2026'
+  amount:
+    en: RMB 240,000
+    zh: 24 万元
+  program:
+    en: Postdoctoral Fellowship Program of CPSF
+    zh: 国家资助博士后研究人员计划
+  topic:
+    en: Designing AI Agents to Help Older Adults Complete Tasks on Smartphones
+    zh: 面向老年用户的移动智能任务代理交互设计研究
+  note:
+    en: Tier C · Design
+    zh: C 档 · 设计学
+- period: 2025–2027
+  amount:
+    en: RMB 300,000
+    zh: 30 万元
+  program:
+    en: Shanghai Super Postdoctoral Fellowship
+    zh: 上海市“超级博士后”激励计划
+  topic:
+    en: Voice Interaction Technologies for Older Adults Using Mobile Apps
+    zh: 面向移动应用操作的适老化语音交互关键技术研究
+collabs:
+- date:
+    en: 2026–2028
+    zh: 2026–2028
+  text:
+    en: <strong>Building a Distinctive Body of Knowledge for Design Studies in China</strong><p class="meta">Ministry of Education · Major Research Program in Philosophy and Social Sciences with Chinese Characteristics</p><p>Within the subproject on cognitive mechanisms and models of human–AI co-creation, I lead research on tools for collaborative design.</p>
+    zh: <strong>中国设计学自主知识体系构建研究</strong><p class="meta">教育部中国特色哲学社会科学研究重大专项</p><p>在子课题三“人机共创的认知机理与模型构建研究”中，负责人机协同共创设计系统研究。</p>
+- date:
+    en: 2025–2026
+    zh: 2025–2026
+  text:
+    en: <strong>User Experience Design for Smart Healthcare Systems</strong><p class="meta">International research collaboration · Core team member</p>
+    zh: <strong>面向用户的智慧医疗系统 UX 设计</strong><p class="meta">国际合作项目 · 核心成员</p>
+- date:
+    en: 2023–2026
+    zh: 2023–2026
+  text:
+    en: <strong>Content Filtering and Recommendation for Vulnerable Groups</strong><p class="meta">National Key R&amp;D Program of China · Core team member</p>
+    zh: <strong>面向易感群体的信息内容筛选与推荐</strong><p class="meta">国家重点研发计划 · 核心成员</p>
+- date:
+    en: 2018–2021
+    zh: 2018–2021
+  text:
+    en: <strong>Mobile App Usability in Context</strong><p class="meta">National Natural Science Foundation of China · Young Scientists Fund · Core team member</p>
+    zh: <strong>用户情境下移动计算软件易用性优化技术研究</strong><p class="meta">国家自然科学基金青年项目 · 核心成员</p>
+- date:
+    en: 2017–2020
+    zh: 2017–2020
+  text:
+    en: <strong>Ensuring a Consistent User Experience in Mobile Computing</strong><p class="meta">National Natural Science Foundation of China · General Program · Core team member</p>
+    zh: <strong>移动计算用户体验可信保障机制研究</strong><p class="meta">国家自然科学基金面上项目 · 核心成员</p>
+career:
+- date:
+    en: 2025–present
+    zh: 2025 至今
+  text:
+    en: <strong>Postdoctoral Researcher · Tongji University</strong><p class="meta">College of Design and Innovation · Mentor <a href="https://nancao.org/">Prof. Nan Cao</a></p>
+    zh: <strong>同济大学 · 博士后</strong><p class="meta">设计创意学院 · 合作导师 <a href="https://nancao.org/">曹楠教授</a></p>
+- date:
+    en: 2017–2025
+    zh: 2017–2025
+  text:
+    en: <strong>PhD in Computer Science · Fudan University</strong><p class="meta">School of Computer Science · Advisor <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">Prof. Yangfan Zhou</a></p>
+    zh: <strong>复旦大学 · 计算机科学博士</strong><p class="meta">计算机科学技术学院 · 导师 <a href="https://faculty.fudan.edu.cn/zhouyangfan/zh_CN/jsxx/387521/jsxx.htm">周扬帆教授</a></p>
+- date:
+    en: 2013–2017
+    zh: 2013–2017
+  text:
+    en: <strong>BA in Sociology with Honors · East China Normal University</strong><p class="meta">School of Social Development · Ranked first in a class of 83</p>
+    zh: <strong>华东师范大学 · 社会学学士（荣誉）</strong><p class="meta">社会发展学院 · 专业排名 1/83</p>
+honors:
+- date:
+    en: '2024'
+    zh: '2024'
+  text:
+    en: <a href="#autonomy">ACM CSCW DEI Recognition</a> for research on digital autonomy and social and emotional support among older adults in China.
+    zh: 关于老年人数字自主性与社会情感支持的研究获 <a href="#autonomy">ACM CSCW DEI Recognition</a>。
+- date:
+    en: '2024'
+    zh: '2024'
+  text:
+    en: Silver Award for VoiceConnect, China International College Students’ Innovation Competition, Shanghai Division.
+    zh: 中国国际大学生创新大赛上海赛区银奖，VoiceConnect 语音交互系统。
+- date:
+    en: '2020'
+    zh: '2020'
+  text:
+    en: First-Class Scholarship for the PhD Qualifying Examination, Fudan University.
+    zh: 复旦大学博士生资格考试一等奖学金。
+- date:
+    en: '2016'
+    zh: '2016'
+  text:
+    en: National Scholarship, East China Normal University.
+    zh: 华东师范大学国家奖学金。
+talks:
+- date:
+    en: Mar 2026
+    zh: 2026 年 3 月
+  text:
+    en: <strong>Human–AI Collaboration in Everyday Technologies for Older Adults</strong><p class="meta">Keynote · <a href="https://www.cssn.cn/shx/shx_gcz/202603/t20260325_5978023.shtml">Roundtable on AI and Social Structure</a>, Fudan University</p>
+    zh: <strong>数智时代适老化智能技术中的人机协作关系</strong><p class="meta">主旨发言 · 复旦大学<a href="https://www.cssn.cn/shx/shx_gcz/202603/t20260325_5978023.shtml">人工智能与社会结构圆桌会议</a></p>
+- date:
+    en: Oct 2025
+    zh: 2025 年 10 月
+  text:
+    en: '<strong>Designing Voice Interfaces for Older Adults: From User Insights to Implementation</strong><p class="meta">Greater Bay Area ACM SIGCHI Chapter · Hong Kong University of Science and Technology (Guangzhou)</p>'
+    zh: <strong>适老化智能语音交互设计：从用户洞察到技术实现</strong><p class="meta">大湾区 ACM SIGCHI 分会 · 香港科技大学（广州）</p>
+- date:
+    en: Sep 2025
+    zh: 2025 年 9 月
+  text:
+    en: <strong>Designing Age-Friendly Voice Interfaces</strong><p class="meta">Intelligent Design Forum · World Design Cities Conference, Shanghai</p>
+    zh: <strong>智能语音交互的适老化设计</strong><p class="meta">世界设计之都大会（WDCC）智能设计论坛 · 上海</p>
+service:
+- date:
+    en: Reviewing
+    zh: 学术审稿
+  text:
+    en: ACM CHI, UIST, CSCW, NeurIPS, ACM IMWUT, <em>International Journal of Human–Computer Interaction</em>, and <em>International Journal of Human–Computer Studies</em>.
+    zh: 会议包括 ACM CHI、UIST、CSCW 和 NeurIPS。期刊包括 ACM IMWUT、<em>International Journal of Human–Computer Interaction</em> 和 <em>International Journal of Human–Computer Studies</em>。
+- date:
+    en: Membership
+    zh: 学会会员
+  text:
+    en: China Computer Federation (CCF)
+    zh: 中国计算机学会（CCF）会员
+- date:
+    en: 2025–present
+    zh: 2025 至今
+  text:
+    en: <strong>Graduate research mentor · Tongji University</strong><p class="meta">I mentor design students working on age-friendly interaction, digital storytelling, and human–AI collaboration.</p>
+    zh: <strong>同济大学 · 研究生科研指导</strong><p class="meta">指导设计学研究生围绕适老化交互、数字叙事与人机协作开展选题、原型设计、用户实验和论文写作。</p>
+- date:
+    en: 2021–2024
+    zh: 2021–2024
+  text:
+    en: <strong>Teaching assistant · Fudan University</strong><p class="meta">Software Engineering (undergraduate) and Human–Computer Interaction (graduate seminar). I taught modules on user research, accessible design, and design for older adults.</p>
+    zh: <strong>复旦大学 · 助教</strong><p class="meta">参与本科课程《软件工程》和研究生研讨课《人机交互》的教学，讲授用户研究、无障碍设计与适老化交互等内容。</p>
