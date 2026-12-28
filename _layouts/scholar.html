@@ -41,7 +41,11 @@
   <title>{{ title_text | escape }}</title>
   <meta name="description" content="{{ description_text | escape }}">
   {% if page.chapter == 'services' %}
-  <script>location.replace("{{ root }}talks/" + location.search + "#services");</script>
+  <script>
+    // Both routes render this page. Keep legacy bookmarks on the service section
+    // without a second request to a potentially cached copy of the former talks page.
+    history.replaceState(null, '', "{{ root }}talks/" + location.search + "#services");
+  </script>
   <noscript><meta http-equiv="refresh" content="0;url={{ root }}talks/#services"></noscript>
   {% endif %}
   <meta name="author" content="Zhigu Qian">
@@ -1408,7 +1412,11 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   };
   function fromLegacy() {
     const id = location.hash.slice(1);
-    if(id==='-services'){location.replace(root+'talks/'+location.search+'#services');return true}
+    if(id==='-services'){
+      const dest=root+'talks/'+location.search+'#services';
+      if(get('services')){history.replaceState(null,'',dest);return false}
+      location.replace(dest);return true;
+    }
     const target = Object.keys(pages).find(path=>pages[path].includes(id));
     if (target && location.pathname !== root+target) {
       location.replace(root+target+location.search+location.hash);
