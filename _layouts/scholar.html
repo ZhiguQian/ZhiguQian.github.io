@@ -60,7 +60,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://zhiguqian.github.io{{ root }}{{ route }}">
   <meta property="og:image" content="https://zhiguqian.github.io/images/profile.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230c4949' rx='9'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cellipse cx='22' cy='22' rx='14' ry='16'/%3E%3Cellipse cx='22' cy='22' rx='8' ry='16'/%3E%3Cpath d='M22 26l16 15'/%3E%3C/g%3E%3Ccircle cx='38' cy='41' r='3' fill='%23f59766'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23FCFEFF%22%2F%3E%20%20%3Cpath%20fill%3D%22%23103D56%22%20d%3D%22M50%2046L41%2042Q45%2036%2045%2028C45%2016%2040%209%2031%209Q23%209%2019%2016L12%2028L17.5%2025Q14%2033%2018%2041L14%2048H21Q26%2055%2031%2055Q36%2055%2039%2051L45%2055Q38%2059%2030%2059C14%2059%204%2048%204%2033C4%2017%2016%205%2031%205C46%205%2056%2015%2056%2029Q56%2039%2050%2046Z%22%2F%3E%20%20%3Cpath%20fill%3D%22%23008477%22%20d%3D%22M16.5%2023Q18.5%2016.5%2024%2016.5H40L24%2042H33C45%2042%2050%2057%2061%2045C56%2062%2044%2047%2032%2047H16L31.5%2021.5H23Q19%2021.5%2016.5%2023Z%22%2F%3E%3C%2Fsvg%3E">
   <style>
 :root {
   --paper: #faf9f5;
@@ -587,7 +587,21 @@ html {scrollbar-gutter:stable}
 body { min-height:100svh; display:flex; flex-direction:column; background:linear-gradient(180deg,#f4faff 0,#fff 285px) no-repeat }
 main { flex:1 0 auto }
 .masthead { background:rgba(255,255,255,.98); border-color:#e1eaf0 }
-.signature svg {color:#147d86}
+.signature {gap:11px;color:#103d56}
+.signature svg {display:block;flex:none}
+.signature span {font-size:21px;font-weight:600;letter-spacing:-.025em}
+.signature:lang(zh) span {font-size:22px;letter-spacing:.075em}
+.signature:hover {color:#007a70}
+@media(max-width:740px){
+  .signature {gap:8px}
+  .signature svg {width:36px;height:36px}
+  .signature span,.signature:lang(zh) span {font-size:19px}
+}
+@media(max-width:370px){
+  .signature {gap:6px}
+  .signature svg{width:31px;height:31px}
+  .signature span,.signature:lang(zh) span{font-size:17px}
+}
 nav a[aria-current]::after {background:var(--mint); height:3px}
 .languages a {color:var(--deep)}
 h1, h2, h3 {font-kerning:normal}
@@ -814,14 +828,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
 <body>
   <a class="skip" href="#profile">{{ ui.skip }}</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="mark" viewBox="0 0 46 46">
-      <g fill="none" stroke="currentColor" stroke-width="1.95">
-        <ellipse cx="21" cy="21" rx="17.5" ry="18"/>
-        <ellipse cx="21" cy="21" rx="11.5" ry="18"/>
-        <ellipse cx="21" cy="21" rx="5" ry="18"/>
-        <path d="m21 25 18 16" stroke-width="2.6"/>
-      </g>
-      <circle fill="#c24b2d" cx="39" cy="41" r="3.4"/>
+    <symbol id="mark" viewBox="66 92 1120 1120">
+      <path fill="#103D56" d="M890 926C854 902 815 882 777 867C825 787 846 705 846 607C846 391 769 205 595 205C482 205 400 268 352 357C302 359 276 391 251 448L210 547C242 523 273 506 306 498C293 543 286 592 286 645C286 718 298 781 320 834L252 952L372 950C431 1028 491 1062 574 1062C628 1062 673 1034 712 981L796 1029C730 1071 643 1098 553 1098C300 1098 108 903 108 660C108 396 321 167 600 167C849 167 1040 353 1040 600C1040 726 989 842 890 926Z"/>
+      <path fill="#008477" d="M253 495C294 390 310 382 389 382H776C657 538 550 697 450 871H648C809 871 864 985 984 985C1057 985 1101 944 1150 880C1111 996 1030 1062 936 1062C811 1062 730 925 536 925L294 928C395 751 519 585 636 428H495C385 428 310 441 253 495Z"/>
     </symbol>
     <symbol id="download" viewBox="0 0 20 20">
       <path d="M10 2v11m-4.5-4.5L10 13l4.5-4.5M3 13v4h14v-4"/>
@@ -833,7 +842,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   <header class="masthead">
     <div class="wrap bar">
       <a href="{{ root }}" class="signature" aria-label="{{ ui.name }} · {{ ui.top }}">
-        <svg width="38" height="38" aria-hidden="true"><use href="#mark"/></svg>
+        <svg width="43" height="43" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
         <span>{{ ui.name }}</span>
       </a>
       <nav id="sections" aria-label="{{ ui.nav }}">
