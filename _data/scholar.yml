@@ -1,4 +1,4 @@
-# Research profile for / and /zh/. Area references point to the stable IDs in papers, projects or sections.
+# Bilingual profile, research themes, publications and funding. Keep IDs stable for inbound links.
 en:
   name: Zhigu Qian
   role: Postdoctoral Researcher
@@ -6,8 +6,8 @@ en:
   profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=en
   profile_label: Tongji profile
   focus: Human–Computer Interaction & AI in Design
-  intro: I study how AI can support social participation and creative expression. My work brings together inclusive design, human–AI collaboration and digital storytelling.
-  bio: Drawing on my training in sociology and computer science, I study how older adults learn online, use public services and stay connected with family. I also design tools that help people <a href="#memoryweaver">turn spoken memories into illustrated stories</a> and help novelists <a href="#storyripple">see how one revision affects the rest of a story</a>.
+  intro: I study how people can use AI to learn, communicate and create while staying in control of the process. My research spans inclusive design, human–AI collaboration and digital storytelling.
+  bio: I studied sociology at East China Normal University and earned my PhD in computer science at Fudan University. I study how older adults <a href="#douyin">learn from short videos</a> and stay connected with family. I also build tools that help storytellers <a href="#memoryweaver">correct details in illustrated memories</a> and novelists <a href="#storyripple">trace the consequences of an edit</a>.
   contact: Contact and academic profiles
   skip: Skip to content
   menu: Menu
@@ -19,7 +19,7 @@ en:
   collaborations: Collaborative projects
   awards: Selected honors
   accepted: Accepted
-  filter: Filter by year
+  filter: Filter papers by year and topic
   all_years: All years
   top: Back to top
   foot: Shanghai, China · Updated December 2026
@@ -31,7 +31,14 @@ en:
   education: Appointments & education
   talks: Selected talks
   services: Service & teaching
-  current: I work with <a href="https://nancao.org/">Prof. Nan Cao</a> at Tongji’s <a href="https://idvxlab.com/">iDVX Lab</a>. My current research explores design reasoning and <a href="#area-agents">multi-agent simulation of user experience</a>. I ask why the same design leads people to form different expectations and act in different ways.
+  current: At Tongji’s <a href="https://idvxlab.com/">iDVX Lab</a>, I work with <a href="https://nancao.org/">Prof. Nan Cao</a> on design reasoning and <a href="#area-agents">multi-agent simulation of user experience</a>. We ask why the same design leads people to form different expectations and make different choices.
+  selected: Selected work
+  explore: Explore my research
+  topics: Research topic
+  all_topics: All topics
+  published: Published and accepted
+  preprints: Preprints
+  ssrn: Read preprint
 zh:
   name: 钱芝谷
   role: 博士后
@@ -39,8 +46,8 @@ zh:
   profile: https://tjdi.tongji.edu.cn/NewsDetail.do?ID=5874&lang=cn
   profile_label: 同济个人主页
   focus: 人机交互与智能设计
-  intro: 我研究包容性设计、人机协作与数字叙事，关注人工智能如何支持人们参与社会生活、讲述个人经历和表达创意。
-  bio: 我有社会学和计算机科学的双重背景，研究老年人如何在线学习、使用公共服务、与家人保持联系。我也开发人机协作工具，让讲述者能把<a href="#memoryweaver">口述往事整理成图文故事</a>，让作家能追踪<a href="#storyripple">一处修改对小说情节的影响</a>。
+  intro: 我的研究横跨包容性设计、人机协作与数字叙事。我关注不同人群怎样借助 AI 学习、交流和创作，以及在这个过程中如何掌握主动权。
+  bio: 我在华东师范大学学习社会学，后于复旦大学获得计算机科学博士学位。我研究老年人如何<a href="#douyin">通过短视频学习</a>、与家人保持联系，也开发创作工具，让讲述者能<a href="#memoryweaver">还原记忆中的细节</a>，让作家能<a href="#storyripple">追踪情节改动的影响</a>。
   contact: 联系方式与学术主页
   skip: 跳到正文
   menu: 目录
@@ -52,7 +59,7 @@ zh:
   collaborations: 参与课题
   awards: 主要荣誉
   accepted: 已录用
-  filter: 按年份筛选论文
+  filter: 按年份和主题筛选论文
   all_years: 全部年份
   top: 回到顶部
   foot: 中国上海 · 2026 年 12 月更新
@@ -64,7 +71,14 @@ zh:
   education: 工作与教育经历
   talks: 学术报告
   services: 学术服务与教学
-  current: 目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，研究设计推理与<a href="#area-agents">多智能体用户体验仿真</a>。我希望理解不同用户面对同一设计时，为什么会有不同的预期、判断和行动。
+  current: 目前，我在同济大学<a href="https://idvxlab.com/">智能设计创新实验室</a>与<a href="https://nancao.org/">曹楠教授</a>合作，研究设计推理与<a href="#area-agents">多智能体用户体验仿真</a>。我们关注同一个设计为什么会让不同用户形成不同的预期、作出不同的选择。
+  selected: 代表成果
+  explore: 查看研究全景图
+  topics: 研究主题
+  all_topics: 全部主题
+  published: 已发表与已录用
+  preprints: 预印本
+  ssrn: 阅读预印本
 navigation:
 - id: about-me
   label:
@@ -277,6 +291,7 @@ papers:
   authors:
     en: <strong>Zhigu Qian</strong> · First author · CCF A
     zh: <strong>钱芝谷</strong> · 第一作者 · CCF A
+  area: stories
 - id: beside
   year: '2027'
   venue: ACM CHI 2027
@@ -286,6 +301,7 @@ papers:
   authors:
     en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
     zh: <strong>钱芝谷</strong> · 共同通讯作者 · CCF A
+  area: stories
 - id: memoryweaver
   year: '2027'
   venue: ACM CHI 2027
@@ -295,6 +311,7 @@ papers:
   authors:
     en: <strong>Zhigu Qian</strong> · Co-corresponding author · CCF A
     zh: <strong>钱芝谷</strong> · 共同通讯作者 · CCF A
+  area: stories
 - id: doubao
   year: '2026'
   venue: 探索与争鸣 2026
@@ -312,6 +329,7 @@ papers:
       en: Journal roundtable
       zh: 期刊原文
     url: https://www.tsyzm.cn/CN/Y2026/V1/I7/4
+  area: ageing
 - id: intention
   year: '2026'
   venue: BIT 2026
@@ -329,6 +347,7 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1080/0144929X.2026.2615038
+  area: inclusive
 - id: coas2w
   year: '2025'
   venue: EMNLP 2025
@@ -353,6 +372,7 @@ papers:
       en: Data and code
       zh: 数据与代码
     url: https://github.com/Springrx/COAS2W
+  area: inclusive
 - id: douyin
   year: '2025'
   venue: CSCW 2025
@@ -373,6 +393,7 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1145/3711062
+  area: ageing
 - id: voice
   year: '2025'
   venue: IMWUT 2025
@@ -393,6 +414,7 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1145/3712275
+  area: inclusive
 - id: autonomy
   year: '2024'
   venue: CSCW 2024
@@ -416,6 +438,7 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1145/3686980
+  area: ageing
 - id: case-study
   year: '2024'
   venue: ACM CHI 2024
@@ -436,6 +459,7 @@ papers:
       en: DOI
       zh: DOI
     url: https://doi.org/10.1145/3613905.3637150
+  area: ageing
 grants:
 - period: 2026–2028
   amount:
@@ -683,6 +707,9 @@ areas:
       - Home
       - Talking to AI
       - Changing social ties
+  browse:
+    zh: 查看相关论文
+    en: Browse related papers
 - id: area-inclusive
   title:
     zh: 包容性智能交互
@@ -750,6 +777,9 @@ areas:
     source:
       zh: 在研
       en: Ongoing
+  browse:
+    zh: 查看相关论文
+    en: Browse related papers
 - id: area-stories
   title:
     zh: 人机协作与数字叙事
@@ -758,11 +788,11 @@ areas:
     zh: 数字叙事
     en: Storytelling
   question:
-    zh: 当 AI 参与讲述和改写，哪些决定需要留给讲述者？
-    en: When AI helps tell or revise a story, which decisions should stay with the storyteller?
+    zh: 从开口讲述到动笔修改，创作工具怎样把选择权留给讲故事的人？
+    en: How can creative tools give storytellers control, from the first idea to the final edit?
   blurb:
-    zh: 一幅画是否符合记忆，一段生活片段是否适合分享，一个情节改动是否合理，都需要当事人判断。我设计能让人看到、比较并修改 AI 建议的创作工具。
-    en: Is an illustration true to a memory? What should family members share? Does a plot still hold together after an edit? I design tools that let people inspect and revise what AI contributes to a story.
+    zh: 有人借皮影角色讲自己的经历，有人一眼就看出 AI 画错了记忆中的老家。我研究人们如何借助不同媒介开始讲述，也设计工具，帮助他们核对细节、选择分享的内容、推敲改写的影响。
+    en: A puppet can make it easier to tell a personal story. An AI illustration may get a childhood home wrong. I study what helps people start telling stories and build tools that let them check details, choose what to share and trace the effects of revisions.
   cols:
     zh:
     - 创作素材
@@ -821,6 +851,25 @@ areas:
       - A change to a mystery
       - Tracing consequences
       - Which edits to keep
+  - ref: shadow-puppetry
+    topic:
+      zh: 皮影与故事讲述
+      en: Shadow puppetry
+    source:
+      zh: 预印本
+      en: Preprint
+    path:
+      zh:
+      - 熟悉的民间故事
+      - 借皮影角色表达
+      - 讲亲历还是想象
+      en:
+      - Familiar tales
+      - Puppet characters
+      - Memory or fiction
+  browse:
+    zh: 查看相关论文
+    en: Browse related papers
 - id: area-agents
   title:
     zh: 多智能体用户体验仿真
@@ -890,3 +939,52 @@ approaches:
   en: Interaction prototyping
 - zh: 用户实验与仿真评估
   en: User studies and simulation
+features:
+- picture: autonomy
+  ref: autonomy
+  head:
+    zh: CSCW 2024 · DEI Recognition
+    en: CSCW 2024 · DEI Recognition
+  description:
+    zh: 老年人的数字自主性与社会支持
+    en: Digital autonomy and social support in later life
+- picture: voice
+  ref: project-voice
+  head:
+    zh: 中国国际大学生创新大赛 · 上海赛区银奖
+    en: Silver Award · Shanghai Division
+  description:
+    zh: VoiceConnect 适老化语音交互系统
+    en: VoiceConnect for older adults
+- picture: storyripple
+  ref: storyripple
+  head:
+    zh: CHI 2027 · 第一作者 · 已录用
+    en: CHI 2027 · First author · Accepted
+  description:
+    zh: StoryRipple 推理小说修订工具
+    en: StoryRipple for revising mystery fiction
+preprints:
+- id: shadow-puppetry
+  area: stories
+  year: '2026'
+  title: 'Cultural Affordances in Digital Storytelling: How Shadow Puppetry Shapes Older Adults'' Narrative Practices'
+  source: SSRN · 2026
+  status:
+    zh: 在投
+    en: Submitted
+  authors: Qixuan Xu<sup>*</sup>, <strong>Zhigu Qian<sup>*</sup></strong>, Jiaying Lei, Xintong Li, Wenqi Wang, Weiwei Zhang, Nan Cao, and Guanhong Liu
+  contribution:
+    zh: 共同第一作者，署名第二
+    en: Co-first author, listed second
+  summary:
+    zh: 在四场工作坊中，20 位老年人用 StoryWeaver 操演皮影。熟悉的故事让他们容易开口，皮影角色也让他们能借他人之口讲自己的经历，或编出新故事。
+    en: In four workshops, 20 older adults used StoryWeaver to tell stories with shadow puppets. Familiar tales gave them a starting point. Speaking through a character helped them share personal experiences or invent new stories.
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6253739
+  doi: 10.2139/ssrn.6253739
+  caption:
+    zh: 借皮影讲述往事
+    en: Storytelling through puppets
+  alt:
+    zh: 一只手操纵着精细镂刻的皮影人物，一条蓝线勾勒出动作的轨迹。
+    en: A hand guides an intricately cut shadow puppet. A blue line traces its movement.
