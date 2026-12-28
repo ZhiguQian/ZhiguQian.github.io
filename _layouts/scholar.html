@@ -15,24 +15,46 @@
   {% assign current = 'about-me' -%}
   {% assign route = '' -%}
 {% endif -%}
+{% if current == 'services' -%}
+  {% assign current = 'talks' -%}
+  {% assign route = 'talks/' -%}
+{% endif -%}
+{% if current == 'talks' -%}
+  {% if locale == 'zh' -%}
+    {% assign activity_label = '报告与服务' -%}
+    {% assign title_text = '报告与服务 · 钱芝谷' -%}
+    {% assign description_text = '钱芝谷的学术报告、会议与期刊审稿、学会会员资格及教学经历。' -%}
+  {% else -%}
+    {% assign activity_label = 'Talks & Service' -%}
+    {% assign title_text = 'Talks & Service · Zhigu Qian' -%}
+    {% assign description_text = 'Invited talks, peer review, professional membership, mentoring and teaching.' -%}
+  {% endif -%}
+{% else -%}
+  {% assign title_text = page.title -%}
+  {% assign description_text = page.description -%}
+{% endif -%}
 <!doctype html>
 <html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }}</title>
-  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ title_text | escape }}</title>
+  <meta name="description" content="{{ description_text | escape }}">
+  {% if page.chapter == 'services' %}
+  <script>location.replace("{{ root }}talks/" + location.search + "#services");</script>
+  <noscript><meta http-equiv="refresh" content="0;url={{ root }}talks/#services"></noscript>
+  {% endif %}
   <meta name="author" content="Zhigu Qian">
   <meta name="google" content="notranslate">
   <meta name="theme-color" content="#f4faff">
-  <link rel="canonical" href="https://zhiguqian.github.io{{ page.url }}">
+  <link rel="canonical" href="https://zhiguqian.github.io{{ root }}{{ route }}">
   <link rel="alternate" hreflang="en" href="https://zhiguqian.github.io/{{ route }}">
   <link rel="alternate" hreflang="zh-CN" href="https://zhiguqian.github.io/zh/{{ route }}">
   <link rel="alternate" hreflang="x-default" href="https://zhiguqian.github.io/{{ route }}">
-  <meta property="og:title" content="{{ page.title | escape }}">
-  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:title" content="{{ title_text | escape }}">
+  <meta property="og:description" content="{{ description_text | escape }}">
   <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://zhiguqian.github.io{{ page.url }}">
+  <meta property="og:url" content="https://zhiguqian.github.io{{ root }}{{ route }}">
   <meta property="og:image" content="https://zhiguqian.github.io/images/profile.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230c4949' rx='9'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cellipse cx='22' cy='22' rx='14' ry='16'/%3E%3Cellipse cx='22' cy='22' rx='8' ry='16'/%3E%3Cpath d='M22 26l16 15'/%3E%3C/g%3E%3Ccircle cx='38' cy='41' r='3' fill='%23f59766'/%3E%3C/svg%3E">
   <style>
@@ -324,6 +346,32 @@ footer a { white-space: nowrap }
   h2,h3 { break-after: avoid }
 }
 
+.atlas-title { display:flex; gap:18px; justify-content:space-between; align-items:baseline; margin:26px 28px 20px }
+.atlas-title > span { font-size:13px; color:var(--muted); white-space:nowrap }
+
+.mountains { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:0 }
+.ridge { display:flex; flex-direction:column; min-width:0; color:var(--hue) }
+.ridge + .ridge { border-left:1px dashed #d7deda }
+.peak { display:block; position:relative; text-align:center; color:var(--hue); text-decoration:none; padding:35px 4px 13px; isolation:isolate }
+.peak svg { width:100%; height:100%; position:absolute; inset:0; color:var(--hue); z-index:-1 }
+.peak strong { display:block; color:var(--hue); font:italic 22px/1.05 var(--serif) }
+.peak b { display:block; margin-top:8px; font-size:17px; font-family:var(--serif); font-weight:620; line-height:1.3; text-wrap:balance; letter-spacing:-.02em }
+.peak:lang(zh) b { letter-spacing:.012em; font-size:18px }
+.peak b span { font:15px/1 var(--sans) }
+.peak:hover b { text-decoration:underline; text-underline-offset:5px }
+.ridge ul { padding:4px 18px 20px; flex:1 }
+.ridge li+li { border-top:1px dotted #d7deda }
+.ridge li a { display:flex; justify-content:space-between; color:var(--text); gap:6px; align-items:baseline; font-size:14px; line-height:1.45; padding:10px 0; text-decoration:none }
+.ridge li a:lang(en) { font-size:13.5px }
+.ridge li small { font-variant-numeric:tabular-nums; color:var(--hue); font-size:11.5px; font-weight:550; white-space:nowrap }
+.ridge li a:hover span { color:var(--hue); text-decoration:underline }
+.ground { display:grid; grid-template-columns:auto repeat(4,minmax(0,1fr)); align-items:center; gap:10px; padding:17px 20px; color:var(--deep); background:#e6efeb; border-top:1px solid #ccdad3; font-size:13.5px; text-align:center; line-height:1.45 }
+.ground span { border-left:1px solid #b1c7bf; padding-inline:8px }
+.ground strong { padding-right:8px }
+.atlas-title{margin-bottom:10px}
+.atlas-bridge{margin:0 28px 19px;color:var(--text);font-size:15px;line-height:1.68;text-wrap:pretty}
+.ridge li a span{min-width:0}
+.peak:focus-visible,.ridge li a:focus-visible{outline:2px solid var(--hue);outline-offset:-2px}
 .area-ageing { --hue:#096c60; --shade:#edf7f3 }
 .area-inclusive { --hue:#2b568a; --shade:#eef3fa }
 .area-stories { --hue:#a0482b; --shade:#fcf2eb }
@@ -382,6 +430,7 @@ footer a { white-space: nowrap }
  .ridge:nth-child(n+3) { border-top:1px dashed #d7deda; padding-top:8px }
  .ridge ul { padding-inline:18px }
  .atlas-title { flex-wrap:wrap; gap:7px; margin-inline:20px }
+ .atlas-bridge{margin-inline:20px}
  .research-nav { gap:6px }
  .ground { grid-template-columns:1fr 1fr; gap:10px; text-align:left }
  .ground strong { grid-column:1/-1 }
@@ -399,7 +448,8 @@ footer a { white-space: nowrap }
  .peak strong { font-size:18px }
  .peak b,.peak:lang(zh) b { font-size:18px }
  .ground { padding-inline:14px; font-size:12.5px }
- .atlas-title { margin:20px 16px 14px }
+ .atlas-title { margin:20px 16px 9px }
+ .atlas-bridge{margin:0 16px 14px;font-size:14.5px}
  .atlas-title > span { white-space:normal }
  .framework-head,.pathway,.study-flow { padding-inline:15px }
  .track-labels,.track { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 17px }
@@ -655,37 +705,6 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 .atlas {border:1px solid #d6e2ea;border-radius:12px;background:#fff;overflow:hidden}
 .atlas h3 {font-size:clamp(23px,2.15vw,29px);line-height:1.32;letter-spacing:-.019em}
 .atlas h3:lang(zh){font-size:clamp(20px,1.8vw,25px);letter-spacing:.025em}
-.atlas .logic {margin:0;padding:24px 3.3% 18px}
-.logic figcaption {text-align:center}
-.logic figcaption p {margin:9px auto 19px;max-width:88ch;text-wrap:balance;line-height:1.62;font-size:15px;color:#405a72}
-.logic figcaption p:lang(zh){max-width:50em;font-size:15.5px;line-height:1.72}
-.weave {display:grid;grid-template-columns:26.5% 7% 33% 7% 26.5%;align-items:center;position:relative}
-.station {display:flex;flex-direction:column;justify-content:center;gap:7px;text-decoration:none;padding:18px clamp(10px,1.4vw,23px);border:1px solid var(--edge);border-radius:12px;background:var(--shade);position:relative;min-width:0;line-height:1.48;color:var(--ink);height:100%}
-.station:hover,.station:focus-visible {border-color:var(--hue);color:var(--ink);box-shadow:0 3px 15px #11345414}
-.station svg {color:var(--hue);flex:none}
-.station>small {font-size:13px;font-weight:580;letter-spacing:.01em;color:var(--hue)}
-.station>b {font:620 20px/1.28 var(--serif);letter-spacing:-.018em;text-wrap:balance}
-.station>b:lang(zh){font:630 18px/1.45 var(--sans);letter-spacing:.01em}
-.station em {font:500 14px/1.2 var(--sans);color:var(--hue);vertical-align:2px}
-.station span {font-size:14.5px;line-height:1.54;text-wrap:pretty}
-.station span:lang(zh){line-height:1.67}
-.station i {font:500 13px/1.5 var(--sans);color:var(--hue);margin-top:2px}
-.field,.simulate {text-align:center;align-items:center}
-.field svg,.simulate svg {margin:9px auto 8px}
-.field {--shade:#e4f7ef;--hue:#086c5d;--edge:#a5ddc9}
-.speech {--shade:#eaf3ff;--hue:#235da4;--edge:#b6d5f7}
-.story {--shade:#fff1e3;--hue:#a0471a;--edge:#f6c89b}
-.simulate {--shade:#f0f0ff;--hue:#524a96;--edge:#c9c5ef}
-.branches {display:grid;grid-template-rows:repeat(2,1fr);gap:14px}
-.branches .station {gap:4px;padding:14px 18px}
-.branches .station svg {position:absolute;right:15px;top:10px;width:40px;max-width:15%}
-.branches b {padding-right:26px}
-.fork,.merge {width:100%;height:100%;fill:none;stroke:#577998;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.fork circle {fill:#577998;stroke:none}
-.verification {position:relative;display:grid;text-align:center;place-items:center;margin:0 13.25%;min-height:44px;color:#49677f;font-size:13.5px;line-height:1.45}
-.verification span {z-index:1;background:white;max-width:87%;padding:0 16px;margin-top:19px}
-.verification:before{content:"";position:absolute;inset:0 0 12px;border:1.5px dashed #7591a8;border-top:none;border-radius:0 0 10px 10px}
-.verification:after {content:"";position:absolute;left:-4px;top:0;border-inline:5px solid transparent;border-bottom:8px solid #7591a8}
 .example {display:grid;align-items:center;grid-template-columns:auto 1fr;gap:20px;padding:17px 3.3% 19px;background:#f6f9fc;border-top:1px solid var(--hair)}
 .example-keys {display:flex;flex-direction:column;align-items:start;gap:4px;padding-right:19px;border-right:1px solid var(--hair)}
 .example-keys b {font-size:13px;color:var(--muted);margin-bottom:1px;white-space:nowrap}
@@ -698,44 +717,10 @@ footer .byline .mail {display:inline-flex; gap:6px; align-items:center}
 #research-projects {margin-top:16px}
 .framework-head h3{margin-bottom:12px}
 .research-view:not(#area-overview) {border:0}
-@media(max-width:1000px) {
-  .atlas .logic{padding:20px 2.4% 16px}
-  .station{padding:14px 10px}
-  .branches .station{padding:12px}
-  .branches .station svg{right:11px;width:33px}
-  .station b,.station b:lang(zh){font-size:16px}
-  .station i,.station small{font-size:12px}
-  .station span{font-size:13.5px}
-  .station em{display:none}
-  .verification span {max-width:93%;font-size:12.5px}
-}
 @media(max-width:760px){
-  .atlas .logic {padding:20px 14px 15px}
   .research-nav{gap:3px 14px;margin:0 0 15px}
   .research-nav a {font-size:13px;padding:4px 0}
   #experience .heading {margin-bottom:10px}
-  .logic figcaption {text-align:left}
-  .logic figcaption p,.logic figcaption p:lang(zh){font-size:14px;margin:8px 0 16px;text-wrap:pretty}
-  .weave{display:flex;flex-direction:column;align-items:stretch}
-  .branches{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:9px;position:relative;padding-block:24px}
-  .branches:after,.branches:before {position:absolute;left:0;right:0;top:0;line-height:24px;text-align:center;content:"↓";color:#476987;font-size:17px}
-  .branches:after {bottom:0;top:auto}
-  .fork,.merge{display:none}
-  .station,.field,.simulate {text-align:left;align-items:start;gap:4px;padding:12px}
-  .field svg,.simulate svg {position:absolute;right:10px;top:4px;margin:0;width:26%;height:54px}
-  .field b,.simulate b,.field small,.simulate small{max-width:74%}
-  .branches b{padding:0}
-  .branches .station{padding:11px 10px;justify-content:start}
-  .branches .station svg{display:none}
-  .station b,.station b:lang(zh){font-size:16px;line-height:1.48}
-  .station b:lang(zh){font-size:14.5px}
-  .station span{font-size:13.5px}
-  .station i{font-size:12px;color:var(--hue);overflow-wrap:anywhere;display:block}
-  .station i:lang(zh){font-size:11.5px}
-  .verification{margin:8px 0 0}
-  .verification:before,.verification:after{display:none}
-  .verification span{margin:0;max-width:100%;padding:4px 6px;color:#3c617c}
-  .verification span:before{content:"↺";font-size:18px;color:var(--mint);vertical-align:-1px;padding-right:5px}
   .example {display:block;padding:14px}
   .example-keys {flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 13px;border:0;padding:0;margin-bottom:8px}
   .example-keys b{flex-basis:100%;line-height:1.6}
@@ -768,7 +753,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   #-publications .filters button,#-publications .filters button:lang(zh) {padding:6px 5px;min-height:40px;font-size:13.5px;text-align:left;justify-content:flex-start}
   #-publications .filters button[data-topic=""] {padding-left:19px}
 }
-#-publications .papers li {grid-template-columns:29.5% minmax(0,1fr);gap:clamp(22px,2.55vw,34px);align-items:start}
+#-publications .papers li {grid-template-columns:37.5% minmax(0,1fr);gap:clamp(21px,2.55vw,34px);align-items:center}
 #-publications .papers li:target {scroll-margin-top: calc(var(--mast) + 13px)}
 #-publications .papers .art {margin-top:0}
 #viewer{width:min(96vw,1390px);max-width:none;max-height:94vh;max-height:94svh;overflow:auto;overscroll-behavior:contain;border-radius:12px;background:#fff;padding:0 20px 20px}
@@ -791,33 +776,35 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   #viewer .magnify{font-size:13px;padding:5px 8px}
   #viewer .source-kind {font-size:13px}
 }
-.art .plate,.feature .plate {aspect-ratio:648/390;background:#f7f5ef;border:0}
-.art .plate img,.feature .plate img{display:block;width:100%;height:100%;object-fit:cover}
+.art .plate,.feature .plate {background:#fff;border:0;box-shadow:0 0 0 1px #dce6ec;border-radius:5px}
+.feature .plate {aspect-ratio:1600/736;display:grid;place-items:center}
+.feature .plate img.award-art{object-fit:cover}
+#-publications .citation{min-width:0}
+@media(min-width:741px) and (max-width:900px){#-publications .papers li{grid-template-columns:35% minmax(0,1fr)}}
+
+.art .plate img,.feature .plate img{display:block;width:100%;height:100%;object-fit:fill}
 .art figcaption {margin:7px 0 0;justify-content:space-between;gap:3px 10px;align-items:baseline;flex-wrap:wrap;letter-spacing:0}
 .art .figure-no {font:600 13px/1.4 var(--sans);letter-spacing:0;padding:0;border:0;color:var(--sea);display:inline-flex;align-items:center;gap:5px}
 .art.ready .figure-no::after {content:"";flex:none;width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' stroke='%2315668c' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14L20 20M6 9H12M9 6V12'/%3E%3C/svg%3E")}
 .art.ready:focus-visible .plate,.art.ready:hover .plate{outline:2px solid #9dcac6;outline-offset:2px}
-#viewer .show-figure,#viewer .show-cover {border:1px solid transparent;font:600 14px/1.3 var(--sans);color:var(--deep);background:#fff;width:auto;height:auto;min-height:36px;border-radius:5px;padding:6px 10px}
-#viewer button[aria-pressed="true"]:not(.magnify){background:#e5f4f1;border-color:#afd5cc;color:#155e53}
-#viewer .show-figure:hover,#viewer .show-cover:hover{border-color:#afd5cc}
 #viewer:not(.large) img {width:min(100%,var(--fitted));margin-inline:auto;max-height:none}
-#viewer:not(.large).cover-mode {width:min(94vw,850px)}
-#viewer.cover-mode:not(.large) img {width:min(100%,var(--fitted),810px)}
 #viewer .plate img {object-fit:fill}
 @media(max-width:550px) {
-  #viewer .show-cover,#viewer .show-figure{padding:5px;font-size:13px}
   #viewer .magnify{font-size:13px;min-width:50px}
   #viewer .close{min-width:26px;width:28px}
 }
 @media(max-width:370px){
   #viewer .dialog-header {flex-wrap:wrap}
-  #viewer .show-cover,#viewer .show-figure{font-size:12px;padding:3px 4px}
 }
 #collaborations{border-top:1px solid var(--rule);margin-top:31px;padding:22px 0 0}
 #collaborations .sub{margin:0 0 17px;font-size:22px}
 #collaborations .sub:lang(zh){font-size:20px}
-#collaborations li+li{padding-top:12px;margin-top:12px}
-#collaborations strong{font-weight:550}
+#collaborations li+li{padding-top:17px;margin-top:17px}
+#talks .sub{font-size:22px;line-height:1.35;margin:0 0 18px;color:var(--deep)}
+#talks .sub:lang(zh){font-size:20px}
+#talks #services{border-top:1px solid var(--rule);margin-top:31px;padding-top:24px}
+#talks .rows strong,#collaborations strong{font-weight:600}
+#talks h1:lang(en){font-size:clamp(28px,2.45vw,35px);text-wrap:balance}
   </style>
 </head>
 <body>
@@ -852,8 +839,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         <a href="{{ root }}news/" {% if current == '-news' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}动态{% else %}News{% endif %}</a>
         <a href="{{ root }}funding/" {% if current == 'funding' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}基金{% else %}Funding{% endif %}</a>
         <a href="{{ root }}background/" {% if current == 'education' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}经历{% else %}Background{% endif %}</a>
-        <a href="{{ root }}talks/" {% if current == 'talks' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}报告{% else %}Talks{% endif %}</a>
-        <a href="{{ root }}service/" {% if current == 'services' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}服务{% else %}Service{% endif %}</a>
+        <a href="{{ root }}talks/" {% if current == 'talks' %}aria-current="page"{% endif %}>{% if locale == 'zh' %}报告与服务{% else %}Talks &amp; Service{% endif %}</a>
       </nav>
       <div class="languages" translate="no">
         {% if locale == 'zh' %}
@@ -937,7 +923,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
       <section class="chapter" id="{{ key }}" tabindex="-1" aria-labelledby="heading{{ key }}">
         <div class="heading">
           <span class="index" aria-hidden="true">{% case key %}{% when 'experience' %}01{% when '-publications' %}02{% when '-news' %}03{% else %}0{{ forloop.index }}{% endcase %}</span>
-          <h1 id="heading{{ key }}">{{ ui[key] }}</h1>
+          <h1 id="heading{{ key }}">{% if key == 'talks' %}{{ activity_label | escape }}{% else %}{{ ui[key] }}{% endif %}</h1>
         </div>
         <div class="body">
           {% case key %}
@@ -950,7 +936,13 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
       <div class="spot-list">
         {% for work in db.features %}
         <a class="feature" href="{{ root }}{% if work.ref == 'project-voice' %}research/{% else %}publications/{% endif %}#{{ work.ref }}">
-          <div class="plate"><img src="/images/research.svg?v=colour1#{{ work.picture }}" width="648" height="390" alt="" decoding="async"></div>
+          <div class="plate">
+            {% case work.ref %}
+            {% when 'autonomy' %}<img src="/images/fieldwork.svg#{% if locale == 'zh' %}zh-{% endif %}autonomy" width="1600" height="736" alt="" decoding="async">
+            {% when 'storyripple' %}<img src="/images/storyripple.svg" width="2248" height="1054" alt="" decoding="async">
+            {% when 'project-voice' %}<img class="award-art" src="/images/research.svg?v=colour1#voice" width="795" height="478" alt="" decoding="async">
+            {% endcase %}
+          </div>
           <div>
             <span>{{ work.head[locale] }}</span>
             <strong>{{ work.description[locale] }} <i aria-hidden="true">↘</i></strong>
@@ -975,71 +967,45 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
             </div>
             <div class="atlas">
               <div class="research-view" id="area-overview">
-                <figure class="logic" aria-labelledby="logic-heading">
-                  <figcaption>
-                    <h3 id="logic-heading">{% if locale == 'zh' %}同一个设计，为什么会带来不同的使用体验？{% else %}Why do people experience the same design differently?{% endif %}</h3>
-                    <p>{% if locale == 'zh' %}老年人怎样学习、向谁求助，启发我思考该给智能体设定哪些不同的经验和习惯。语音操作和故事修订则提供了具体任务，让我能比较不同提示和反馈如何改变用户的判断。{% else %}My studies of how older adults learn and seek help suggest which differences to model in simulated users. Voice interaction and story revision give them concrete tasks. I’m exploring how changing a prompt or a preview might alter their decisions.{% endif %}</p>
-                  </figcaption>
-                  <div class="weave">
-                    <a class="field station" href="#area-ageing">
-                      <small>{% if locale == 'zh' %}从日常生活中理解差异{% else %}Observe everyday use{% endif %}</small>
-                      <svg width="140" height="66" viewBox="0 0 140 66" aria-hidden="true">
-                        <g stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
-                          <path d="M25 35L74 26 115 40 65 54Z" stroke-dasharray="3,3"/>
-                          <circle cx="70" cy="32" r="29" fill="#fff" opacity=".85"/>
-                          <rect x="56" y="9" width="28" height="46" rx="5" fill="#b6e4da"/><path d="M66 24L76 31L66 38Z" fill="currentColor"/><path d="M66 50H74"/>
-                          <circle cx="23" cy="23" r="8" fill="#fbc693"/><path d="M9 46Q11 30 23 31Q35 31 37 46Z" fill="#65c9b8"/>
-                          <circle cx="115" cy="27" r="8" fill="#fbc693"/><path d="M101 50Q103 34 115 35Q127 35 129 50Z" fill="#89b8ee"/>
-                          <path d="M28 4H46V16H41L36 20V16H28Z" fill="white"/><path d="M32 10H42"/>
+                <div class="atlas-title">
+                  <h3>{% if locale == 'zh' %}从理解真实生活，到设计与评估智能交互{% else %}From everyday experience to the design of AI systems{% endif %}</h3>
+                  <span>{% if locale == 'zh' %}选择方向查看研究框架{% else %}Select an area to explore its framework{% endif %}</span>
+                </div>
+                <p class="atlas-bridge">{% if locale == 'zh' %}遇到陌生的操作，有人习惯先自己试，也有人会向家人或同伴求助。我正在把这些观察用于多智能体仿真，让有不同经验和习惯的模拟用户尝试语音操作或修改故事，再与真实用户的选择对照，研究哪些设计容易引发误解。{% else %}My fieldwork with older adults revealed different ways of learning and seeking help. I’m exploring how to model these differences in simulated users, then compare their choices with those of real people using voice assistants or revising stories.{% endif %}</p>
+                <div class="mountains">
+                  {% for area in db.areas %}
+                  <div class="ridge {{ area.id }}">
+                    <a class="peak" href="#{{ area.id }}">
+                      <svg viewBox="0 0 260 104" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <defs>
+                          <linearGradient id="wash-{{ area.id }}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="currentColor" stop-opacity=".26"/>
+                            <stop offset="100%" stop-color="currentColor" stop-opacity=".02"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 87 C40 87 78 12 130 12 S224 87 260 87 V104H0Z" fill="url(#wash-{{ area.id }})"/>
+                        <g stroke="currentColor" fill="none" stroke-width=".85">
+                          <path d="M0 87 C40 87 78 12 130 12 S224 87 260 87" opacity=".7"/>
+                          <path d="M0 87 C42 87 84 20 130 20 S218 87 260 87" opacity=".32"/>
+                          <path d="M0 87 C44 87 90 28 130 28 S214 87 260 87" opacity=".19"/>
                         </g>
+                        <circle cx="130" cy="12" r="3.6" fill="currentColor"/>
                       </svg>
-                      <b>{% if locale == 'zh' %}老龄与数字生活{% else %}Aging and digital life{% endif %} <em>↗</em></b>
-                      <span>{% if locale == 'zh' %}老年人怎样学习、求助，逐渐独立使用技术？{% else %}How do older adults learn, seek help and become independent users?{% endif %}</span>
-                      <i>{% if locale == 'zh' %}短视频学习 · 半熟人社区{% else %}Short videos · Online communities{% endif %}</i>
+                      <strong>0{{ forloop.index }}</strong>
+                      <b>{{ area.title[locale] }}<span aria-hidden="true"> ↗</span></b>
                     </a>
-                    <svg class="fork" viewBox="0 0 80 300" preserveAspectRatio="none" aria-hidden="true">
-                      <path d="M0 150H12C46 150 29 71 63 71H76M12 150C46 150 29 229 63 229H76"/>
-                      <path d="M67 66L77 71 67 76M67 224L77 229 67 234"/><circle cx="12" cy="150" r="3.4"/>
-                    </svg>
-                    <div class="branches">
-                      <a class="speech station" href="#area-inclusive">
-                        <small>{% if locale == 'zh' %}设计输入方式{% else %}Design for expression{% endif %}</small>
-                        <b>{% if locale == 'zh' %}包容性智能交互{% else %}Inclusive AI interaction{% endif %} <em>↗</em></b>
-                        <span>{% if locale == 'zh' %}人怎样用自己的话说清想做的事？{% else %}How can people describe a goal in their own words?{% endif %}</span>
-                        <i>{% if locale == 'zh' %}语音助手 · 口语理解{% else %}Voice assistants · Spoken language{% endif %}</i>
-                        <svg viewBox="0 0 60 46" aria-hidden="true"><path d="M11 6H49Q55 6 55 12V29Q55 35 49 35H24L14 42V35H11Q5 35 5 29V12Q5 6 11 6Z" fill="white" stroke="currentColor" stroke-width="2"/><path d="M14 20H19M22 15V25M27 11V29M32 16V24M37 13V27M41 18V22M45 20H48" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-                      </a>
-                      <a class="story station" href="#area-stories">
-                        <small>{% if locale == 'zh' %}设计反馈方式{% else %}Design for revision{% endif %}</small>
-                        <b>{% if locale == 'zh' %}人机协作与数字叙事{% else %}Human–AI storytelling{% endif %} <em>↗</em></b>
-                        <span>{% if locale == 'zh' %}怎样发现 AI 理解有误，并纠正它？{% else %}How can storytellers spot a mismatch and decide what to change?{% endif %}</span>
-                        <i>MemoryWeaver · StoryRipple</i>
-                        <svg viewBox="0 0 60 48" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10L44 3L50 35L13 42Z" fill="#ffc396"/><path d="M12 13H54V43H12Z" fill="white"/><path d="M12 37L24 25L39 43M33 37L42 28L54 40" fill="#f3ba86"/><circle cx="39" cy="21" r="3" fill="currentColor"/></svg>
-                      </a>
-                    </div>
-                    <svg class="merge" viewBox="0 0 80 300" preserveAspectRatio="none" aria-hidden="true">
-                      <path d="M0 71H10C45 71 27 150 62 150H77M0 229H10C45 229 27 150 62 150M68 145L77 150 68 155"/>
-                    </svg>
-                    <a class="simulate station" href="#area-agents">
-                      <small>{% if locale == 'zh' %}模拟体验差异 · 在研{% else %}Model differences · In progress{% endif %}</small>
-                      <svg width="144" height="66" viewBox="0 0 144 66" fill="none" stroke-width="2" aria-hidden="true">
-                        <rect x="6" y="13" width="33" height="39" rx="5" stroke="currentColor" fill="white"/>
-                        <path d="M12 22H31M12 28H24M12 34H31" stroke="#aebed9"/>
-                        <rect x="12" y="39" width="13" height="6" rx="2" fill="currentColor"/>
-                        <path d="M39 33C65 33 50 11 75 11H102Q113 11 118 17L125 24" stroke="#078878"/>
-                        <path d="M39 33H71Q87 33 92 47L96 56H130" stroke="#447ccc"/>
-                        <path d="M39 33C64 33 56 53 74 53S95 32 111 32H130" stroke="#de7028"/>
-                        <g fill="#078878"><circle cx="75" cy="11" r="4"/><circle cx="125" cy="24" r="4"/></g>
-                        <g fill="#447ccc"><circle cx="71" cy="33" r="4"/><circle cx="130" cy="56" r="4"/></g>
-                        <g fill="#de7028"><circle cx="74" cy="53" r="4"/><circle cx="130" cy="32" r="4"/></g>
-                      </svg>
-                      <b>{% if locale == 'zh' %}多智能体用户体验仿真{% else %}Multi-agent UX simulation{% endif %} <em>↗</em></b>
-                      <span>{% if locale == 'zh' %}让经验不同的智能体尝试同一任务，比较它们从哪一步开始做出不同选择。{% else %}Give agents with different experiences the same task. Where do their choices diverge?{% endif %}</span>
-                      <i>{% if locale == 'zh' %}感知线索 → 形成预期 → 行动{% else %}Notice → Anticipate → Act{% endif %}</i>
-                    </a>
+                    <ul>
+                      {% for record in area.works %}
+                      <li><a href="{% case record.ref %}{% when 'area-agents' %}#area-agents{% when 'funding' %}{{ root }}funding/{% else %}{{ root }}publications/#{{ record.ref }}{% endcase %}"><span>{{ record.topic[locale] }}</span><small>{{ record.source[locale] }}</small></a></li>
+                      {% endfor %}
+                    </ul>
                   </div>
-                  <div class="verification"><span>{% if locale == 'zh' %}拟用真实用户的操作与纠错过程检验仿真，改进设计{% else %}Next, test the simulations against real users’ actions and corrections, then refine the design.{% endif %}</span></div>
-                </figure>
+                  {% endfor %}
+                </div>
+                <div class="ground">
+                  <strong>{% if locale == 'zh' %}研究方法{% else %}Methods{% endif %}</strong>
+                  {% for m in db.approaches %}<span>{{ m[locale] }}</span>{% endfor %}
+                </div>
                 <div class="example" id="example">
                   <div class="example-keys" role="group" aria-label="{% if locale == 'zh' %}选择研究示例{% else %}Choose an example{% endif %}">
                     <b>{% if locale == 'zh' %}研究设想{% else %}Examples under study{% endif %}</b>
@@ -1197,106 +1163,85 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                   {% if locale == 'zh' %}
                     {% assign theme = '情节改动的连锁影响' %}
                     {% assign alt = '作者把推理小说手稿导入 StoryRipple，修改一个情节，沿故事关系图追踪受影响的线索，再回到原文修订并复查。' %}
-                    {% assign cover_alt = '暖橙色的线连接小巷、自行车、楼梯、房门和猫的照片，勾勒推理故事中相互关联的线索。' %}
                   {% else %}
                     {% assign theme = 'Plot dependencies' %}
                     {% assign alt = 'A writer imports a mystery manuscript, edits a plot point and traces the effects across linked clues in StoryRipple before revising and rechecking the draft.' %}
-                    {% assign cover_alt = 'An orange thread links photographs of an alley, a bicycle, stairs, a doorway and a cat, tracing the connections between clues in a mystery.' %}
                   {% endif %}
                 {% when 'beside' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '异步代际沟通' %}
                     {% assign alt = '两代人把生活片段说给手机听。BeSide 把这些片段融入共享壁纸，家人可以轻触回应，也可以稍后回看。' %}
-                    {% assign cover_alt = '两扇窗前分别出现绿植和叶片的投影，虚线连起两地的日常。' %}
                   {% else %}
                     {% assign theme = 'Staying in touch' %}
                     {% assign alt = 'Family members share moments by voice. BeSide weaves them into a shared wallpaper that each person can acknowledge or revisit in their own time.' %}
-                    {% assign cover_alt = 'A dotted line connects a plant by one window with the shadow of its leaves by another, suggesting a moment shared across two homes.' %}
                   {% endif %}
                 {% when 'memoryweaver' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '记忆图像的修订' %}
                     {% assign alt = '老年人讲述零散往事，逐步核对线索、编排故事、修正插图，最后将确认过的画面汇成可以回看和分享的记忆相册。' %}
-                    {% assign cover_alt = '一张半透明的描图纸覆在老屋的照片上，橙色线条重新勾画屋檐。' %}
                   {% else %}
                     {% assign theme = 'Revising an illustration' %}
                     {% assign alt = 'A storyteller recalls fragments of the past, checks details, arranges a narrative and refines its illustrations. The scenes they approve become a visual memory album.' %}
-                    {% assign cover_alt = 'A sheet of tracing paper lies over a photograph of a house, its roof redrawn in orange.' %}
                   {% endif %}
                 {% when 'doubao' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '对话式 AI 进入家庭' %}
                     {% assign alt = '老人拍下食品配料表，向豆包求证。同一句提醒，家人说起来像管束，AI 的回答却可能显得中立。随时能问也可能让人过于信任答案。' %}
-                    {% assign cover_alt = '窗格的影子落在茶桌上，青绿盖碗旁的手机显示着橙色声波。' %}
                   {% else %}
                     {% assign theme = 'AI in the home' %}
                     {% assign alt = 'An older woman asks Doubao about a food label. Advice from family can feel controlling, while the same message from an AI may seem neutral and invite too much trust.' %}
-                    {% assign cover_alt = 'Afternoon light falls on a lidded teacup and a phone displaying an orange sound wave.' %}
                   {% endif %}
                 {% when 'intention' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '从语音到操作意图' %}
                     {% assign alt = '示意请求同时包含查明天的天气和设置早上七点的闹钟。模型把一句口语整理为两条指令，分别对应天气和时钟应用。图据论文摘要绘制。' %}
-                    {% assign cover_alt = '说话者的嘴唇和橙色方框之间，一段声波由青绿渐变为湖蓝。' %}
                   {% else %}
                     {% assign theme = 'Interpreting intent' %}
                     {% assign alt = 'In this illustrative request, a speaker asks about rain tomorrow and sets a 7 a.m. alarm. A language model maps the request to actions in two apps. This diagram is based on the published abstract.' %}
-                    {% assign cover_alt = 'A waveform runs from a speaker’s lips to a small orange square, suggesting the translation of speech into an action.' %}
                   {% endif %}
                 {% when 'coas2w' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '口语与书面语对齐' %}
                     {% assign alt = '口述中先说“哥五个”又改为“哥六个”，后文提到六兄弟共同继承房产，帮助确认人数。图中还列出了 10,004 组句对中四类语言现象的分布。' %}
-                    {% assign cover_alt = '透明的橙色条带标记出上下两行声波和文字中对应的片段。' %}
                   {% else %}
                     {% assign theme = 'Speech–text alignment' %}
                     {% assign alt = 'A speaker says five brothers, then six. A later reference to six brothers inheriting a house helps resolve the correction. The chart counts four overlapping error categories across 10,004 sentence pairs.' %}
-                    {% assign cover_alt = 'An orange strip aligns part of a waveform with its written counterpart below.' %}
                   {% endif %}
                 {% when 'douyin' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '短视频中的非正式学习' %}
                     {% assign alt = '三位抖音用户的经历各不相同。有人因越剧结交朋友，有人在韩语直播间答疑，也有人为了重看一段书法教学，不得不反复翻找收藏夹。' %}
-                    {% assign cover_alt = '手机里的水墨画教程旁，一张宣纸上画着刚刚临摹的竹叶。' %}
                   {% else %}
                     {% assign theme = 'Informal learning' %}
                     {% assign alt = 'Three learners on Douyin describe making friends through Yue opera, moderating a Korean class and searching through saved videos for a calligraphy lesson.' %}
-                    {% assign cover_alt = 'A brush painting of bamboo echoes a tutorial playing on a phone beside the paper.' %}
                   {% endif %}
                 {% when 'voice' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '语音交互与代际关系' %}
                     {% assign alt = '语音助手把“洗衣机”听成“喜剧”。另外两个家庭中，一位儿子逐步教父亲查天气，另一位儿子直接接手操作，留给母亲练习的机会更少。' %}
-                    {% assign cover_alt = '一段声波连接两代人相向伸出的指尖。' %}
                   {% else %}
                     {% assign theme = 'Voice across generations' %}
                     {% assign alt = 'A voice assistant mishears “washing machine” as “comedy” in Chinese. In two other households, one son teaches his father to check the weather, while another takes over before his mother can try.' %}
-                    {% assign cover_alt = 'A short sound wave bridges the fingertips of an older and a younger person.' %}
                   {% endif %}
                 {% when 'autonomy' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '半熟人社区的社会支持' %}
                     {% assign alt = '拼小圈通过地理位置和社交关系连接半熟人。一位同伴示范如何更换视频相册模板，帮助对方自己动手。创作与分享也带来了情感支持。' %}
-                    {% assign cover_alt = '圆形照片里是几位长者的背影，橙色细线把不同的人连接在一起。' %}
                   {% else %}
                     {% assign theme = 'Online social support' %}
                     {% assign alt = 'On Pinxiaoquan, geography and social ties connect people who know each other in passing. A peer shows how to change a video album template. Creating and sharing also offer emotional support.' %}
-                    {% assign cover_alt = 'Fine orange lines link a group of older adults pictured from behind in circular portraits.' %}
                   {% endif %}
                 {% when 'case-study' %}
                   {% if locale == 'zh' %}
                     {% assign theme = '技术自主性的形成' %}
                     {% assign alt = '莉莉把孙女录制的普通话短句编上号，在直播间选取播放。她还用点赞、草稿、收藏和发给自己这四种方式，把不同用途的视频分开存放。' %}
-                    {% assign cover_alt = '手指轻触湖蓝色的屏幕，触点处出现一道橙色圆环。' %}
                   {% else %}
                     {% assign theme = 'Digital autonomy' %}
                     {% assign alt = 'Lily numbers Mandarin clips recorded by her granddaughter and plays them during livestreams. She uses likes, drafts, favorites and messages to herself to organize four kinds of videos.' %}
-                    {% assign cover_alt = 'A fingertip touches a blue screen, marked by a thin orange circle.' %}
                   {% endif %}
                 {% else %}
                   {% assign theme = paper.venue %}
                   {% assign alt = paper.title %}
-                  {% assign cover_alt = paper.title %}
                 {% endcase %}
                 {% case paper.id %}
                   {% when 'storyripple' %}{% assign fig_path = '/images/storyripple.svg' %}{% assign fw = 2248 %}{% assign fh = 1054 %}
@@ -1304,9 +1249,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                   {% when 'memoryweaver' %}{% assign fig_path = '/images/memoryweaver.svg' %}{% assign fw = 1570 %}{% assign fh = 640 %}
                   {% else %}{% assign fig_path = '' %}{% assign fw = 1600 %}{% assign fh = 736 %}
                 {% endcase %}
-                <figure class="art" data-figure="{% if fig_path == '' %}/images/{% case paper.id %}{% when 'intention', 'coas2w', 'douyin' %}interaction{% else %}fieldwork{% endcase %}.svg#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% else %}{{ fig_path }}{% endif %}" data-w="{{ fw }}" data-h="{{ fh }}" data-reading="{{ alt | escape }}">
-                  <div class="plate">
-                    <img src="/images/research.svg?v=colour1#{{ paper.id }}" {% case paper.id %}{% when 'douyin', 'voice', 'autonomy', 'case-study' %}width="795" height="478"{% else %}width="648" height="390"{% endcase %} loading="lazy" decoding="async" alt="{{ cover_alt | escape }}">
+                <figure class="art">
+                  <div class="plate" style="aspect-ratio:{{ fw }} / {{ fh }}">
+                    <img src="{% if fig_path == '' %}/images/{% case paper.id %}{% when 'intention', 'coas2w', 'douyin' %}interaction{% else %}fieldwork{% endcase %}.svg#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% else %}{{ fig_path }}{% endif %}" width="{{ fw }}" height="{{ fh }}" loading="lazy" decoding="async" alt="{{ alt | escape }}">
                   </div>
                   <figcaption><span>{{ theme }}</span><span class="figure-no">{% if fig_path == '' %}{% if locale == 'zh' %}研究图解{% else %}Study diagram{% endif %}{% else %}{% if locale == 'zh' %}论文原图 · 图 1{% else %}Paper · Fig. 1{% endif %}{% endif %}</span></figcaption>
                 </figure>
@@ -1341,10 +1286,10 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               <ol class="papers manuscripts">
                 {% for draft in db.preprints %}
                 <li id="{{ draft.id }}" data-year="{{ draft.year }}" data-topic="area-{{ draft.area }}" data-stage="preprint">
-                  <figure class="art" data-figure="/images/storyweaver.svg" data-w="2656" data-h="1062" data-reading="{% if locale == 'zh' %}论文图形摘要展示了数字皮影工作坊和 StoryWeaver 界面，以及老年人如何借助熟悉的故事、皮影角色和象征手法讲述往事、表达当下与想象新情节。{% else %}The graphical abstract connects the digital shadow puppetry workshops and StoryWeaver interface with three forms of storytelling about memories, everyday life and imagined worlds.{% endif %}">
-                    <div class="plate">
-                      <img src="/images/research.svg?v=colour1#{{ draft.id }}" alt="{% if locale == 'zh' %}一只手用操纵杆控制镂刻精细的青绿、湖蓝和暖橙色皮影人物。{% else %}A hand guides an intricately cut shadow puppet in teal, blue and orange.{% endif %}" width="1608" height="967" loading="lazy" decoding="async">
-                    </div>
+                  <figure class="art">
+                  <div class="plate" style="aspect-ratio:2656 / 1062">
+                    <img src="/images/storyweaver.svg" width="2656" height="1062" loading="lazy" decoding="async" alt="{% if locale == 'zh' %}论文图形摘要展示了数字皮影工作坊和 StoryWeaver 界面，以及老年人如何借助熟悉的故事、皮影角色和象征手法讲述往事、表达当下与想象新情节。{% else %}The graphical abstract connects the digital shadow puppetry workshops and StoryWeaver interface with three forms of storytelling about memories, everyday life and imagined worlds.{% endif %}">
+                  </div>
                     <figcaption><span>{{ draft.caption[locale] }}</span><span class="figure-no">{% if locale == 'zh' %}论文图形摘要{% else %}Graphical abstract{% endif %}</span></figcaption>
                   </figure>
                   <div class="citation">
@@ -1366,7 +1311,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               </ol>
             </div>
 
-            <p class="art-note">{% if locale == 'zh' %}点击封面可查看三篇 CHI 2027 论文的图 1、皮影预印本的图形摘要，或其余论文的研究图解。封面和重绘图解中的场景由 AI 辅助绘制，仅作示意。{% else %}Select a cover to see the original Figure 1 for each CHI 2027 paper, the shadow puppetry paper’s graphical abstract, or an illustrated summary of another study. The covers and the scenes in the redrawn diagrams are AI-assisted illustrations.{% endif %}</p>
+            <p class="art-note">{% if locale == 'zh' %}点击图片即可放大。三篇 CHI 2027 论文使用原文图 1，皮影研究使用论文图形摘要。其余图解依据各篇研究重绘，人物与场景由 AI 辅助绘制，仅作示意。{% else %}Select a figure to enlarge it. The three CHI 2027 entries show the original Figure 1 from each paper. The shadow puppetry preprint uses its graphical abstract. The other figures summarize each study and include AI-assisted illustrations of people and settings.{% endif %}</p>
           {% when 'funding' %}
             <ul class="rows grants">
               {% for grant in db.grants %}
@@ -1384,7 +1329,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               <h3 class="sub">{{ ui.collaborations }}</h3>
               <ul class="rows">
                 {% for entry in db.collabs %}
-                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | split: '<p' | first }}</div></li>
+                <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: 'Within the subproject on', 'In Subproject 3 on' }}</div></li>
                 {% endfor %}
               </ul>
             </div>
@@ -1402,11 +1347,18 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
               {% endfor %}
             </ul>
 
-          {% when 'talks', 'services' %}
-            {% if key == 'talks' %}{% assign entries = db.talks %}{% else %}{% assign entries = db.service %}{% endif %}
-            <ul class="rows">
-              {% for entry in entries %}
-              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] | replace: '#area-agents', dest0 | replace: '#autonomy', dest1 | replace: '#beside', dest2 | replace: '#coas2w', dest3 | replace: '#doubao', dest4 | replace: '#douyin', dest5 | replace: '#funding', dest6 | replace: '#intention', dest7 | replace: '#memoryweaver', dest8 | replace: '#storyripple', dest9 | replace: '#talks', dest10 }}</div></li>
+          {% when 'talks' %}
+            <h2 class="sub" id="presentations">{{ ui.talks }}</h2>
+            <ul class="rows" aria-labelledby="presentations">
+              {% for entry in db.talks %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
+              {% endfor %}
+            </ul>
+            <span id="-services" class="alias"></span>
+            <h2 class="sub" id="services">{{ ui.services }}</h2>
+            <ul class="rows" aria-labelledby="services">
+              {% for entry in db.service %}
+              <li><span class="date">{{ entry.date[locale] }}</span><div>{{ entry.text[locale] }}</div></li>
               {% endfor %}
             </ul>
           {% endcase %}
@@ -1424,8 +1376,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   {% if current == '-publications' %}
   <dialog id="viewer" aria-labelledby="art-caption" aria-describedby="art-reading" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View illustration{% endif %}">
     <div class="dialog-header">
-      <button type="button" class="show-figure" aria-pressed="true"></button>
-      <button type="button" class="show-cover" aria-pressed="false">{% if locale == 'zh' %}封面{% else %}Cover{% endif %}</button>
+      <span class="source-kind"></span>
       <button type="button" class="magnify" aria-pressed="false">{% if locale == 'zh' %}放大细节{% else %}Zoom in{% endif %}</button>
       <button class="close" type="button" autofocus aria-label="{% if locale == 'zh' %}关闭{% else %}Close{% endif %}">×</button>
     </div>
@@ -1453,11 +1404,11 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     'publications/':['-publications','preprints','published','shadow-puppetry','storyripple','beside','memoryweaver','doubao','intention','coas2w','douyin','voice','autonomy','case-study'],
     'funding/':['funding','collaborations'],
     'background/':['-education','education','-educations','-honors-and-awards'],
-    'talks/':['talks'],
-    'service/':['services','-services']
+    'talks/':['talks','presentations','services','-services']
   };
   function fromLegacy() {
     const id = location.hash.slice(1);
+    if(id==='-services'){location.replace(root+'talks/'+location.search+'#services');return true}
     const target = Object.keys(pages).find(path=>pages[path].includes(id));
     if (target && location.pathname !== root+target) {
       location.replace(root+target+location.search+location.hash);
@@ -1579,43 +1530,32 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     function toggle(){setZoom(!viewer.classList.contains('large'))}
     enlarge.addEventListener('click',toggle);
     photo.addEventListener('click',toggle);
-    let currentArt;
-    const figureButton=viewer.querySelector('.show-figure');
-    const coverButton=viewer.querySelector('.show-cover');
-    function showImage(useCover) {
-      const image=currentArt.querySelector('img');
-      const art=currentArt.dataset;
-      const w=useCover?Number(image.getAttribute('width')):Number(art.w);
-      const h=useCover?Number(image.getAttribute('height')):Number(art.h);
-      photo.width=w;
-      photo.height=h;
-      photo.style.setProperty('--ratio',w+' / '+h);
-      photo.style.setProperty('--fitted',String(62*w/h)+'svh');
-      photo.style.setProperty('--expanded','max(145%, '+w+'px)');
-      photo.alt=useCover?image.alt:currentArt.querySelector('.figure-no').textContent;
-      photo.src=useCover?image.src:art.figure;
-      figText.textContent=useCover?image.alt:art.reading;
-      coverButton.setAttribute('aria-pressed',String(useCover));
-      figureButton.setAttribute('aria-pressed',String(!useCover));
-      viewer.classList.toggle('cover-mode',useCover);
-      setZoom(false);
-      viewer.scrollTop=0;
-    }
-    coverButton.addEventListener('click',()=>showImage(true));
-    figureButton.addEventListener('click',()=>showImage(false));
+    const kind=viewer.querySelector('.source-kind');
     all('.art').forEach(frame=>{
       const caption=frame.closest('li').querySelector('h3');
+      const image=frame.querySelector('img');
+      const figureType=frame.querySelector('.figure-no').textContent;
       const zoom=()=>{
-        currentArt=frame;
         title.textContent=caption.textContent;
         title.lang=caption.lang;
-        figureButton.textContent=frame.querySelector('.figure-no').textContent;
-        showImage(false);
+        kind.textContent=figureType;
+        const w=Number(image.getAttribute('width'));
+        const h=Number(image.getAttribute('height'));
+        photo.width=w;
+        photo.height=h;
+        photo.style.setProperty('--ratio',w+' / '+h);
+        photo.style.setProperty('--fitted',String(62*w/h)+'svh');
+        photo.style.setProperty('--expanded','max(145%, '+w+'px)');
+        photo.alt=figureType;
+        photo.src=image.currentSrc||image.src;
+        figText.textContent=image.alt;
+        setZoom(false);
         viewer.showModal();
+        viewer.scrollTop=0;
       };
       frame.classList.add('ready');frame.tabIndex=0;
       frame.setAttribute('role','button');frame.setAttribute('aria-haspopup','dialog');
-      frame.setAttribute('aria-label',frame.querySelector('.figure-no').textContent+' · '+caption.textContent);
+      frame.setAttribute('aria-label',(zh?'放大':'Enlarge ')+figureType+' · '+caption.textContent);
       frame.addEventListener('click',zoom);
       frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}});
     });
