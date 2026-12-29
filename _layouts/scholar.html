@@ -526,7 +526,6 @@ footer a { white-space: nowrap }
 .art.ready { cursor: zoom-in }
 .art figcaption { display:flex; align-items:baseline; gap:9px; margin:9px 0 0; font-size:12.5px; font-weight:500; text-wrap:pretty; line-height:1.45; letter-spacing:.005em }
 .art figcaption:lang(zh) { font-size:13px; letter-spacing:.04em }
-.art .figure-no { flex:none; font:500 11px/1.2 "SFMono-Regular",Consolas,"Liberation Mono",monospace; letter-spacing:.045em; color:#335378; border-right:1px solid #afb9c1; padding-right:9px }
 .art:hover figcaption, .art:focus-visible figcaption { color:var(--sea) }
 .citation .imprint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 6px }
 .citation .imprint span { padding: 0; margin: 0 }
@@ -772,7 +771,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
 #-publications .papers .art {margin-top:0}
 #viewer{width:min(96vw,1390px);max-width:none;max-height:94vh;max-height:94svh;overflow:auto;overscroll-behavior:contain;border-radius:12px;background:#fff;padding:0 20px 20px}
 #viewer .dialog-header {position:sticky;top:0;z-index:3;background:white;gap:12px;margin:0;padding:9px 0}
-#viewer .source-kind{color:var(--mint);font-weight:600}
+#viewer .figure-topic{color:var(--mint);font-weight:600}
 #viewer button {cursor:pointer}
 #viewer .magnify{margin-left:auto;min-width:65px;width:auto;min-height:34px;height:auto;border:1px solid var(--hair);border-radius:5px;padding:5px 11px;font:550 14px/1.4 var(--sans);color:var(--deep)}
 #viewer .magnify[aria-pressed="true"]{background:var(--deep);color:white}
@@ -788,7 +787,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   #viewer {padding:0 11px 14px}
   #viewer .dialog-header {gap:6px}
   #viewer .magnify{font-size:13px;padding:5px 8px}
-  #viewer .source-kind {font-size:13px}
+  #viewer .figure-topic {font-size:13px}
 }
 .art .plate,.feature .plate {background:#fff;border:0;box-shadow:0 0 0 1px #dce6ec;border-radius:5px}
 .feature .plate {aspect-ratio:1600/736;display:grid;place-items:center}
@@ -797,9 +796,8 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
 @media(min-width:741px) and (max-width:900px){#-publications .papers li{grid-template-columns:35% minmax(0,1fr)}}
 
 .art .plate img,.feature .plate img{display:block;width:100%;height:100%;object-fit:fill}
-.art figcaption {margin:7px 0 0;justify-content:space-between;gap:3px 10px;align-items:baseline;flex-wrap:wrap;letter-spacing:0}
-.art .figure-no {font:600 13px/1.4 var(--sans);letter-spacing:0;padding:0;border:0;color:var(--sea);display:inline-flex;align-items:center;gap:5px}
-.art.ready .figure-no::after {content:"";flex:none;width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' stroke='%2315668c' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14L20 20M6 9H12M9 6V12'/%3E%3C/svg%3E")}
+.art figcaption {margin:7px 0 0;justify-content:space-between;gap:10px;align-items:center;flex-wrap:nowrap;letter-spacing:0}
+.art.ready figcaption::after {content:"";flex:none;align-self:center;width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' stroke='%2315668c' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14L20 20M6 9H12M9 6V12'/%3E%3C/svg%3E")}
 .art.ready:focus-visible .plate,.art.ready:hover .plate{outline:2px solid #9dcac6;outline-offset:2px}
 #viewer:not(.large) img {width:min(100%,var(--fitted));margin-inline:auto;max-height:none}
 #viewer .plate img {object-fit:fill}
@@ -1288,7 +1286,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                   <div class="plate" style="aspect-ratio:{{ fw }} / {{ fh }}">
                     <img src="{% if fig_path == '' %}/images/{% case paper.id %}{% when 'intention', 'coas2w', 'douyin' %}interaction{% else %}fieldwork{% endcase %}.svg#{% if locale == 'zh' %}zh-{% endif %}{{ paper.id }}{% else %}{{ fig_path }}{% endif %}" width="{{ fw }}" height="{{ fh }}" loading="lazy" decoding="async" alt="{{ alt | escape }}">
                   </div>
-                  <figcaption><span>{{ theme }}</span><span class="figure-no">{% if fig_path == '' %}{% if locale == 'zh' %}研究图解{% else %}Study diagram{% endif %}{% else %}{% if locale == 'zh' %}论文原图 · 图 1{% else %}Paper · Fig. 1{% endif %}{% endif %}</span></figcaption>
+                  <figcaption><span>{{ theme }}</span></figcaption>
                 </figure>
                 <div class="citation">
                 <div class="imprint">
@@ -1324,9 +1322,9 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 <li id="{{ draft.id }}" data-year="{{ draft.year }}" data-topic="area-{{ draft.area }}" data-stage="preprint">
                   <figure class="art">
                   <div class="plate" style="aspect-ratio:2656 / 1062">
-                    <img src="/images/storyweaver.svg" width="2656" height="1062" loading="lazy" decoding="async" alt="{% if locale == 'zh' %}论文图形摘要展示了数字皮影工作坊和 StoryWeaver 界面，以及老年人如何借助熟悉的故事、皮影角色和象征手法讲述往事、表达当下与想象新情节。{% else %}The graphical abstract connects the digital shadow puppetry workshops and StoryWeaver interface with three forms of storytelling about memories, everyday life and imagined worlds.{% endif %}">
+                    <img src="/images/storyweaver.svg" width="2656" height="1062" loading="lazy" decoding="async" alt="{% if locale == 'zh' %}图中展示了数字皮影工作坊和 StoryWeaver 界面，以及老年人如何借助熟悉的故事、皮影角色和象征手法讲述往事、表达当下与想象新情节。{% else %}The figure connects the digital shadow puppetry workshops and StoryWeaver interface with three forms of storytelling about memories, everyday life and imagined worlds.{% endif %}">
                   </div>
-                    <figcaption><span>{{ draft.caption[locale] }}</span><span class="figure-no">{% if locale == 'zh' %}论文图形摘要{% else %}Graphical abstract{% endif %}</span></figcaption>
+                    <figcaption><span>{{ draft.caption[locale] }}</span></figcaption>
                   </figure>
                   <div class="citation">
                     <div class="imprint">
@@ -1421,7 +1419,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
   {% if current == '-publications' %}
   <dialog id="viewer" aria-labelledby="art-caption" aria-describedby="art-reading" data-zoom="{% if locale == 'zh' %}查看研究配图{% else %}View illustration{% endif %}">
     <div class="dialog-header">
-      <span class="source-kind"></span>
+      <span class="figure-topic"></span>
       <button type="button" class="magnify" aria-pressed="false">{% if locale == 'zh' %}放大细节{% else %}Zoom in{% endif %}</button>
       <button class="close" type="button" autofocus aria-label="{% if locale == 'zh' %}关闭{% else %}Close{% endif %}">×</button>
     </div>
@@ -1574,15 +1572,15 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
     function toggle(){setZoom(!viewer.classList.contains('large'))}
     enlarge.addEventListener('click',toggle);
     photo.addEventListener('click',toggle);
-    const kind=viewer.querySelector('.source-kind');
+    const topic=viewer.querySelector('.figure-topic');
     all('.art').forEach(frame=>{
       const caption=frame.closest('li').querySelector('h3');
       const image=frame.querySelector('img');
-      const figureType=frame.querySelector('.figure-no').textContent;
+      const figureTopic=frame.querySelector('figcaption').textContent.trim();
       const zoom=()=>{
         title.textContent=caption.textContent;
         title.lang=caption.lang;
-        kind.textContent=figureType;
+        topic.textContent=figureTopic;
         const w=Number(image.getAttribute('width'));
         const h=Number(image.getAttribute('height'));
         photo.width=w;
@@ -1590,7 +1588,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
         photo.style.setProperty('--ratio',w+' / '+h);
         photo.style.setProperty('--fitted',String(62*w/h)+'svh');
         photo.style.setProperty('--expanded','max(145%, '+w+'px)');
-        photo.alt=figureType;
+        photo.alt=figureTopic;
         // Preserve the per-paper SVG view even when the browser shares an image cache.
         photo.setAttribute('src',image.getAttribute('src'));
         figText.textContent=image.alt;
@@ -1600,7 +1598,7 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
       };
       frame.classList.add('ready');frame.tabIndex=0;
       frame.setAttribute('role','button');frame.setAttribute('aria-haspopup','dialog');
-      frame.setAttribute('aria-label',(zh?'放大':'Enlarge ')+figureType+' · '+caption.textContent);
+      frame.setAttribute('aria-label',(zh?'放大':'Enlarge ')+figureTopic+' · '+caption.textContent);
       frame.addEventListener('click',zoom);
       frame.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}});
     });
