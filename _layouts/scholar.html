@@ -532,7 +532,6 @@ footer a { white-space: nowrap }
 .citation .imprint span { padding: 0; margin: 0 }
 .citation .venue { font-size: 14px }
 .papers li + li { padding-top: 30px; margin-top: 30px }
-.art-note { color: var(--muted); font-size: 13px; margin-top: 28px }
 dialog { width: min(92vw,704px); padding: 22px 24px 25px; border: 1px solid var(--hair); border-radius: 3px; color: var(--ink); background: var(--paper); box-shadow: 0 16px 80px #061e2933 }
 dialog::backdrop { background: #101b25ce }
 dialog .plate { width:100% }
@@ -1347,8 +1346,6 @@ main[tabindex]:focus,section[tabindex]:focus{outline:none}
                 {% endfor %}
               </ol>
             </div>
-
-            <p class="art-note">{% if locale == 'zh' %}点击图片即可放大。三篇 CHI 2027 论文使用原文图 1，皮影研究使用论文图形摘要。其余图解依据各篇研究重绘，人物与场景由 AI 辅助绘制，仅作示意。{% else %}Select a figure to enlarge it. The three CHI 2027 entries show the original Figure 1 from each paper. The shadow puppetry preprint uses its graphical abstract. The other figures summarize each study and include AI-assisted illustrations of people and settings.{% endif %}</p>
           {% when 'funding' %}
             <ul class="rows grants">
               {% for grant in db.grants %}
